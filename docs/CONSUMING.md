@@ -14,6 +14,7 @@ In the app's `package.json`, pinned to a full commit sha:
 {
 	"dependencies": {
 		"@riksarkivet/ui": "github:AI-Riksarkivet/ui#<full commit sha>",
+		"@internationalized/date": "^3.12.4",
 		"bits-ui": "2.18.1",
 		"svelte": "^5.56.8",
 		"tailwindcss": "^4.3.3"
@@ -31,13 +32,30 @@ is the same dependency spelled as a URL.
 
 ### Peer dependencies: the app owns one copy of each
 
-| Package           | Why it is a peer                                                                                                                                                                                                                                                                                                     |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `svelte`          | The components are compiled by the app's Svelte; two copies of the runtime break reactivity and context.                                                                                                                                                                                                             |
-| `bits-ui`         | Its dismissable and escape layers are registered in globals and its parts share context; two copies would let a dialog in one copy and a menu in the other each think it is on top. A patch the app applies to `bits-ui` (through `patchedDependencies` in its own root) applies to the one copy the components use. |
-| `tailwindcss`     | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
-| `vite`            | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
-| `gsap` (optional) | Only `@riksarkivet/ui/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                             |
+| Package                   | Why it is a peer                                                                                                                                                                                                                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `svelte`                  | The components are compiled by the app's Svelte; two copies of the runtime break reactivity and context.                                                                                                                                                                                                             |
+| `bits-ui`                 | Its dismissable and escape layers are registered in globals and its parts share context; two copies would let a dialog in one copy and a menu in the other each think it is on top. A patch the app applies to `bits-ui` (through `patchedDependencies` in its own root) applies to the one copy the components use. |
+| `@internationalized/date` | Bits UI's own peer: its date parts compare and step the date objects it makes, so they and the date-range picker share one copy. The picker takes and gives ISO strings, so an app need not import it.                                                                                                               |
+| `tailwindcss`             | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
+| `vite`                    | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
+| `gsap` (optional)         | Only `@riksarkivet/ui/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                             |
+
+### The bits-ui patch: the app applies this repository's hunks
+
+`patches/bits-ui@2.18.1.patch` is part of the contract. The app's own patch of `bits-ui` (named in `patchedDependencies`
+in its root `package.json`) carries every hunk of this one, so its one copy of `bits-ui` behaves as the components were
+built and tested against; an app that patches more keeps its own hunks beside these. With no patch of its own, the app
+copies the file into its `patches/` and names it:
+
+```json
+{ "patchedDependencies": { "bits-ui@2.18.1": "patches/bits-ui@2.18.1.patch" } }
+```
+
+Its hunks: the dismissable and escape layers keep a plain value in their global maps (a closing layer no longer warns
+`derived_inert` on Escape), and the date-range field takes a `value` with an end and no start (without it, a
+`DateRangePicker` whose `start` is empty ignores the app's writes to `end`, and clearing `start` alone leaves the old
+start on screen). A commit that changes this file says so, and the app takes the change into its own patch.
 
 ### Dependencies the package brings itself
 

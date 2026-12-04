@@ -6,7 +6,7 @@ import { tv, type VariantProps } from 'tailwind-variants';
 // fill's edge.
 export const holdToConfirm = tv({
 	slots: {
-		root: 'group/hold focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex touch-manipulation items-center justify-center rounded-none border text-[0.75rem] leading-none tracking-[0.07em] uppercase transition-[background-color,border-color,opacity,scale] duration-(--duration-fast) ease-(--ease-ui-out) outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-default data-holding:scale-[0.98] motion-reduce:transition-none',
+		root: 'group/hold focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex touch-manipulation items-center justify-center rounded-none border text-[0.75rem] leading-none tracking-[0.07em] uppercase transition-[background-color,border-color,opacity,scale] duration-(--duration-fast) ease-(--ease-ui-out) outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:border-border-strong disabled:bg-muted disabled:text-muted-foreground aria-disabled:cursor-default data-holding:scale-[0.98] motion-reduce:transition-none',
 		fill: 'pointer-events-none absolute -inset-px flex items-center justify-center',
 		face: 'inline-flex items-center gap-2 whitespace-nowrap',
 		icon: 'grid size-[1.125em] flex-none place-items-center [&_svg]:size-[1.125em]',

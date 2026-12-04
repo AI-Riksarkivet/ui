@@ -4,7 +4,12 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import HoldToConfirm from '../src/lib/components/hold-to-confirm/hold-to-confirm.svelte';
 
 /** Mounts the button as the bell uses it; `reduced` stands in for the reader's reduced-motion setting. */
-function render({ reduced = false, duration = 60 } = {}) {
+function render({
+	reduced = false,
+	duration = 60,
+	label = 'Clear',
+	armedName,
+}: { reduced?: boolean; duration?: number; label?: string; armedName?: string } = {}) {
 	vi.spyOn(window, 'matchMedia').mockImplementation(
 		(query: string) =>
 			({
@@ -18,8 +23,9 @@ function render({ reduced = false, duration = 60 } = {}) {
 	const component = mount(HoldToConfirm, {
 		target: document.body,
 		props: {
-			label: 'Clear',
+			label,
 			armedLabel: 'Press again',
+			...(armedName === undefined ? {} : { armedName }),
 			confirmedLabel: 'Cleared',
 			duration,
 			onConfirm,
@@ -51,14 +57,25 @@ describe('a confirm-before-acting button', () => {
 		expect(button.getAttribute('aria-label')).toBe('Clear — hold, or press twice');
 	});
 
-	test('one click arms it and says so, and confirms nothing', () => {
-		const { component, button, status, onConfirm } = render();
+	test('one click arms it and says so in the app’s words, its label as written, and confirms nothing', () => {
+		const { component, button, status, onConfirm } = render({ label: 'Clear Stockholm' });
 		mounted = component;
 		button.click();
 		flushSync();
 		expect(onConfirm).not.toHaveBeenCalled();
-		expect(status.textContent).toBe('Press again to clear');
-		expect(button.getAttribute('aria-label')).toBe('Clear — press again to confirm');
+		// The name starts with the face on show, then the action, its case kept.
+		expect(status.textContent).toBe('Press again — Clear Stockholm');
+		expect(button.getAttribute('aria-label')).toBe('Press again — Clear Stockholm');
+		unmount(component);
+		mounted = null;
+		document.body.innerHTML = '';
+
+		const own = render({ label: 'Rensa', armedName: 'Tryck igen för att rensa' });
+		mounted = own.component;
+		own.button.click();
+		flushSync();
+		expect(own.status.textContent).toBe('Tryck igen för att rensa');
+		expect(own.button.getAttribute('aria-label')).toBe('Tryck igen för att rensa');
 	});
 
 	test('a second click confirms, once', () => {

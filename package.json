@@ -65,6 +65,10 @@
 			"types": "./src/lib/components/data-table/index.ts",
 			"svelte": "./src/lib/components/data-table/index.ts"
 		},
+		"./date-range-picker": {
+			"types": "./src/lib/components/date-range-picker/index.ts",
+			"svelte": "./src/lib/components/date-range-picker/index.ts"
+		},
 		"./dialog": {
 			"types": "./src/lib/components/dialog/index.ts",
 			"svelte": "./src/lib/components/dialog/index.ts"
@@ -149,6 +153,10 @@
 			"types": "./src/lib/components/sort-header/index.ts",
 			"svelte": "./src/lib/components/sort-header/index.ts"
 		},
+		"./state-strip": {
+			"types": "./src/lib/components/state-strip/index.ts",
+			"svelte": "./src/lib/components/state-strip/index.ts"
+		},
 		"./switch": {
 			"types": "./src/lib/components/switch/index.ts",
 			"svelte": "./src/lib/components/switch/index.ts"
@@ -202,6 +210,7 @@
 		"tw-animate-css": "^1.4.0"
 	},
 	"devDependencies": {
+		"@internationalized/date": "^3.12.4",
 		"@rsvelte/fmt": "^0.7.27",
 		"@rsvelte/oxlint-plugin": "^0.2.3",
 		"@storybook/addon-a11y": "^10.6.7",
@@ -212,12 +221,14 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
 		"@types/node": "^24.0.0",
+		"axe-core": "^4.14.1",
 		"bits-ui": "2.18.1",
 		"gsap": "^3.15.0",
 		"happy-dom": "^20.0.10",
 		"knip": "^6.29.0",
 		"oxfmt": "^0.78.0",
 		"oxlint": "^1.79.0",
+		"playwright-core": "1.65.1",
 		"storybook": "^10.6.7",
 		"svelte": "5.56.8",
 		"svelte-check": "^4.7.4",
@@ -227,6 +238,7 @@
 		"vitest": "^4.1.11"
 	},
 	"peerDependencies": {
+		"@internationalized/date": "^3.8.1",
 		"bits-ui": "^2.18.1",
 		"gsap": "^3.15.0",
 		"svelte": "^5.56.8",

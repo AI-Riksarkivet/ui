@@ -1,7 +1,8 @@
 <script lang="ts">
 	// A host for the DataTable component tests: one row per entry, a name column and a column of the
 	// controls a row commonly holds (a button, a link, a field), so a test can tell a click or a key on
-	// the row from one on a control inside it.
+	// the row from one on a control inside it; and two columns that show no head, one named by its id and one by
+	// its `headerLabel`.
 	import {
 		DataTable,
 		createSvelteTable,
@@ -25,6 +26,8 @@
 			header: 'Controls',
 			cell: ({ row }) => renderSnippet(controls, row.original),
 		},
+		{ id: 'rowActions_menu', cell: () => '' },
+		{ id: 'more', meta: { headerLabel: 'More actions' }, cell: () => '' },
 	];
 
 	const table = createSvelteTable({

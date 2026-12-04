@@ -16,9 +16,9 @@
 	];
 </script>
 
-{#snippet frame(mobileTitle?: string)}
+{#snippet frame(mobileTitle?: string, quiet?: string)}
 	<div class="h-[28rem]">
-		<Sidebar.Provider class="min-h-0 h-full">
+		<Sidebar.Provider class="min-h-0 h-full" open={quiet === undefined}>
 			<Sidebar.Root collapsible="icon" class="absolute h-full" {mobileTitle}>
 				<Sidebar.Content>
 					<Sidebar.Group>
@@ -27,7 +27,11 @@
 							<Sidebar.Menu>
 								{#each PAGES as page (page.href)}
 									<Sidebar.MenuItem>
-										<Sidebar.MenuButton isActive={page.active} tooltipContent={page.label}>
+										<Sidebar.MenuButton
+											isActive={page.active}
+											tooltipContent={page.label}
+											tooltipProps={{ disabled: page.label === quiet }}
+										>
 											{#snippet child({ props })}
 												<a href={page.href} {...props}>
 													<page.icon />
@@ -52,6 +56,12 @@
 
 <Story name="Collapsible to icons">
 	{@render frame()}
+</Story>
+
+<!-- Collapsed to icons, where a row's name is its tooltip; the app holds one row's tooltip shut (`tooltipProps`), as
+     it may for the row just picked while the page it opened comes in. -->
+<Story name="A row's tooltip held shut">
+	{@render frame(undefined, 'Collections')}
 </Story>
 
 <!-- Below the width the sidebar folds at, it is a sheet behind the trigger: a title row with its own close

@@ -41,7 +41,11 @@
 		selectionColumn<Item>(),
 		{ accessorKey: 'name', header: sortableHeader('Name') },
 		{ accessorKey: 'items', header: sortableHeader('Items') },
-		{ id: 'actions', cell: ({ row }) => renderSnippet(actions, row.original) },
+		{
+			id: 'actions',
+			meta: { headerLabel: 'Actions' },
+			cell: ({ row }) => renderSnippet(actions, row.original),
+		},
 	];
 
 	const table = createSvelteTable({

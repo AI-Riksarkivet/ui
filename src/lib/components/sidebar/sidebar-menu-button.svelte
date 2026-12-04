@@ -28,7 +28,7 @@
 <script lang="ts">
 	import * as Tooltip from '../tooltip/index.js';
 	import { cn, type WithElementRef, type WithoutChildrenOrChild } from '../../utils/index.js';
-	import { mergeProps } from 'bits-ui';
+	import { mergeProps, type Tooltip as TooltipPrimitive } from 'bits-ui';
 	import type { ComponentProps, Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { useSidebar } from './context.svelte.js';
@@ -43,6 +43,8 @@
 		isActive = false,
 		tooltipContent,
 		tooltipContentProps,
+		tooltipOpen = $bindable(false),
+		tooltipProps,
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLButtonElement>, HTMLButtonElement> & {
 		isActive?: boolean;
@@ -50,6 +52,11 @@
 		size?: SidebarMenuButtonSize;
 		tooltipContent?: Snippet | string;
 		tooltipContentProps?: WithoutChildrenOrChild<ComponentProps<typeof Tooltip.Content>>;
+		/** Whether the tooltip is open; bindable, so an app can close it or keep it shut. */
+		tooltipOpen?: boolean;
+		/** The tooltip's own behaviour: `disabled` holds it shut, `onOpenChange` hears it, `delayDuration` and
+		 *  `ignoreNonKeyboardFocus` time it. Its content and side are `tooltipContent` and `tooltipContentProps`. */
+		tooltipProps?: Omit<TooltipPrimitive.RootProps, 'open' | 'children' | 'tether' | 'triggerId'>;
 		child?: Snippet<[{ props: Record<string, unknown> }]>;
 	} = $props();
 
@@ -81,7 +88,7 @@
 {#if !tooltipContent || sidebar.isMobile}
 	{@render Button({})}
 {:else}
-	<Tooltip.Root>
+	<Tooltip.Root bind:open={tooltipOpen} {...tooltipProps}>
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
 				{@render Button({ props })}

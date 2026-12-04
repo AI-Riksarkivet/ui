@@ -19,6 +19,7 @@
 		"src/**/*.ts",
 		"src/**/*.svelte",
 		"tests/**/*.ts",
+		"scripts/**/*.ts",
 		"vite/**/*.js",
 		"vite/**/*.d.ts",
 		".storybook/**/*.ts"

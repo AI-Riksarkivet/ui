@@ -138,6 +138,20 @@ describe('DataTable row activation', () => {
 		expect(onrowclick).toHaveBeenCalledExactlyOnceWith(rows[0]);
 	});
 
+	it('names a column that shows no head, by its label or else its id in words', () => {
+		render();
+		const heads = [...document.querySelectorAll<HTMLElement>('thead th')].map((th) => ({
+			text: th.textContent?.trim(),
+			hidden: th.querySelector('.sr-only') !== null,
+		}));
+		expect(heads).toEqual([
+			{ text: 'Name', hidden: false },
+			{ text: 'Controls', hidden: false },
+			{ text: 'Row actions menu', hidden: true },
+			{ text: 'More actions', hidden: true },
+		]);
+	});
+
 	it("names the row's button as the app says", () => {
 		const { row } = render({ rowLabel: (r) => `Show the details of ${r.name}` });
 		expect(row.querySelector('[data-slot="data-table-row-action"]')?.textContent?.trim()).toBe(

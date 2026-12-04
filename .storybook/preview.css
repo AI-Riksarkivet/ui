@@ -7,3 +7,4 @@
    scanned here, for Storybook alone. */
 @source '../src/**/*.stories.svelte';
 @source '../src/**/*.stories.ts';
+@source './every-appearance.svelte';

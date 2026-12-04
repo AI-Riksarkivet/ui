@@ -6,6 +6,9 @@ import type { RowData } from '@tanstack/table-core';
 export type DataTableColumnMeta = {
 	headerClass?: string;
 	cellClass?: string;
+	/** The head's name when the column shows none (an actions column): read by assistive tech, not shown. The
+	 *  column's id, read as words, otherwise. */
+	headerLabel?: string;
 };
 
 declare module '@tanstack/table-core' {

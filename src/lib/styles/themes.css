@@ -28,10 +28,14 @@
 	--accent-l-dark: 0.8;
 }
 
-/* Paper: warm paper surfaces with a sealing-wax red. */
+/* Paper: warm paper surfaces with a sealing-wax red. Its secondary text sits further from the page than the default
+   (`--muted-fg-l-*`): the warm tone tints it toward the reddish tints it is drawn on (a pressed filter, a selected row),
+   where at the default lightness it met 4.5:1 but read faint. */
 [data-theme='paper'] {
 	--tone-h: 78;
 	--tone-c: 0.016;
+	--muted-fg-l-light: 0.4;
+	--muted-fg-l-dark: 0.8;
 	--accent-h: 24;
 	--accent-c-light: 0.15;
 	--accent-c-dark: 0.12;

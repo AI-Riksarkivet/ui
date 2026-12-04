@@ -5,21 +5,23 @@
 
 	// Sharp and quiet: the label is small uppercase with tracking (CSS `text-transform`, so the accessible name is
 	// the text as written), the primary a solid high-contrast fill in the accent, the secondary a soft tint of it,
-	// outline a 3:1 edge (WCAG 2.2 § 1.4.11), ghost nothing until hovered. A press sinks by a pixel.
+	// outline a 3:1 edge (WCAG 2.2 § 1.4.11), ghost nothing until hovered. A press sinks by a pixel. Disabled is a
+	// quiet band with muted text, never the variant faded: the variants at 45% opacity measure as low as 2.1:1, while
+	// muted text on the band reads at 5.9:1 or better in every theme (DESIGN.md, Colour).
 	export const buttonVariants = tv({
-		base: "focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:ring-destructive/40 aria-invalid:border-destructive group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-[0.75rem] leading-none font-normal tracking-[0.07em] whitespace-nowrap uppercase transition-[background-color,border-color,color,box-shadow,translate] duration-(--duration-fast) outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-1 active:not-aria-[haspopup]:translate-y-px aria-invalid:ring-2 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		base: "focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:ring-destructive/40 aria-invalid:border-destructive group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-[0.75rem] leading-none font-normal tracking-[0.07em] whitespace-nowrap uppercase transition-[background-color,border-color,color,box-shadow,translate] duration-(--duration-fast) outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-1 active:not-aria-[haspopup]:translate-y-px aria-invalid:ring-2 disabled:pointer-events-none disabled:text-muted-foreground aria-disabled:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		variants: {
 			variant: {
 				default:
-					'bg-primary text-primary-foreground hover:bg-primary-hover aria-expanded:bg-primary-hover',
+					'bg-primary text-primary-foreground hover:bg-primary-hover aria-expanded:bg-primary-hover disabled:bg-muted aria-disabled:bg-muted',
 				outline:
-					'border-field-line bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent',
+					'border-field-line bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent disabled:border-border-strong aria-disabled:border-border-strong',
 				secondary:
-					'bg-secondary text-secondary-foreground hover:bg-secondary-hover aria-expanded:bg-secondary-hover aria-pressed:bg-secondary',
+					'bg-secondary text-secondary-foreground hover:bg-secondary-hover aria-expanded:bg-secondary-hover aria-pressed:bg-secondary disabled:bg-muted aria-disabled:bg-muted',
 				ghost:
 					'text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-secondary aria-pressed:text-secondary-foreground',
 				destructive:
-					'bg-destructive/12 text-destructive-ink hover:bg-destructive hover:text-destructive-foreground focus-visible:ring-destructive',
+					'bg-destructive/12 text-destructive-ink hover:bg-destructive hover:text-destructive-foreground focus-visible:ring-destructive disabled:bg-muted aria-disabled:bg-muted',
 				link: 'text-primary tracking-normal normal-case underline-offset-4 hover:underline',
 			},
 			size: {

@@ -15,6 +15,8 @@
 	let {
 		label,
 		armedLabel = 'Press again',
+		armedName,
+		howTo = 'hold, or press twice',
 		confirmedLabel = 'Done',
 		armWindow = 4000,
 		onConfirm,
@@ -28,10 +30,14 @@
 		class: classProp,
 		...rest
 	}: {
-		/** The action, e.g. "Clear": the name reads "Clear — hold, or press twice". */
+		/** The action, e.g. "Clear": the name reads "Clear — hold, or press twice". Used as written. */
 		label: string;
 		/** Shown while one press has armed it, e.g. "Press again". */
 		armedLabel?: string;
+		/** The name and the announcement while armed, in the app's own words; "<armedLabel> — <label>" otherwise. */
+		armedName?: string;
+		/** How to confirm, after the label in the name at rest, e.g. "hold, or press twice". */
+		howTo?: string;
 		/** How long one press stays armed, in milliseconds. */
 		armWindow?: number;
 		/** Shown once the hold completes, e.g. "Deleted". */
@@ -79,13 +85,10 @@
 			armed = value;
 		},
 	});
-	const name = $derived(
-		done
-			? confirmedLabel
-			: armed
-				? `${label} — press again to confirm`
-				: `${label} — hold, or press twice`,
-	);
+	// The app's words are joined, never changed or translated: the armed face first, then the action.
+	const armedSaid = $derived(armedName ?? `${armedLabel} — ${label}`);
+	// The name starts with the face on show (WCAG 2.5.3), so a voice command that says what is seen reaches it.
+	const name = $derived(done ? confirmedLabel : armed ? armedSaid : `${label} — ${howTo}`);
 
 	$effect(() => {
 		const el = button;
@@ -110,7 +113,17 @@
 	}
 </script>
 
-{#snippet face()}
+<!-- The fill is a painted copy of the face: its words are generated content, not text, so the button's text is the
+     face's alone and its name holds it (WCAG 2.5.3). -->
+{#snippet face(painted: boolean)}
+	{#snippet text(words: string, on: boolean)}
+		{#if painted}
+			<span data-on={on} data-words={words} class={[m.face(), 'before:content-[attr(data-words)]']}
+			></span>
+		{:else}
+			<span data-on={on} class={m.face()}>{words}</span>
+		{/if}
+	{/snippet}
 	<span class={s.face()}>
 		<span class={s.icon()}>
 			<span data-on={!done} class={m.icon()}>
@@ -143,9 +156,9 @@
 			</span>
 		</span>
 		<span {@attach widthOf} class={m.frame()}>
-			<span data-on={!done && !armed} class={m.face()}>{label}</span>
-			<span data-on={!done && armed} class={m.face()}>{armedLabel}</span>
-			<span data-on={done} class={m.face()}>{confirmedLabel}</span>
+			{@render text(label, !done && !armed)}
+			{@render text(armedLabel, !done && armed)}
+			{@render text(confirmedLabel, done)}
 		</span>
 	</span>
 {/snippet}
@@ -162,19 +175,19 @@
 	aria-describedby={done ? undefined : hintId}
 	class={cn(s.root(), classProp)}
 >
-	{@render face()}
+	{@render face(false)}
 	<span
 		data-hold-fill=""
 		class={s.fill()}
 		style:clip-path={initialDone ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)'}
 		aria-hidden="true"
 	>
-		{@render face()}
+		{@render face(true)}
 	</span>
 </button>
 <span id={hintId} class="sr-only">
 	Hold for {seconds} seconds, or press twice, to confirm. With a keyboard, hold Space or Enter.
 </span>
 <span class="sr-only" role="status" aria-live="polite"
-	>{done ? confirmedLabel : armed ? `${armedLabel} to ${label.toLowerCase()}` : ''}</span
+	>{done ? confirmedLabel : armed ? armedSaid : ''}</span
 >

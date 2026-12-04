@@ -65,16 +65,19 @@ Components write `rounded-none` where a corner must be square whatever the scale
 
 A theme sets only seeds, on `[data-theme]` on `<html>`:
 
-| Seed                                    | What it sets                                                                                    |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `--tone-h`, `--tone-c`                  | The hue and chroma the neutrals are tinted with                                                 |
-| `--accent-h`                            | The accent's hue                                                                                |
-| `--accent-c-light`, `--accent-c-dark`   | The accent's chroma in each mode                                                                |
-| `--accent-l-light`, `--accent-l-dark`   | The accent's lightness in each mode                                                             |
-| `--on-accent-light`, `--on-accent-dark` | The text drawn on the accent (optional; near-white or near-black in the accent's hue otherwise) |
+| Seed                                      | What it sets                                                                                    |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `--tone-h`, `--tone-c`                    | The hue and chroma the neutrals are tinted with                                                 |
+| `--accent-h`                              | The accent's hue                                                                                |
+| `--accent-c-light`, `--accent-c-dark`     | The accent's chroma in each mode                                                                |
+| `--accent-l-light`, `--accent-l-dark`     | The accent's lightness in each mode                                                             |
+| `--on-accent-light`, `--on-accent-dark`   | The text drawn on the accent (optional; near-white or near-black in the accent's hue otherwise) |
+| `--muted-fg-l-light`, `--muted-fg-l-dark` | The secondary text's lightness in each mode (optional; 0.46 and 0.74 otherwise)                 |
 
 The mode (`.dark` on `<html>`, light otherwise) picks one of each pair (`--accent-l`, `--accent-c`, `--on-accent`) and
-sets `--ramp-dir` (1 in light, -1 in dark), the direction "one step away from the page" moves.
+sets `--ramp-dir` (1 in light, -1 in dark), the direction "one step away from the page" moves. An element carrying
+`.dark` (or `.light`) and a `data-theme` inside a page of another mode or theme derives every token again from its own
+seeds, so a panel in another appearance paints whole.
 
 ### What is derived
 
@@ -82,8 +85,8 @@ Every other colour token is computed from the seeds in OKLCH:
 
 - **Surfaces**: `--background` (the page), `--card` (a raised surface), `--popover` (what floats), `--muted` (a quiet
   band), `--sidebar`, `--input` (a field's fill), each a fixed lightness tinted by `--tone-c`.
-- **Text**: `--foreground`, `--muted-foreground` (secondary text; in dark at L 0.74 so it clears 4.5:1 on every dark
-  surface, a hovered row included).
+- **Text**: `--foreground`, `--muted-foreground` (secondary text, at L 0.46 in light and 0.74 in dark unless the theme
+  sets `--muted-fg-l-*`, so it clears 4.5:1 on every surface it is drawn on, a hovered row and a tint included).
 - **The accent family**: `--primary` (the accent itself), `--primary-foreground` (`--on-accent`), `--primary-hover`
   (one step away from the page), `--secondary` and `--secondary-foreground` (a soft tint of the accent and the text on
   it), `--secondary-hover`, `--accent` (the hover and selected surface of a row or item, a faint tint), `--ring` (the
@@ -107,23 +110,29 @@ Every token is exposed to Tailwind as a colour (`bg-card`, `text-muted-foregroun
 | --------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
 | `ink` (default) | Neutral greys        | Blue-violet                                                                                    |
 | `fjord`         | Cool blue-grey       | Sea-glass teal                                                                                 |
-| `paper`         | Warm paper           | Sealing-wax red                                                                                |
+| `paper`         | Warm paper           | Sealing-wax red; secondary text further from the page (L 0.40 light, 0.80 dark)                |
 | `moss`          | Green-grey           | Forest green                                                                                   |
 | `contrast`      | Pure black and white | Saturated blue; also sets the surfaces, secondary text and lines a hue cannot reach (7:1 text) |
 
-Every shipped accent is in the sRGB gamut at both lightnesses. Measured in the browser, every pair below passes in
-every theme and mode (the least value across the five themes is given):
+Every shipped accent is in the sRGB gamut at both lightnesses. Measured in Chromium on 2026-12-04, each token resolved by
+the browser and composited on an sRGB canvas, every pair below passes in every theme and mode (the least value across the
+five themes is given; `paper` is given apart where the walk found it faint):
 
-| Pair                        | Light | Dark  | Floor |
-| --------------------------- | ----- | ----- | ----- |
-| Text on the page            | 16.64 | 16.90 | 4.5   |
-| Muted text on the page      | 6.48  | 8.35  | 4.5   |
-| Muted text on a hovered row | 5.73  | 6.07  | 4.5   |
-| Text on the primary button  | 6.21  | 8.94  | 4.5   |
-| Accent as text              | 5.90  | 8.87  | 4.5   |
-| Destructive text            | 5.61  | 7.18  | 4.5   |
-| A field's edge              | 4.73  | 4.32  | 3     |
-| The focus ring              | 5.90  | 8.87  | 3     |
+| Pair                                                                 | Light | Dark  | Floor |
+| -------------------------------------------------------------------- | ----- | ----- | ----- |
+| Text on the page                                                     | 16.64 | 16.90 | 4.5   |
+| Muted text on the page                                               | 6.48  | 8.39  | 4.5   |
+| Muted text on a hovered row (`--accent`)                             | 5.73  | 6.07  | 4.5   |
+| Muted text on a tint (`--secondary`, `--sidebar-accent`, accent 10%) | 5.34  | 5.65  | 4.5   |
+| Muted text on a tint, `paper`                                        | 6.87  | 7.15  | 4.5   |
+| Muted text in a field (`--input`)                                    | 6.08  | 7.41  | 4.5   |
+| Text on the primary button                                           | 6.87  | 8.94  | 4.5   |
+| Text on the secondary button                                         | 10.79 | 10.61 | 4.5   |
+| A disabled button's text (any variant)                               | 5.97  | 7.25  | 4.5   |
+| Accent as text on the page                                           | 6.51  | 8.87  | 4.5   |
+| Destructive text on the page                                         | 6.96  | 8.84  | 4.5   |
+| A field's edge on the page                                           | 5.06  | 4.89  | 3     |
+| The focus ring on the page                                           | 6.51  | 8.87  | 3     |
 
 ### A custom accent
 
@@ -186,6 +195,13 @@ whatever colour the person chose.
   ramp so a full meter shows the whole ramp; unfilled blocks are `--field-line` at 22%. Bits UI keeps the
   `progressbar` role and its values; the blocks are decoration on it.
 
+## The state strip
+
+`StateStrip` is a row of counts, one per state, each a toggle button (`aria-pressed`) that filters by its state. Each
+state has a block in the ramp, spread from `--block-1` to `--block-5` across the states, and a bar under the row gives
+each its share of the whole in the same blocks. A count rolls to its new value with `RollingDigits` and stands still
+under reduced motion.
+
 ## Component conventions
 
 - **One directory per component** under `src/lib/components/<name>/`, its parts in their own `.svelte` files, an
@@ -213,11 +229,21 @@ whatever colour the person chose.
 - **Contrast floors**: 4.5:1 for text and for text on a filled control; 3:1 for a control's edge, the focus ring and a
   status mark. Every shipped theme meets them in both modes, `contrast` meets 7:1 for text, and a custom accent is
   corrected to meet them (see Colour).
+- **Disabled** is a quiet band with muted text (`bg-muted`, `text-muted-foreground`), never the control faded: a faded
+  control at 45% opacity measures as low as 2.1:1. It is not exempted from the floors here, though WCAG exempts it, because a
+  person still reads what they cannot press.
 - **Focus** is always visible: a 2px ring in `--ring` (the accent) with a 1px offset in the page colour
   (`focus-visible:ring-2 ring-offset-1`), or the destructive colour on a destructive control. Never remove an outline
   without putting the ring in its place.
-- **Keyboard**: everything a pointer can do, a keyboard can. Menus, selects, tabs, dialogs, sheets and tooltips get
-  their keys from Bits UI.
+- **Keyboard**: everything a pointer can do, a keyboard can. Menus, selects, tabs, dialogs, sheets, tooltips and the
+  date-range picker get their keys from Bits UI.
+- **A date range** (`DateRangePicker`) is two dates typed in segments (arrows step a segment and move between them,
+  digits fill it) or picked from a calendar its button opens (arrows move by day, PageUp and PageDown by month, Enter
+  picks, Escape closes); it takes and gives ISO dates, either end may stand alone, and its clear button empties both.
+- **Motion follows what Bits UI marks**: an overlay's enter and exit are written against the `data-state` it sets
+  (`open`, `closed`, and a tooltip's `delayed-open` and `instant-open`), never a `data-open` or `data-closed` it does not.
+- **An app controls a sidebar row's tooltip** through `tooltipOpen` (bindable) and `tooltipProps` (`disabled`,
+  `onOpenChange`, `delayDuration`) on `Sidebar.MenuButton`.
 - **A table row that opens stays a table row.** It never takes a role of its own (a `button` role would make its
   cells, and any link or field in them, one flat name, and take the row out of the table). It opens from a real
   button in its first cell, visually hidden and named `Open <the first column's value>` (`rowLabel` names it
@@ -238,7 +264,8 @@ whatever colour the person chose.
 - **Hold to confirm** (`HoldToConfirm`) fires a destructive action only after a press held for its duration (pointer,
   Space or Enter) **or two presses**, the first of which arms it for a few seconds: the second path is what a screen
   reader in browse mode, voice control or a switch can send. Its accessible name says both ("Clear — hold, or press
-  twice"), and arming and the outcome are announced.
+  twice"), and arming and the outcome are announced. The app's words are used as written and never translated: while
+  armed the name is "<armedLabel> — <label>", or the app's own `armedName`, and `howTo` replaces "hold, or press twice".
 - **Gated actions** (`GatedAction`) are shown disabled with their reason, never hidden: the control stays
   focusable with `aria-disabled` and its click and Enter or Space blocked, and the reason is its tooltip on hover and
   focus and its accessible description.
@@ -276,7 +303,7 @@ give them. Only Chromium is exercised in this repository.
 5. Run the Svelte autofixer on every `.svelte` and `.svelte.ts` file you wrote or changed, and fix what it reports.
 6. Use tokens only for colour, the radius scale for corners, the type scale and one weight for text, and the motion
    tokens for any transition.
-7. Run `make check`.
+7. Run `make check` and `make axe` (no serious or critical violation in any story, light and dark).
 
 ## Third-party code
 

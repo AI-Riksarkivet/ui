@@ -20,9 +20,12 @@
 
    The light set is declared on `.light` as well as on the root, and the dark set on `.dark`, so a hidden probe can
    carry either mode and a theme and read what they paint (the appearance store measures the surfaces an accent must
-   read on this way). The page itself is light unless <html> carries `.dark`. */
-:root,
-.light {
+   read on this way). `.dark` takes the whole set first and then its own overrides, so a token the dark set does not
+   name (the primary, the block ramp) is derived again from that element's seeds rather than inherited from a light
+   page around it. The page itself is light unless <html> carries `.dark`. */
+/* Geometry and motion do not change with the mode, so they are declared once, on the root, and inherited: a nested
+   `.light` or `.dark` re-declares only colour, and the reduced-motion zeroes below reach every element. */
+:root {
 	/* Near-zero radius: sharp, architectural corners. Kept as a token so a component that computes from it still works. */
 	--radius: 0px;
 
@@ -34,7 +37,11 @@
 	--ease-ui-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--ease-ui-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
+:root,
+.light,
+.dark {
 	/* The seeds' mode switch: the theme names both modes, the mode picks one. */
 	--accent-l: var(--accent-l-light);
 	--accent-c: var(--accent-c-light);
@@ -50,7 +57,7 @@
 	--popover: oklch(0.997 calc(var(--tone-c) * 0.4) var(--tone-h));
 	--popover-foreground: var(--foreground);
 	--muted: oklch(0.942 calc(var(--tone-c) * 1.4) var(--tone-h));
-	--muted-foreground: oklch(0.46 calc(var(--tone-c) * 2.2) var(--tone-h));
+	--muted-foreground: oklch(var(--muted-fg-l-light, 0.46) calc(var(--tone-c) * 2.2) var(--tone-h));
 	/* The hover/selected surface of a row or an item. */
 	--accent: oklch(0.93 calc(var(--accent-c) * 0.16) var(--accent-h));
 	--accent-foreground: var(--foreground);
@@ -147,7 +154,7 @@
 	--popover: oklch(0.225 calc(var(--tone-c) * 1.4) var(--tone-h));
 	--muted: oklch(0.235 calc(var(--tone-c) * 1.5) var(--tone-h));
 	/* L 0.74 clears 4.5:1 on every dark surface it is drawn on, a hovered row included. */
-	--muted-foreground: oklch(0.74 calc(var(--tone-c) * 1.6) var(--tone-h));
+	--muted-foreground: oklch(var(--muted-fg-l-dark, 0.74) calc(var(--tone-c) * 1.6) var(--tone-h));
 	--accent: oklch(0.29 calc(var(--accent-c) * 0.22) var(--accent-h));
 	--secondary: oklch(0.31 calc(var(--accent-c) * 0.38) var(--accent-h));
 	--secondary-foreground: oklch(0.93 calc(var(--accent-c) * 0.25) var(--accent-h));

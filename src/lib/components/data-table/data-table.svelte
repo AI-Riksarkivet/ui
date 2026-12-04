@@ -1,6 +1,6 @@
 <script lang="ts" generics="TData">
 	import type { Snippet } from 'svelte';
-	import type { Cell, Row, Table } from '@tanstack/table-core';
+	import type { Cell, Header, Row, Table } from '@tanstack/table-core';
 	import { ChevronLeft, ChevronRight, TriangleAlert } from '@lucide/svelte';
 	import * as TablePrimitive from '../table/index.js';
 	import { Button } from '../button/index.js';
@@ -69,6 +69,29 @@
 		const text = value === null || value === undefined ? '' : String(value).trim();
 		return text ? `Open ${text}` : `Open row ${row.index + 1}`;
 	}
+
+	/** A column id read as words for a head that shows none: `row_actions`, `row-actions` and `rowActions` are all
+	 *  "Row actions", where a screen reader would read the raw id's punctuation aloud. */
+	function idAsWords(id: string): string {
+		const words = id
+			.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+			.split(/[\s_-]+/)
+			.filter(Boolean)
+			.join(' ')
+			.toLowerCase();
+		return words.charAt(0).toUpperCase() + words.slice(1);
+	}
+
+	/** Whether a column's head shows nothing: no `header` in its def, or one that renders nothing (the table engine's
+	 *  default header is the accessor's key, and nothing for a display column such as row actions). */
+	function showsNone(header: Header<TData, unknown>): boolean {
+		const content = header.column.columnDef.header;
+		if (typeof content === 'function') {
+			const shown: unknown = content(header.getContext());
+			return shown === null || shown === undefined || shown === '';
+		}
+		return content === undefined || content === '';
+	}
 </script>
 
 <!-- The table CARD owns containment: `min-w-0` + `max-w-full` so a wide table can never push the
@@ -91,7 +114,15 @@
 								header.column.columnDef.meta?.headerClass,
 							)}
 						>
-							{#if !header.isPlaceholder}
+							{#if header.isPlaceholder}
+								<!-- A group's placeholder cell spans nothing of its own. -->
+							{:else if showsNone(header)}
+								<!-- A column that shows no head (an actions column) is still named for whoever reads the table
+								     by its headers: its `meta.headerLabel`, else its id in words. -->
+								<span class="sr-only"
+									>{header.column.columnDef.meta?.headerLabel ?? idAsWords(header.column.id)}</span
+								>
+							{:else}
 								<FlexRender
 									content={header.column.columnDef.header}
 									context={header.getContext()}

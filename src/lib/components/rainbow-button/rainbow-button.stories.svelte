@@ -11,5 +11,7 @@
 <!-- The design's ONE loud affordance — entry points that summon a model. Anything quieter is a
      plain Button; if two of these ever sit on one screen, one of them is wrong. -->
 <Story name="Default">
-	<RainbowButton>✦ AI assist</RainbowButton>
+	{#snippet template(args)}
+		<RainbowButton {...args}>✦ AI assist</RainbowButton>
+	{/snippet}
 </Story>

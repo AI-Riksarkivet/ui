@@ -56,3 +56,15 @@
 		<Button {...args}>Disabled</Button>
 	{/snippet}
 </Story>
+
+<!-- Every variant disabled: a quiet band with muted text, readable in every theme and mode, and no hover. -->
+<Story name="Disabled, every variant">
+	{#snippet template(args)}
+		<div class="flex flex-wrap items-center gap-2">
+			{#each ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'] as const as variant (variant)}
+				<Button {...args} {variant} disabled>{variant}</Button>
+			{/each}
+			<Button {...args} href="#disabled" disabled>As a link</Button>
+		</div>
+	{/snippet}
+</Story>

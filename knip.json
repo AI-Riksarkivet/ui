@@ -8,7 +8,8 @@
 		"src/lib/**/index.{ts,js}",
 		"src/lib/hooks/color-mode.svelte.ts",
 		"src/lib/motion.ts",
-		"vite/index.js"
+		"vite/index.js",
+		"scripts/*.ts"
 	],
-	"project": ["src/**/*.{ts,js,svelte}", "vite/**/*.js"]
+	"project": ["src/**/*.{ts,js,svelte}", "vite/**/*.js", "scripts/**/*.ts"]
 }
