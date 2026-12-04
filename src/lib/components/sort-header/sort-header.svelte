@@ -24,8 +24,10 @@
 <th
 	class="text-muted-foreground px-3 py-2 text-[0.6875rem] font-normal tracking-[0.07em] uppercase {className}"
 >
+	<!-- A button does not inherit its head's case (the browser's own sheet sets `text-transform: none` on it), so it says
+	     `uppercase` itself: every table head is one small uppercase label. -->
 	<button
-		class="hover:text-foreground inline-flex items-center gap-1 transition-colors {active
+		class="hover:text-foreground inline-flex items-center gap-1 uppercase transition-colors duration-(--duration-fast) ease-(--ease-ui-out) {active
 			? 'text-foreground'
 			: ''}"
 		onclick={() => onsort(col)}

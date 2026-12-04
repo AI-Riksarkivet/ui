@@ -6,7 +6,8 @@
 	// `header: ({ column }) => renderComponent(DataTableHeaderButton, { label: 'Name',
 	//   sorted: column.getIsSorted(), onclick: column.getToggleSortingHandler() })`.
 	// Same visual language as the plain SortHeader (chevrons, muted→foreground on active), but
-	// context-free so tanstack owns the sort state.
+	// context-free so tanstack owns the sort state. A button does not inherit its head's case (the browser's own sheet
+	// sets `text-transform: none` on it), so it says `uppercase` itself: every table head is one small uppercase label.
 	let {
 		label,
 		sorted = false,
@@ -24,7 +25,7 @@
 <button
 	type="button"
 	class={cn(
-		'hover:text-foreground inline-flex items-center gap-1 transition-colors',
+		'hover:text-foreground inline-flex items-center gap-1 uppercase transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
 		sorted && 'text-foreground',
 		className,
 	)}

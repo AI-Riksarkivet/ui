@@ -152,27 +152,32 @@
 			} catch {}
 		}}
 		title="Drag to resize · double-click to reset"
-		class="group border-border bg-secondary/40 hover:bg-primary/30 active:bg-primary/40 focus-visible:bg-primary/40 relative
-           flex items-center justify-center
-           transition-colors focus-visible:outline-none focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-inset"
+		data-slot="resizable-split-handle"
+		class="group focus-visible:bg-ring focus-visible:ring-ring relative flex items-center justify-center bg-transparent transition-colors duration-(--duration-fast) ease-(--ease-ui-out) outline-none focus-visible:ring-2 focus-visible:ring-inset"
 		class:cursor-col-resize={!vertical}
 		class:cursor-row-resize={vertical}
-		class:border-x={!vertical}
-		class:border-y={vertical}
 	>
-		<!-- Persistent grip dots so it's obvious the bar is draggable -->
+		<!-- The handle is found by its line and grip, both in the control-edge colour, which reads at 3:1 or better on the page
+		     and on any surface a pane is drawn on (WCAG 1.4.11); hovered or dragged they turn to the foreground, and with the
+		     keyboard the whole bar is the focus ring with the line and grip on it in the accent's own text colour. -->
 		<span
 			aria-hidden="true"
-			class="text-muted-foreground/70 group-hover:text-foreground flex gap-0.5"
-			class:flex-col={!vertical}
-			class:flex-row={vertical}
-		>
-			<span class="size-0.5 rounded-full bg-current"></span>
-			<span class="size-0.5 rounded-full bg-current"></span>
-			<span class="size-0.5 rounded-full bg-current"></span>
-			<span class="size-0.5 rounded-full bg-current"></span>
-			<span class="size-0.5 rounded-full bg-current"></span>
-		</span>
+			data-slot="resizable-split-line"
+			class={[
+				'bg-field-line group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none absolute transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
+				vertical
+					? 'inset-x-0 top-1/2 h-px -translate-y-1/2'
+					: 'inset-y-0 left-1/2 w-px -translate-x-1/2',
+			]}
+		></span>
+		<span
+			aria-hidden="true"
+			data-slot="resizable-split-grip"
+			class={[
+				'bg-field-line group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none relative transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
+				vertical ? 'h-1 w-6' : 'h-6 w-1',
+			]}
+		></span>
 		<!-- Hover tooltip that confirms the affordance -->
 		<span
 			class="border-border bg-card text-muted-foreground pointer-events-none absolute top-1/2 left-1/2

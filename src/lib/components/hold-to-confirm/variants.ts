@@ -21,7 +21,9 @@ export const holdToConfirm = tv({
 				fill: 'bg-primary text-primary-foreground',
 			},
 			destructive: {
-				root: 'border-destructive/45 text-destructive-ink hover:bg-destructive/10 data-[state=armed]:bg-destructive/14 data-[state=armed]:border-destructive bg-transparent',
+				// The edge is the destructive colour whole: a control's boundary reads at 3:1 on the page (WCAG 1.4.11), and the
+				// destructive colour is 3:1 or better as a mark in every theme; arming is told by the tint.
+				root: 'border-destructive text-destructive-ink hover:bg-destructive/10 data-[state=armed]:bg-destructive/14 bg-transparent',
 				fill: 'bg-destructive text-destructive-foreground',
 			},
 		},

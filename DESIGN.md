@@ -55,7 +55,9 @@ Components write `rounded-none` where a corner must be square whatever the scale
 | `text-4xl`  | 3.5rem    | 0.98        | -0.04em  |
 
 - **Uppercase is a label.** Anything set `uppercase` tracks at 0.07em unless a utility says otherwise. Buttons, tab
-  labels, table heads, group labels and badges are small uppercase labels (0.6875rem to 0.75rem). Uppercase is CSS
+  labels, table heads, group labels and badges are small uppercase labels (0.6875rem to 0.75rem). Every table head is
+  one case, a sortable one included: the browser's own sheet gives a `<button>` `text-transform: none`, so a button
+  that heads a column says `uppercase` itself rather than inheriting it. Uppercase is CSS
   only (`text-transform`): the text in the markup, and so the accessible name, is written in sentence case.
 - Headings (`h1` to `h4`) balance their lines.
 
@@ -133,6 +135,10 @@ five themes is given; `paper` is given apart where the walk found it faint):
 | Destructive text on the page                                         | 6.96  | 8.84  | 4.5   |
 | A field's edge on the page                                           | 5.06  | 4.89  | 3     |
 | The focus ring on the page                                           | 6.51  | 8.87  | 3     |
+| A destructive hold-to-confirm's edge on the page                     | 5.61  | 7.18  | 3     |
+| A split handle's line and grip at rest, on the page and either pane  | 4.64  | 4.23  | 3     |
+| A split handle with the keyboard, against either pane                | 5.95  | 7.67  | 3     |
+| A split handle's line and grip on its focus fill                     | 6.87  | 8.94  | 3     |
 
 ### A custom accent
 
@@ -269,6 +275,10 @@ under reduced motion.
 - **Gated actions** (`GatedAction`) are shown disabled with their reason, never hidden: the control stays
   focusable with `aria-disabled` and its click and Enter or Space blocked, and the reason is its tooltip on hover and
   focus and its accessible description.
+- **A split's handle** (`ResizableSplit`) is a button found by a 1px line and a short grip in `--field-line`, the
+  control edge, on the page between the panes; hovered or dragged they turn to the foreground, and with the keyboard the
+  whole bar is filled with `--ring`, the line and grip on it in `--primary-foreground`. Arrows move it, a double-click
+  resets it.
 - **Decoration is hidden**: the block mark without a label, the meter's blocks, a theme swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.
 
