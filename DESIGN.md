@@ -208,6 +208,20 @@ state has a block in the ramp, spread from `--block-1` to `--block-5` across the
 each its share of the whole in the same blocks. A count rolls to its new value with `RollingDigits` and stands still
 under reduced motion.
 
+## The class mark and the status mark
+
+- **`ClassMark`** is a small square in a class's own colour, the one colour in the package that is not a token: only
+  the caller knows it, so it is given as `#rgb` or `#rrggbb` (anything else is a `TypeError`). With a `number` (a
+  track's, say) it widens to carry it in tabular figures, in black or white, whichever has the higher contrast with
+  the colour (`inkOn`); the better of the two is never under √21 ≈ 4.58:1, so the number reads at AA on any colour.
+  Without a colour it is the mark of no class, an empty square with a dashed edge in `--muted-foreground`. It is
+  decoration (`aria-hidden`) unless it is given a `label`, which makes it an image of that name.
+- **`StatusMark`** is the badge's tone square standing alone: `neutral` (`--muted-foreground`), `accent`
+  (`--primary`), `success`, `warning`, `destructive`, in `sm`, `md` or `lg`, each 3:1 or better as a mark on the page.
+  A colour says nothing to a person who cannot see it, so its `label` is a visually hidden word beside it; without one
+  it is decoration (`aria-hidden`), for a caller that says the status in words elsewhere.
+- Both are square, as every mark here is.
+
 ## Component conventions
 
 - **One directory per component** under `src/lib/components/<name>/`, its parts in their own `.svelte` files, an
@@ -302,7 +316,8 @@ under reduced motion.
   element is a line, each cut with an ellipsis on its own and keeping the caller's attributes. A row whose item has no
   name of its own is `unnamed`: the label says what stands in for the name in the secondary text's colour (never
   italic: only the upright face is loaded, and a synthesised slant is as false as a synthesised bold).
-- **Decoration is hidden**: the block mark without a label, the meter's blocks, a theme swatch are `aria-hidden`.
+- **Decoration is hidden**: the block mark, a class mark and a status mark without a label, the meter's blocks, a theme
+  swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.
 
 ## Minimum browsers

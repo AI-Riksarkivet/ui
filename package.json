@@ -49,6 +49,10 @@
 			"types": "./src/lib/components/chip/index.ts",
 			"svelte": "./src/lib/components/chip/index.ts"
 		},
+		"./class-mark": {
+			"types": "./src/lib/components/class-mark/index.ts",
+			"svelte": "./src/lib/components/class-mark/index.ts"
+		},
 		"./collapsible": {
 			"types": "./src/lib/components/collapsible/index.ts",
 			"svelte": "./src/lib/components/collapsible/index.ts"
@@ -172,6 +176,10 @@
 		"./state-strip": {
 			"types": "./src/lib/components/state-strip/index.ts",
 			"svelte": "./src/lib/components/state-strip/index.ts"
+		},
+		"./status-mark": {
+			"types": "./src/lib/components/status-mark/index.ts",
+			"svelte": "./src/lib/components/status-mark/index.ts"
 		},
 		"./switch": {
 			"types": "./src/lib/components/switch/index.ts",

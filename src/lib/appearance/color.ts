@@ -86,13 +86,19 @@ export const over = (front: Rgb, alpha: number, back: Rgb): Rgb => [
 	Math.round(front[2] * alpha + back[2] * (1 - alpha)),
 ];
 
-/** `#rgb` or `#rrggbb` as OKLCH; null for anything else. */
-export function hexToOklch(hex: string): Oklch | null {
+/** `#rgb` or `#rrggbb` as sRGB; null for anything else. */
+export function hexToRgb(hex: string): Rgb | null {
 	const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
 	if (!match?.[1]) return null;
 	const digits = match[1].length === 3 ? [...match[1]].map((d) => d + d).join('') : match[1];
 	const [r = 0, g = 0, b = 0] = [0, 2, 4].map((i) => parseInt(digits.slice(i, i + 2), 16));
-	return rgbToOklch([r, g, b]);
+	return [r, g, b];
+}
+
+/** `#rgb` or `#rrggbb` as OKLCH; null for anything else. */
+export function hexToOklch(hex: string): Oklch | null {
+	const rgb = hexToRgb(hex);
+	return rgb ? rgbToOklch(rgb) : null;
 }
 
 /** The colour as `#rrggbb`, clipped into sRGB. */
