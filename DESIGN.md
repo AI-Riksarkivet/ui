@@ -279,6 +279,15 @@ under reduced motion.
   control edge, on the page between the panes; hovered or dragged they turn to the foreground, and with the keyboard the
   whole bar is filled with `--ring`, the line and grip on it in `--primary-foreground`. Arrows move it, a double-click
   resets it.
+- **A tree** (`FileTree`) is one tab stop (the selected row, else the first): Up and Down move, Right opens a folder
+  or moves into it, Left closes it or goes to its parent, Home and End jump, Enter and Space activate. A row with an
+  `href` is a link in the treeitem role (the navigation treeview): it is followed as any link is, and the page it is
+  marks the row `aria-current="page"`. A folder whose children are still loading says so on a line of its own and is
+  `aria-busy`. Rows ease in as they mount and folders open by their height, both stopped under reduced motion.
+- **A combobox** (`Combobox`) is a field-like button in the combobox role, named by the app (`aria-label`), whose popup
+  holds a search field over a listbox of rows. **A command palette** (`Command.Dialog`) is the same command in a
+  dialog, named and described for a screen reader by visually hidden text. A command's search says how many rows
+  match once typing settles. `Empty` and `Loading` sit beside the listbox, since a listbox may hold only rows.
 - **Decoration is hidden**: the block mark without a label, the meter's blocks, a theme swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.
 
