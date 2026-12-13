@@ -298,7 +298,10 @@ under reduced motion.
   it. Selected it takes the table's selected row and a 2px accent bar at its start. With the keyboard its ring is drawn
   inside it. It says it is selected in one of three ways (`selection`): as an `option` of the caller's listbox
   (`aria-selected`), as the `current` row of a plain list (`aria-current`), or as one of many `pressed`
-  (`aria-pressed`).
+  (`aria-pressed`). Its secondary text is a line given as a string, or several lines as a snippet whose every top-level
+  element is a line, each cut with an ellipsis on its own and keeping the caller's attributes. A row whose item has no
+  name of its own is `unnamed`: the label says what stands in for the name in the secondary text's colour (never
+  italic: only the upright face is loaded, and a synthesised slant is as false as a synthesised bold).
 - **Decoration is hidden**: the block mark without a label, the meter's blocks, a theme swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.
 

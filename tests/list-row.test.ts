@@ -2,6 +2,7 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ListRow } from '../src/lib/components/list-row/index.js';
+import ListRowLinesHost from './fixtures/list-row-lines-host.svelte';
 
 let mounted: ReturnType<typeof mount> | null = null;
 afterEach(() => {
@@ -69,5 +70,38 @@ describe('a list row', () => {
 		expect(row.querySelector('[data-slot="list-row-description"]')?.textContent).toBe(
 			'One sheet, 1790',
 		);
+	});
+
+	it('takes several secondary lines as a snippet, each keeping its own attributes', () => {
+		mounted = mount(ListRowLinesHost, {
+			target: document.body,
+			props: {
+				lines: [
+					{ key: 'time', text: '0:01.0–0:02.5' },
+					{ key: 'made', text: 'model 1 · 0.91' },
+				],
+			},
+		});
+		flushSync();
+		const lines = document.querySelector('[data-slot="list-row-description"]')!;
+		expect([...lines.children].map((line) => line.getAttribute('data-line'))).toEqual([
+			'time',
+			'made',
+		]);
+		expect(lines.querySelector('[data-line="made"]')?.textContent).toBe('model 1 · 0.91');
+	});
+
+	it('draws no secondary text for an empty one', () => {
+		expect(render({ description: '' }).querySelector('[data-slot="list-row-description"]')).toBe(
+			null,
+		);
+	});
+
+	it('marks a label that stands in for a missing name, and only then', () => {
+		const label = (row: HTMLElement) => row.querySelector('[data-slot="list-row-label"]')!;
+		const unnamed = label(render({ label: 'No class yet', unnamed: true }));
+		expect(unnamed.hasAttribute('data-unnamed')).toBe(true);
+		expect(unnamed.textContent).toBe('No class yet');
+		expect(label(render({})).hasAttribute('data-unnamed')).toBe(false);
 	});
 });
