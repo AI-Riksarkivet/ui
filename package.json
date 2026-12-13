@@ -105,6 +105,10 @@
 			"types": "./src/lib/components/input/index.ts",
 			"svelte": "./src/lib/components/input/index.ts"
 		},
+		"./list-row": {
+			"types": "./src/lib/components/list-row/index.ts",
+			"svelte": "./src/lib/components/list-row/index.ts"
+		},
 		"./motion": {
 			"types": "./src/lib/motion.ts",
 			"svelte": "./src/lib/motion.ts"

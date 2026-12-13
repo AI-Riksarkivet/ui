@@ -288,6 +288,17 @@ under reduced motion.
   holds a search field over a listbox of rows. **A command palette** (`Command.Dialog`) is the same command in a
   dialog, named and described for a screen reader by visually hidden text. A command's search says how many rows
   match once typing settles. `Empty` and `Loading` sit beside the listbox, since a listbox may hold only rows.
+- **A chip that is pressed** (`ChipButton`) is a button named by its whole label, which is cut with an ellipsis at its
+  max width only on screen. Selected it takes the accent's solid fill and `aria-current`. Its fills are opaque (the
+  accent tone is the accent mixed into the page colour), so it reads the same over a picture or a canvas. Its height
+  and font size are the caller's; its horizontal padding is `CHIP_PADDING_X` pixels a side, so a caller can measure a
+  chip before it is drawn. `focusable={false}` is for a pointer-only overlay whose keyboard route is elsewhere: a
+  press never moves focus and Tab never stops on it.
+- **A list row** (`ListRow`) is a button that owns no scrolling and no keys, so a virtualized list places and sizes
+  it. Selected it takes the table's selected row and a 2px accent bar at its start. With the keyboard its ring is drawn
+  inside it. It says it is selected in one of three ways (`selection`): as an `option` of the caller's listbox
+  (`aria-selected`), as the `current` row of a plain list (`aria-current`), or as one of many `pressed`
+  (`aria-pressed`).
 - **Decoration is hidden**: the block mark without a label, the meter's blocks, a theme swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.
 
