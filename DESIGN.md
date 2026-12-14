@@ -188,7 +188,9 @@ rather than grey, stronger in dark. `shadow-sm` and below are `none`; `shadow`, 
 Under `prefers-reduced-motion: reduce` the three durations are 0ms, so anything that reads the tokens stops moving;
 components also write `motion-reduce:` utilities where a transition is not token-driven. A theme or mode switch
 repaints at once: `.appearance-switching` suppresses every transition for two frames. The GSAP attachments in
-`@riksarkivet/ui/motion` check reduced motion themselves.
+`@riksarkivet/ui/motion` check reduced motion themselves. `enter` and `stagger` fade with `autoAlpha`, which holds `visibility: hidden` until
+the tween ends; `keepVisible` fades opacity alone, for a region that must stay in the accessibility tree while it
+settles (a page's main content).
 
 ## The block mark and the block meter
 
@@ -206,7 +208,8 @@ whatever colour the person chose.
 `StateStrip` is a row of counts, one per state, each a toggle button (`aria-pressed`) that filters by its state. Each
 state has a block in the ramp, spread from `--block-1` to `--block-5` across the states, and a bar under the row gives
 each its share of the whole in the same blocks. A count rolls to its new value with `RollingDigits` and stands still
-under reduced motion.
+under reduced motion. `bar={false}` leaves the bar out where the counts alone are the point (a single-choice filter
+row over a log).
 
 ## The class mark and the status mark
 
@@ -279,13 +282,17 @@ under reduced motion.
   close label are the app's (`mobileTitle`, `mobileDescription`, `mobileCloseLabel` on `Sidebar.Root`). It folds at
   `SHELL_COLLAPSE_BREAKPOINT` (1024px), which `IsMobile` asks about by default, so an app's top bar folds with it.
 - **A select says what it holds**: its trigger is named by its label and the value it shows ("Sort by Created"), so
-  the name holds the visible text (WCAG 2.5.3), and a disabled option carries `aria-disabled="true"` (Bits UI marks it
+  the name holds the visible text (WCAG 2.5.3); given an `id` and no `ariaLabel`, a `Field`'s label names it instead, and a disabled option carries `aria-disabled="true"` (Bits UI marks it
   only with `data-disabled`).
 - **Hold to confirm** (`HoldToConfirm`) fires a destructive action only after a press held for its duration (pointer,
   Space or Enter) **or two presses**, the first of which arms it for a few seconds: the second path is what a screen
   reader in browse mode, voice control or a switch can send. Its accessible name says both ("Clear — hold, or press
   twice"), and arming and the outcome are announced. The app's words are used as written and never translated: while
   armed the name is "<armedLabel> — <label>", or the app's own `armedName`, and `howTo` replaces "hold, or press twice".
+- **Destroying by name** (`ConfirmByName`) asks for the name of what goes, typed into a labelled field; its action is
+  armed only while the field holds the name exactly and is disarmed by any edit after, Enter confirms once armed, and
+  a refusal is shown beside the field (`role="alert"`) with the dialog left open. Used where a hold or two presses is
+  too cheap for what cannot come back.
 - **Gated actions** (`GatedAction`) are shown disabled with their reason, never hidden: the control stays
   focusable with `aria-disabled` and its click and Enter or Space blocked, and the reason is its tooltip on hover and
   focus and its accessible description.
@@ -316,6 +323,30 @@ under reduced motion.
   element is a line, each cut with an ellipsis on its own and keeping the caller's attributes. A row whose item has no
   name of its own is `unnamed`: the label says what stands in for the name in the secondary text's colour (never
   italic: only the upright face is loaded, and a synthesised slant is as false as a synthesised bold).
+- **A message in the page** (`Alert`) is announced by its occasion, not its tone (`live`): a state that stands on the
+  page once a read lands is `polite` (`role="status"`, the default), whatever its tone; the outcome of something the
+  reader just did, a refusal above all, is `assertive` (`role="alert"`). The tone is a 2px edge and a tint, and the
+  text stays the foreground, so every tone reads at AA. Dismissed, it folds its row shut.
+- **Nothing here** (`Empty`) is plain markup: its media is `aria-hidden`, its title and description carry the meaning,
+  and a page that needs the title as a heading puts one inside it.
+- **A wait** (`Spinner`) is a `status` region that mounts empty and is given its words a frame later ("Loading
+  members"), visible with `showLabel` and visually hidden otherwise: a screen reader announces text that changes in a
+  live region it already knows, and reads neither a region inserted already full nor its `aria-label` reliably. Under
+  reduced motion it turns slowly rather than stopping, which would read as a hang.
+- **A field** (`Field`) wires its label, description and error to the control by id: the control is drawn from a
+  snippet given `id`, `aria-describedby` and `aria-invalid`, so the label names it, the description and the error
+  describe it, and the error (`role="alert"`) is read as it appears. The description and the error are body text
+  (13 px). A placeholder is never the label.
+- **A diff** (`DiffTable`) is a table whose rows are headed by their field, each row's kind said in words as well as by
+  its sign and tint (added, removed, changed, a change read as "before, now after"). Read-only unless `selectable`,
+  which gives each row a named checkbox and the table an Apply.
+- **A breadcrumb** (`Breadcrumb`) is a named `nav` landmark over a list; the current page is text with
+  `aria-current="page"`, a level that is no page is plain text, and a folded middle is a named button opening a menu of
+  the hidden levels (`foldTrail` keeps the first level and the current page).
+- **Code** (`CodeBlock`) is plain text in a focusable, named `region`, so a keyboard can scroll a long line; line
+  numbers are a CSS counter, so a copied selection carries none. No highlighter is bundled.
+- **A toast** (`Toaster`, on the optional peer `svelte-sonner`) is styled from the tokens; sonner keeps its live region,
+  its keyboard focus (Alt+T) and its timing.
 - **Decoration is hidden**: the block mark, a class mark and a status mark without a label, the meter's blocks, a theme
   swatch are `aria-hidden`.
 - **Uppercase is CSS**, so screen readers read the words as written.

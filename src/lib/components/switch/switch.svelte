@@ -10,6 +10,11 @@
 		checked?: boolean;
 		class?: string;
 		'aria-label'?: string;
+		/** A field's wiring (`Field.Root` hands these to its control), so a field's label names the switch. */
+		id?: string;
+		'aria-describedby'?: string;
+		'aria-invalid'?: boolean | 'true' | 'false';
+		'aria-required'?: boolean | 'true' | 'false';
 		/** Fires on user interaction only, like the Slider's `onValueChange`. Lets a caller whose truth
 		 *  lives in a PROP write straight to that prop instead of mirroring it into local `$state` and
 		 *  syncing back with an `$effect` — a mirror goes stale the moment the parent replaces the prop,

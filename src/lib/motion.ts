@@ -10,16 +10,23 @@
 import type { Attachment } from 'svelte/attachments';
 import { gsap, reduced } from './gsap';
 
+/** How an entrance fades: `autoAlpha` also holds `visibility: hidden` until it ends, which keeps the element out of
+ *  the accessibility tree and from the pointer meanwhile; `keepVisible` fades opacity alone, for a region that must
+ *  stay reachable while it settles (a page's main content). */
+function fade(keepVisible: boolean | undefined): { opacity: 0 } | { autoAlpha: 0 } {
+	return keepVisible ? { opacity: 0 } : { autoAlpha: 0 };
+}
+
 /** Fade + rise in once on mount. */
 export function enter(
-	opts: { y?: number; delay?: number; duration?: number } = {},
+	opts: { y?: number; delay?: number; duration?: number; keepVisible?: boolean } = {},
 ): Attachment<HTMLElement> {
-	const { y = 12, delay = 0, duration = 0.5 } = opts;
+	const { y = 12, delay = 0, duration = 0.5, keepVisible } = opts;
 	return (node) => {
 		if (reduced()) return;
 		const tw = gsap.from(node, {
 			y,
-			autoAlpha: 0,
+			...fade(keepVisible),
 			duration,
 			delay,
 			clearProps: 'transform,opacity,visibility',
@@ -30,14 +37,14 @@ export function enter(
 
 /** Stagger the element's direct children in on mount (for groups that mount together). */
 export function stagger(
-	opts: { y?: number; each?: number; delay?: number } = {},
+	opts: { y?: number; each?: number; delay?: number; keepVisible?: boolean } = {},
 ): Attachment<HTMLElement> {
-	const { y = 10, each = 0.06, delay = 0 } = opts;
+	const { y = 10, each = 0.06, delay = 0, keepVisible } = opts;
 	return (node) => {
 		if (reduced()) return;
 		const tw = gsap.from(node.children, {
 			y,
-			autoAlpha: 0,
+			...fade(keepVisible),
 			duration: 0.5,
 			delay,
 			stagger: each,

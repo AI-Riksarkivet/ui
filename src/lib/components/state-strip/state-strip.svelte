@@ -15,6 +15,7 @@
 		label,
 		multiple = true,
 		format,
+		bar = true,
 		class: className,
 	}: {
 		/** The states, in the order they are shown. */
@@ -29,6 +30,8 @@
 		multiple?: boolean;
 		/** Formats a count, e.g. a cap ("99+"); its digits roll. */
 		format?: (count: number) => string;
+		/** Draw the bar of shares under the row (on by default); off where the counts alone are the point. */
+		bar?: boolean;
 		class?: string;
 	} = $props();
 
@@ -74,13 +77,15 @@
 			</button>
 		{/each}
 	</div>
-	<div aria-hidden="true" data-slot="state-strip-bar" class="bg-muted flex h-1.5 w-full gap-px">
-		{#each items as item, i (item.value)}
-			<span
-				class="h-full basis-0 transition-[flex-grow] duration-(--duration-slow) ease-(--ease-ui-out) motion-reduce:transition-none"
-				style:flex-grow={parts[i] ?? 0}
-				style:background-color="var(--block-{rampStep(i, items.length)})"
-			></span>
-		{/each}
-	</div>
+	{#if bar}
+		<div aria-hidden="true" data-slot="state-strip-bar" class="bg-muted flex h-1.5 w-full gap-px">
+			{#each items as item, i (item.value)}
+				<span
+					class="h-full basis-0 transition-[flex-grow] duration-(--duration-slow) ease-(--ease-ui-out) motion-reduce:transition-none"
+					style:flex-grow={parts[i] ?? 0}
+					style:background-color="var(--block-{rampStep(i, items.length)})"
+				></span>
+			{/each}
+		</div>
+	{/if}
 </div>

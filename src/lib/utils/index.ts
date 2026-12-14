@@ -1,4 +1,5 @@
 export { cn } from './cn.js';
+export { formatBytes } from './bytes.js';
 export {
 	toDate,
 	formatAbsolute,

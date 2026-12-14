@@ -52,6 +52,8 @@
 	}}
 />
 
+<Story name="Without the bar" args={{ bar: false, multiple: false }} />
+
 <Story name="Nothing counted" args={{ items: ITEMS.map((i) => ({ ...i, count: 0 })) }} />
 
 <Story name="Capped at 99+" args={{ format: (n: number) => (n > 99 ? '99+' : String(n)) }} />

@@ -21,6 +21,7 @@
 		options,
 		placeholder = 'Select…',
 		ariaLabel,
+		id,
 		disabled = false,
 		onValueChange,
 	}: {
@@ -28,6 +29,8 @@
 		options: SelectOption[];
 		placeholder?: string;
 		ariaLabel?: string;
+		/** The trigger's id, so a `<label for>` (a `Field`'s label) names it. */
+		id?: string;
 		disabled?: boolean;
 		/** Fired after `value` changes. Bits UI's `Select.Root` has always had this; not passing it
 		 *  through forced consumers to watch `value` from an `$effect` and assign state there, which
@@ -44,6 +47,7 @@
 
 <Select.Root type="single" bind:value items={options} {disabled} {onValueChange}>
 	<Select.Trigger
+		{id}
 		aria-labelledby={ariaLabel ? `${uid}-label ${uid}-value` : undefined}
 		data-slot="select-trigger"
 		class="bg-input border-field-line hover:bg-accent/60 focus-visible:border-primary data-[state=open]:border-primary inline-flex h-8 min-w-30 items-center justify-between gap-2 rounded-none border-0 border-b px-2.5 text-sm transition-[background-color,border-color,box-shadow] duration-(--duration-fast) focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[state=open]:shadow-[inset_0_-1px_0_0_var(--primary)]"

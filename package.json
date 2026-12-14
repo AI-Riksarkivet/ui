@@ -13,6 +13,10 @@
 			"types": "./src/lib/index.ts",
 			"svelte": "./src/lib/index.ts"
 		},
+		"./alert": {
+			"types": "./src/lib/components/alert/index.ts",
+			"svelte": "./src/lib/components/alert/index.ts"
+		},
 		"./alert-dialog": {
 			"types": "./src/lib/components/alert-dialog/index.ts",
 			"svelte": "./src/lib/components/alert-dialog/index.ts"
@@ -32,6 +36,10 @@
 		"./block-mark": {
 			"types": "./src/lib/components/block-mark/index.ts",
 			"svelte": "./src/lib/components/block-mark/index.ts"
+		},
+		"./breadcrumb": {
+			"types": "./src/lib/components/breadcrumb/index.ts",
+			"svelte": "./src/lib/components/breadcrumb/index.ts"
 		},
 		"./button": {
 			"types": "./src/lib/components/button/index.ts",
@@ -53,6 +61,10 @@
 			"types": "./src/lib/components/class-mark/index.ts",
 			"svelte": "./src/lib/components/class-mark/index.ts"
 		},
+		"./code-block": {
+			"types": "./src/lib/components/code-block/index.ts",
+			"svelte": "./src/lib/components/code-block/index.ts"
+		},
 		"./collapsible": {
 			"types": "./src/lib/components/collapsible/index.ts",
 			"svelte": "./src/lib/components/collapsible/index.ts"
@@ -68,6 +80,10 @@
 		"./command": {
 			"types": "./src/lib/components/command/index.ts",
 			"svelte": "./src/lib/components/command/index.ts"
+		},
+		"./confirm-by-name": {
+			"types": "./src/lib/components/confirm-by-name/index.ts",
+			"svelte": "./src/lib/components/confirm-by-name/index.ts"
 		},
 		"./copy-button": {
 			"types": "./src/lib/components/copy-button/index.ts",
@@ -85,9 +101,17 @@
 			"types": "./src/lib/components/dialog/index.ts",
 			"svelte": "./src/lib/components/dialog/index.ts"
 		},
+		"./diff-table": {
+			"types": "./src/lib/components/diff-table/index.ts",
+			"svelte": "./src/lib/components/diff-table/index.ts"
+		},
 		"./dropdown-menu": {
 			"types": "./src/lib/components/dropdown-menu/index.ts",
 			"svelte": "./src/lib/components/dropdown-menu/index.ts"
+		},
+		"./empty": {
+			"types": "./src/lib/components/empty/index.ts",
+			"svelte": "./src/lib/components/empty/index.ts"
 		},
 		"./field": {
 			"types": "./src/lib/components/field/index.ts",
@@ -173,6 +197,10 @@
 			"types": "./src/lib/components/sort-header/index.ts",
 			"svelte": "./src/lib/components/sort-header/index.ts"
 		},
+		"./spinner": {
+			"types": "./src/lib/components/spinner/index.ts",
+			"svelte": "./src/lib/components/spinner/index.ts"
+		},
 		"./state-strip": {
 			"types": "./src/lib/components/state-strip/index.ts",
 			"svelte": "./src/lib/components/state-strip/index.ts"
@@ -196,6 +224,10 @@
 		"./textarea": {
 			"types": "./src/lib/components/textarea/index.ts",
 			"svelte": "./src/lib/components/textarea/index.ts"
+		},
+		"./toast": {
+			"types": "./src/lib/components/toast/index.ts",
+			"svelte": "./src/lib/components/toast/index.ts"
 		},
 		"./tooltip": {
 			"types": "./src/lib/components/tooltip/index.ts",
@@ -256,6 +288,7 @@
 		"storybook": "^10.6.7",
 		"svelte": "5.56.8",
 		"svelte-check": "^4.7.4",
+		"svelte-sonner": "^1.2.3",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.8",
@@ -266,11 +299,15 @@
 		"bits-ui": "^2.18.1",
 		"gsap": "^3.15.0",
 		"svelte": "^5.56.8",
+		"svelte-sonner": "^1.2.3",
 		"tailwindcss": "^4.3.3",
 		"vite": "^8.3.8"
 	},
 	"peerDependenciesMeta": {
 		"gsap": {
+			"optional": true
+		},
+		"svelte-sonner": {
 			"optional": true
 		}
 	},

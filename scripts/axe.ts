@@ -132,14 +132,26 @@ async function audit(
 		);
 		await page.waitForTimeout(150);
 		await page.addScriptTag({ content: axe.source });
-		const result = await page.evaluate(
-			(disabled) =>
-				(window as unknown as { axe: typeof axe }).axe.run(
-					{ include: [['body']], exclude: [['#storybook-docs'], ['.sb-wrapper']] },
-					{ rules: Object.fromEntries(disabled.map((r) => [r, { enabled: false }])) },
-				),
-			PAGE_RULES,
-		);
+		// Storybook's a11y addon runs its own axe on the story as it renders, on the same `window.axe`; a run that
+		// starts while the addon's is still going is refused ("Axe is already running"), so it waits and asks again.
+		const run = () =>
+			page.evaluate(
+				(disabled) =>
+					(window as unknown as { axe: typeof axe }).axe.run(
+						{ include: [['body']], exclude: [['#storybook-docs'], ['.sb-wrapper']] },
+						{ rules: Object.fromEntries(disabled.map((r) => [r, { enabled: false }])) },
+					),
+				PAGE_RULES,
+			);
+		let result: axe.AxeResults | undefined;
+		for (let attempt = 1; result === undefined; attempt += 1) {
+			try {
+				result = await run();
+			} catch (error) {
+				if (attempt >= 10 || !String(error).includes('Axe is already running')) throw error;
+				await page.waitForTimeout(200);
+			}
+		}
 		const found = (kind: Finding['kind']) => (v: axe.Result) => ({
 			kind,
 			story: id,
