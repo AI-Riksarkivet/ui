@@ -1,7 +1,7 @@
 # Provenance
 
 The first version of this repository is the design system the workbench carried as `@workbench/ui`, taken from the
-workbench repository (`AI-Riksarkivet/workbench`) at commit `2a83eb10bd6f5be7aada28ef1aef0c6abab64a32`
+workbench repository at commit `2a83eb10bd6f5be7aada28ef1aef0c6abab64a32`
 (`frontend/packages/ui`, 2026-11-18), with one component from rask's copy, `@rask/ui`, taken from the rask repository
 at commit `bf247003e` (`frontend/packages/ui`; unchanged at `fa749b38c`).
 
@@ -18,7 +18,7 @@ From rask's copy: `copy-button` and its story.
 Taken from rask's `frontend/packages/ui` at `06442330a`, each rewritten in this package's look and with a test of its
 own (`docs/ADOPTING-FROM-RASK-UI.md` has the full comparison):
 
-- `formatZoned` and `utcOffsetLabel` in `@riksarkivet/ui/utils`.
+- `formatZoned` and `utcOffsetLabel` in `@ui-kit/core/utils`.
 - The data table's rule that a click on a control inside a row is the control's. rask's row was `role="button"` with
   `tabindex="0"`; here the row keeps its table semantics and opens from a real button in its first cell instead.
 - The sidebar's phone-width sheet: a title row on screen with its own close button, focus on the first row when it
@@ -30,17 +30,17 @@ own (`docs/ADOPTING-FROM-RASK-UI.md` has the full comparison):
 
 ## Changed on the way
 
-- The package is `@riksarkivet/ui`, at the repository root.
+- The package is `@ui-kit/core`, at the repository root.
 - The appearance's localStorage key and first-visit defaults are the consuming app's (`AppearanceOptions`): the key
   that named the workbench is gone, and the package's own defaults are the key `appearance` and the `ink` theme
   following the system's mode.
 - The boot script's source moved from the workbench app's `vite.config.ts` (its `appearanceBoot` plugin) into the
-  package as `@riksarkivet/ui/vite` (`riksarkivetUi`), which also leaves the package out of Vite's pre-bundling. The
+  package as `@ui-kit/core/vite` (`uiKit`), which also leaves the package out of Vite's pre-bundling. The
   `./appearance-boot` subpath is gone; `bootAppearance` in `core.ts` is what the script runs.
-- One stylesheet entry, `@riksarkivet/ui/styles.css` (fonts, `tw-animate-css`, themes, tokens, and the `@source` of
+- One stylesheet entry, `@ui-kit/core/styles.css` (fonts, `tw-animate-css`, themes, tokens, and the `@source` of
   the package), replaces the `@import` and `@source` lines each app wrote.
 - The horizon-layout dock theme moved from the workbench app (`frontend/app/src/lib/dock/theme.css`) into the package
-  as `@riksarkivet/ui/styles/horizon-layout.css`.
+  as `@ui-kit/core/styles/horizon-layout.css`.
 - `resizable-split`'s default storage key is `resizable-split`.
 - The root barrel no longer re-exports `motion` (it needs the optional peer `gsap`), `search-bar` or `grants-panel`.
 - Comments, stories and tests that named an app, its routes or its services were rewritten to state their rationale

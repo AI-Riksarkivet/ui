@@ -5,7 +5,7 @@ import { build } from 'vite';
 
 /** The record definition the boot script runs, the same module the store reads the record with. */
 const CORE = fileURLToPath(new URL('../src/lib/appearance/core.ts', import.meta.url));
-const ENTRY = 'virtual:riksarkivet-ui/appearance-boot';
+const ENTRY = 'virtual:ui-kit/appearance-boot';
 const RESOLVED = '\0' + ENTRY;
 const FILE = 'appearance-boot.js';
 
@@ -20,11 +20,11 @@ const FILE = 'appearance-boot.js';
  * @param {import('./index.js').UiOptions} [options]
  * @returns {import('vite').Plugin[]}
  */
-export function riksarkivetUi(options = {}) {
+export function uiKit(options = {}) {
 	return [
 		{
-			name: 'riksarkivet-ui:sources',
-			config: () => ({ optimizeDeps: { exclude: ['@riksarkivet/ui'] } }),
+			name: 'ui-kit:sources',
+			config: () => ({ optimizeDeps: { exclude: ['@ui-kit/core'] } }),
 		},
 		appearanceBoot(options),
 	];
@@ -50,7 +50,7 @@ function appearanceBoot(options = {}) {
 			logLevel: 'silent',
 			plugins: [
 				{
-					name: 'riksarkivet-ui:appearance-boot-entry',
+					name: 'ui-kit:appearance-boot-entry',
 					resolveId: (id) => (id === ENTRY ? RESOLVED : null),
 					load: (id) => (id === RESOLVED ? call : null),
 				},
@@ -75,7 +75,7 @@ function appearanceBoot(options = {}) {
 	};
 	let ssr = false;
 	return {
-		name: 'riksarkivet-ui:appearance-boot',
+		name: 'ui-kit:appearance-boot',
 		configResolved(config) {
 			ssr = Boolean(config.build.ssr);
 		},

@@ -1,4 +1,4 @@
-# Using @riksarkivet/ui in an app
+# Using @ui-kit/core in an app
 
 An app depends on this repository at a commit, compiles the package from source with its own Vite and Svelte, and
 imports one stylesheet and one Vite plugin. The two apps it was made for, the workbench and rask's console, are
@@ -13,7 +13,7 @@ In the app's `package.json`, pinned to a full commit sha:
 ```json
 {
 	"dependencies": {
-		"@riksarkivet/ui": "github:AI-Riksarkivet/ui#<full commit sha>",
+		"@ui-kit/core": "github:<owner>/<repository>#<full commit sha>",
 		"@internationalized/date": "^3.12.4",
 		"bits-ui": "2.18.1",
 		"svelte": "^5.56.8",
@@ -27,8 +27,12 @@ In the app's `package.json`, pinned to a full commit sha:
 ```
 
 `bun install` clones the repository at that commit and installs it whole, `src/` included, and `bun.lock` records the
-resolved commit. Pin a sha, never a branch: a branch moves under the lockfile. `git+https://github.com/AI-Riksarkivet/ui.git#<sha>`
+resolved commit. Pin a sha, never a branch: a branch moves under the lockfile. `git+https://github.com/<owner>/<repository>.git#<sha>`
 is the same dependency spelled as a URL.
+
+The dependency's key must be exactly `@ui-kit/core`: the imports name it, and the Vite plugin leaves the package out of
+pre-bundling by that name (`optimizeDeps.exclude`). Install it by its git spec only, never by a registry version range:
+the package is not published, and the `@ui-kit` scope on a public registry may belong to someone else.
 
 ### Peer dependencies: the app owns one copy of each
 
@@ -39,8 +43,8 @@ is the same dependency spelled as a URL.
 | `@internationalized/date`  | Bits UI's own peer: its date parts compare and step the date objects it makes, so they and the date-range picker share one copy. The picker takes and gives ISO strings, so an app need not import it.                                                                                                               |
 | `tailwindcss`              | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
 | `vite`                     | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
-| `gsap` (optional)          | Only `@riksarkivet/ui/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                             |
-| `svelte-sonner` (optional) | Only `@riksarkivet/ui/toast` imports it; its toast queue is a module global, so the toaster and every `toast()` call must share the app's one copy.                                                                                                                                                                  |
+| `gsap` (optional)          | Only `@ui-kit/core/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                                |
+| `svelte-sonner` (optional) | Only `@ui-kit/core/toast` imports it; its toast queue is a module global, so the toaster and every `toast()` call must share the app's one copy.                                                                                                                                                                     |
 
 ### The bits-ui patch: the app applies this repository's hunks
 
@@ -71,7 +75,7 @@ The app's main stylesheet:
 
 ```css
 @import 'tailwindcss';
-@import '@riksarkivet/ui/styles.css';
+@import '@ui-kit/core/styles.css';
 ```
 
 `styles.css` brings the fonts (IBM Plex Sans and Mono, weight 400, self-hosted), `tw-animate-css`, the themes and the
@@ -79,8 +83,8 @@ tokens, and an `@source` that points Tailwind at the package's own sources, its 
 classes lay out a demo and would only add rules to the app's stylesheet). Tailwind 4 skips `node_modules` when it
 looks for classes, and an `@source` path is read relative to the stylesheet that declares it, so this one works
 wherever the package is installed: the app writes no `@source` for the package. Were an app to import only
-`@riksarkivet/ui/styles/tokens.css`, it would need the line itself, relative to its stylesheet, for example
-`@source '../node_modules/@riksarkivet/ui/src';`.
+`@ui-kit/core/styles/tokens.css`, it would need the line itself, relative to its stylesheet, for example
+`@source '../node_modules/@ui-kit/core/src';`.
 
 A strict CSP needs `font-src 'self'` (the fonts are emitted as the app's own assets) and `style-src 'unsafe-inline'`
 (Svelte and Bits UI set inline positioning and transition styles).
@@ -91,7 +95,7 @@ Name the appearance options once, in a module both the config and the app import
 
 ```ts
 // src/lib/appearance-options.ts
-import type { AppearanceOptions } from '@riksarkivet/ui/appearance';
+import type { AppearanceOptions } from '@ui-kit/core/appearance';
 
 export const APPEARANCE: AppearanceOptions = {
 	storageKey: '<the app>-appearance', // where the choice is kept in localStorage
@@ -101,15 +105,15 @@ export const APPEARANCE: AppearanceOptions = {
 
 ```ts
 // vite.config.ts
-import { riksarkivetUi } from '@riksarkivet/ui/vite';
+import { uiKit } from '@ui-kit/core/vite';
 import { APPEARANCE } from './src/lib/appearance-options.ts';
 
 export default defineConfig({
-	plugins: [riksarkivetUi(APPEARANCE), tailwindcss(), sveltekit({/* … */})],
+	plugins: [uiKit(APPEARANCE), tailwindcss(), sveltekit({/* … */})],
 });
 ```
 
-`riksarkivetUi` does two things:
+`uiKit` does two things:
 
 - it leaves the package out of Vite's dependency pre-bundling, so the dev server compiles its `.svelte`, `.ts` and
   `.svelte.ts` sources with the app's own transforms (pre-bundled, a `.svelte.ts` module fails to parse);
@@ -130,7 +134,7 @@ Then start the store once, in the root layout, with the same options:
 ```svelte
 <script lang="ts">
 	import '../app.css';
-	import { appearance } from '@riksarkivet/ui/appearance';
+	import { appearance } from '@ui-kit/core/appearance';
 	import { APPEARANCE } from '#lib/appearance-options.ts';
 
 	let { children } = $props();
@@ -150,13 +154,13 @@ Import from the per-component subpaths:
 
 ```svelte
 <script lang="ts">
-	import { Button } from '@riksarkivet/ui/button';
-	import * as Tabs from '@riksarkivet/ui/tabs';
-	import { AppearanceMenu, AccentDialog } from '@riksarkivet/ui/appearance';
+	import { Button } from '@ui-kit/core/button';
+	import * as Tabs from '@ui-kit/core/tabs';
+	import { AppearanceMenu, AccentDialog } from '@ui-kit/core/appearance';
 </script>
 ```
 
-The root `@riksarkivet/ui` re-exports a few common pieces (button, badge, dialog, card, select, chip, sort-header,
+The root `@ui-kit/core` re-exports a few common pieces (button, badge, dialog, card, select, chip, sort-header,
 utils) for convenience; the subpaths are canonical. The full list of subpaths is the `exports` map in `package.json`.
 
 ### A dock on horizon-layout 2.x (optional)
@@ -167,7 +171,7 @@ page's stylesheets, finds them):
 
 ```css
 @import 'horizon-layout/horizon-layout.css' layer(base);
-@import '@riksarkivet/ui/styles/horizon-layout.css' layer(base);
+@import '@ui-kit/core/styles/horizon-layout.css' layer(base);
 ```
 
 ## 5. Upgrading
@@ -179,8 +183,8 @@ so in its commit message.
 ## 6. What was proven, and how
 
 A scratch SvelteKit 3 app outside this repository installed the package from a local clone as
-`git+file://<clone>#<sha>` with bun 1.4.2: `node_modules/@riksarkivet/ui` held `src/`, `vite/` and the rest of the
-repository, and the tree held one copy of `svelte` and of `bits-ui`. It imported `styles.css`, used `riksarkivetUi`,
+`git+file://<clone>#<sha>` with bun 1.4.2: `node_modules/@ui-kit/core` held `src/`, `vite/` and the rest of the
+repository, and the tree held one copy of `svelte` and of `bits-ui`. It imported `styles.css`, used `uiKit`,
 built with `vite build` (adapter-static, a hashed CSP with `script-src 'self'`), passed `svelte-check`, and rendered
 buttons, badges, tabs, a dialog, the copy button, the block mark and the appearance menu in a browser with no console
 error, in the production build and on the dev server. With the app's own JavaScript blocked, a stored choice

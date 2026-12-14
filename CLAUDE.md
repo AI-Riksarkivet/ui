@@ -4,7 +4,7 @@ Guidance for agents working in this repository.
 
 ## What this is
 
-`@riksarkivet/ui`, a Svelte 5 + Bits UI + Tailwind 4 design system, consumed by apps from source (exports name `src/`),
+`@ui-kit/core`, a Svelte 5 + Bits UI + Tailwind 4 design system, consumed by apps from source (exports name `src/`),
 pinned to a commit of this repository. One package at the root. `DESIGN.md` is the specification; `docs/CONSUMING.md`
 is the contract with the apps.
 
@@ -13,6 +13,10 @@ is the contract with the apps.
 - **No consumer's name**, anywhere in the package: identifiers, classes, storage keys, copy, comments, stories, tests.
   A value only an app knows is an option or a prop. (`PROVENANCE.md` and `docs/CONSUMING.md` may name the apps as
   examples.)
+- **No organisation's name**, in any tracked file's contents or path, any case: the package is `@ui-kit/core` and
+  names no owner. `scripts/forbidden-names.ts` enforces it in `make check`, and in the pre-commit hook (`prek.toml`)
+  once `make install` has installed it; no CI runs it. A file that must name one is listed in
+  `scripts/forbidden-names.allow` with its reason, and the list is empty.
 - **No app code**: no routes, no fetching, no API client, no domain view of one app's records.
 - **Tokens only** for colour; the radius scale for corners; the type scale and ONE weight (400) for text; the motion
   tokens for transitions, and reduced motion respected.
@@ -32,13 +36,13 @@ is the contract with the apps.
 
 Bun only (`bun`, `bunx`); never npm, npx or pnpm.
 
-| Goal      | Command                                                    |
-| --------- | ---------------------------------------------------------- |
-| Install   | `make install`                                             |
-| All gates | `make check` (fmt:check, lint, svelte-check, knip, vitest) |
-| Format    | `bun run fmt`                                              |
-| Tests     | `bun run test`                                             |
-| Storybook | `make storybook` (port 6006); `bun run build-storybook`    |
-| axe       | `make axe` (every story, light and dark; `AXE_THEMES=all`) |
+| Goal      | Command                                                                     |
+| --------- | --------------------------------------------------------------------------- |
+| Install   | `make install` (dependencies and the pre-commit hook)                       |
+| All gates | `make check` (forbidden names, fmt:check, lint, svelte-check, knip, vitest) |
+| Format    | `bun run fmt`                                                               |
+| Tests     | `bun run test`                                                              |
+| Storybook | `make storybook` (port 6006); `bun run build-storybook`                     |
+| axe       | `make axe` (every story, light and dark; `AXE_THEMES=all`)                  |
 
 Storybook telemetry is off in `.storybook/main.ts` and through `STORYBOOK_DISABLE_TELEMETRY=1` in the scripts.

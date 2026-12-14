@@ -4,7 +4,7 @@
  * both under `layer(base)` so the Tailwind utilities a panel's content is styled with win over them:
  *
  *   @import 'horizon-layout/horizon-layout.css' layer(base);
- *   @import '@riksarkivet/ui/styles/horizon-layout.css' layer(base);
+ *   @import '@ui-kit/core/styles/horizon-layout.css' layer(base);
  *
  * Import them from the app's main stylesheet rather than from a route, so a popout window, which copies the page's
  * stylesheets when it opens, finds them already loaded.

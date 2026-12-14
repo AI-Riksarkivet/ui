@@ -1,6 +1,6 @@
 /**
  * The ONE definition of a kept appearance, shared by the store (`appearance.svelte.ts`) and the boot script the
- * package's Vite plugin (`@riksarkivet/ui/vite`) builds from `bootAppearance` below, so the two can never read a record
+ * package's Vite plugin (`@ui-kit/core/vite`) builds from `bootAppearance` below, so the two can never read a record
  * differently. It imports nothing, so the boot script is this file and a few lines.
  *
  * A record is `{ v: 2, theme, mode, accent }`: a shipped theme's id, a mode, and the accent as one strict `#rrggbb` or

@@ -36,7 +36,7 @@ Components write `rounded-none` where a corner must be square whatever the scale
 ## Type
 
 - **Families.** IBM Plex Sans for text (`font-sans`), IBM Plex Mono for code, ids and figures that must align
-  (`font-mono`), both self-hosted from `@fontsource` and imported by `@riksarkivet/ui/styles.css`. Fallbacks are the
+  (`font-mono`), both self-hosted from `@fontsource` and imported by `@ui-kit/core/styles.css`. Fallbacks are the
   system's sans and monospace.
 - **One weight, 400.** `font-medium`, `font-semibold`, `font-bold`, `font-extrabold` and `font-black` all resolve to
   400, so nothing synthesises a bold from the one face. `<strong>` and `<b>` carry emphasis by colour (the foreground),
@@ -188,7 +188,7 @@ rather than grey, stronger in dark. `shadow-sm` and below are `none`; `shadow`, 
 Under `prefers-reduced-motion: reduce` the three durations are 0ms, so anything that reads the tokens stops moving;
 components also write `motion-reduce:` utilities where a transition is not token-driven. A theme or mode switch
 repaints at once: `.appearance-switching` suppresses every transition for two frames. The GSAP attachments in
-`@riksarkivet/ui/motion` check reduced motion themselves. `enter` and `stagger` fade with `autoAlpha`, which holds `visibility: hidden` until
+`@ui-kit/core/motion` check reduced motion themselves. `enter` and `stagger` fade with `autoAlpha`, which holds `visibility: hidden` until
 the tween ends; `keepVisible` fades opacity alone, for a region that must stay in the accessibility tree while it
 settles (a page's main content).
 
@@ -229,7 +229,7 @@ row over a log).
 
 - **One directory per component** under `src/lib/components/<name>/`, its parts in their own `.svelte` files, an
   `index.ts` that exports them (both as `Root`/`Trigger`/… and as prefixed names), and a subpath export
-  `@riksarkivet/ui/<name>` in `package.json`. Subpaths are the canonical import; the root barrel is a short
+  `@ui-kit/core/<name>` in `package.json`. Subpaths are the canonical import; the root barrel is a short
   convenience list.
 - **`data-slot`.** Every rendered part carries `data-slot="<component>-<part>"`, so a consumer can target a part
   without a class of its own and tests can find it.

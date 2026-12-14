@@ -1,0 +1,13 @@
+# The repository's hooks, run by prek (`prek install` once per clone). `make check` runs the same check.
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "forbidden-names"
+name = "no organisation's name in a tracked file"
+entry = "bun scripts/forbidden-names.ts"
+language = "system"
+pass_filenames = false
+always_run = true
+stages = ["pre-commit"]

@@ -1,0 +1,2 @@
+# Files allowed to name the organisation `scripts/forbidden-names.ts` forbids: one path per line from the repository
+# root, each under a comment saying why it must. Empty on purpose.

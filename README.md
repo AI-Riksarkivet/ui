@@ -1,4 +1,4 @@
-# @riksarkivet/ui
+# @ui-kit/core
 
 A Svelte 5 design system on Bits UI and Tailwind 4: tokens and five themes, an appearance a person picks (theme, mode,
 an accent of their own corrected for contrast), the components, and the Vite plugin and stylesheet an app needs to use

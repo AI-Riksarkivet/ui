@@ -1,4 +1,4 @@
-# Third-party source in @riksarkivet/ui
+# Third-party source in @ui-kit/core
 
 ## Baby UI
 

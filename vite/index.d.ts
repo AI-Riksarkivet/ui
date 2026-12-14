@@ -11,4 +11,4 @@ export type UiOptions = AppearanceOptions & {
  * the kept appearance on <html> before the first paint. Pass it the same `storageKey` and `defaults` the app passes to
  * `appearance.start()`.
  */
-export declare function riksarkivetUi(options?: UiOptions): Plugin[];
+export declare function uiKit(options?: UiOptions): Plugin[];

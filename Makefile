@@ -5,8 +5,10 @@ export STORYBOOK_DISABLE_TELEMETRY := 1
 
 install:
 	bun install --frozen-lockfile
+	prek install
 
 check:
+	bun scripts/forbidden-names.ts
 	bun run fmt:check
 	bun run lint
 	bun run check

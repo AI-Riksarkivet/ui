@@ -1,7 +1,7 @@
 /* The one stylesheet a consumer imports, after Tailwind:
 
      @import 'tailwindcss';
-     @import '@riksarkivet/ui/styles.css';
+     @import '@ui-kit/core/styles.css';
 
    It brings the fonts (self-hosted IBM Plex, the one weight, 400), the enter/exit animation utilities the overlay
    components use (tw-animate-css), the themes' seeds and the tokens, and a scan of this package's own sources so the
