@@ -2,6 +2,7 @@
 	import { Button, buttonVariants } from '../components/button/index.js';
 	import { BlockMark } from '../components/block-mark/index.js';
 	import { Dialog } from '../components/dialog/index.js';
+	import { Field } from '../components/field/index.js';
 	import { Input } from '../components/input/index.js';
 	import type { AccentInMode } from './appearance.js';
 	import { appearance } from './appearance.svelte.js';
@@ -50,25 +51,29 @@
 			</Dialog.Description>
 		</div>
 		<div class="flex items-end gap-3">
-			<label class="grid gap-1.5">
-				<span class="text-muted-foreground text-[0.6875rem] uppercase">Colour</span>
-				<input
-					type="color"
-					class="border-field-line bg-input h-8 w-14 cursor-pointer rounded-none border-0 border-b p-0.5"
-					value={valid ? draft : FALLBACK}
-					oninput={(event) => pick(event.currentTarget.value)}
-				/>
-			</label>
-			<label class="grid flex-1 gap-1.5">
-				<span class="text-muted-foreground text-[0.6875rem] uppercase">Hex</span>
-				<Input
-					value={draft}
-					aria-invalid={!valid}
-					spellcheck={false}
-					class="font-mono"
-					oninput={(event) => pick(event.currentTarget.value.trim())}
-				/>
-			</label>
+			<Field label="Colour">
+				{#snippet children(control)}
+					<input
+						{...control}
+						type="color"
+						class="border-field-line bg-input h-8 w-14 cursor-pointer rounded-none border-0 border-b p-0.5"
+						value={valid ? draft : FALLBACK}
+						oninput={(event) => pick(event.currentTarget.value)}
+					/>
+				{/snippet}
+			</Field>
+			<Field label="Hex" class="flex-1">
+				{#snippet children(control)}
+					<Input
+						{...control}
+						value={draft}
+						aria-invalid={!valid}
+						spellcheck={false}
+						class="font-mono"
+						oninput={(event) => pick(event.currentTarget.value.trim())}
+					/>
+				{/snippet}
+			</Field>
 		</div>
 		<!-- A preview, not controls: what the accent looks like on the things it colours. -->
 		<div class="bg-muted flex flex-wrap items-center gap-4 p-4" aria-hidden="true">

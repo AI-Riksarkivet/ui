@@ -69,7 +69,7 @@
 						style:background-color="var(--block-{rampStep(i, items.length)})"
 					></span>
 					<span
-						class="text-muted-foreground group-aria-pressed/state:text-secondary-foreground text-[0.6875rem] tracking-[0.07em] uppercase"
+						class="text-muted-foreground group-aria-pressed/state:text-secondary-foreground text-xs"
 						>{item.label}</span
 					>
 				</span>

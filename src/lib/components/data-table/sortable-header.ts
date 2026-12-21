@@ -2,7 +2,7 @@ import DataTableHeaderButton from './data-table-header-button.svelte';
 import { renderComponent } from './render-helpers.js';
 
 /** The sortable column HEADER — label + sort chevron, wired to TanStack's toggle handler. A `ColumnDef`'s
- *  `header` points at it directly: `header: sortableHeader('when')`. The column parameter is
+ *  `header` points at it directly: `header: sortableHeader('When')`. The column parameter is
  *  structural (the two methods actually read) rather than TanStack's `HeaderContext`, so the render
  *  call does not force a generic argument the caller never uses. */
 export const sortableHeader =

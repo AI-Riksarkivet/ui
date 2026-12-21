@@ -54,11 +54,28 @@ Components write `rounded-none` where a corner must be square whatever the scale
 | `text-3xl`  | 2.75rem   | 1           | -0.034em |
 | `text-4xl`  | 3.5rem    | 0.98        | -0.04em  |
 
-- **Uppercase is a label.** Anything set `uppercase` tracks at 0.07em unless a utility says otherwise. Buttons, tab
-  labels, table heads, group labels and badges are small uppercase labels (0.6875rem to 0.75rem). Every table head is
-  one case, a sortable one included: the browser's own sheet gives a `<button>` `text-transform: none`, so a button
-  that heads a column says `uppercase` itself rather than inheriting it. Uppercase is CSS
-  only (`text-transform`): the text in the markup, and so the accessible name, is written in sentence case.
+- **Controls speak in sentence case.** The labels of buttons (a hold-to-confirm, a toast's action and cancel, a file
+  field's button, a state strip's toggles and the rainbow button included), of tabs (a dock's tabs included), of
+  inputs (a `Field`'s label, which the accent dialog's and the date-range picker's fields share: `text-xs` in the
+  foreground) and every column head of a table are sentence case, never transformed, at the text step, `text-sm`
+  (0.875rem). Something compact follows its own text rather than the step: a compact control's label (a button's or a
+  hold-to-confirm's `xs`) takes `text-xs`, the one compact exception among buttons, and a compact table's column heads
+  follow its cells (a diff table's, whose cells are `text-xs`, are `text-xs`). A state strip's toggle names its state
+  in `text-xs`, muted, a caption over its count.
+- **Every column head of a table is one case**, a sortable one included: its button inherits the head's size and sets
+  no case of its own. A head's words stay muted whether its column is sorted or not, so a head never reads as a cell;
+  the sorted column is told by its chevron alone, in the foreground.
+- **A ghost button rests muted.** It has no fill and no edge, so at rest its label is `--muted-foreground`, which tells
+  it from body text; hovered, focused or open (`aria-expanded`, `data-state="open"`) it takes the foreground on the
+  `--accent` tint, pressed (`aria-pressed`) the secondary tint and its text, and disabled the quiet band like every
+  variant. An icon-only ghost's icon follows the same colours. A toast's cancel is drawn the same way.
+- **Small uppercase is for a few named things, and nothing else.** A group heading (a field set's legend, a menu's
+  label, a command group's heading, a sidebar's group label, a code block's title), a calendar's weekday heads (the
+  date-range picker's, which head the days' columns of a calendar grid, not a table's data), a badge (a tag), and a
+  product's wordmark beside the block mark are small uppercase (0.6875rem to 0.75rem). A diff table's row head (each
+  row's field name) is neither: it is the row's own text, in the cells' mono. Anything set `uppercase` tracks at 0.07em
+  unless a utility says otherwise. Uppercase is CSS only (`text-transform`): the text in the markup, and so the
+  accessible name, is written in sentence case.
 - Headings (`h1` to `h4`) balance their lines.
 
 ## Colour
@@ -198,7 +215,8 @@ The block motif is a row of small squares stepping through the accent's ramp (`-
 whatever colour the person chose.
 
 - **`BlockMark`** is a product's mark: up to five blocks, `sm`/`md`/`lg`. It is decoration (`aria-hidden`) unless it is
-  given a `label`, which makes it an image. A product's name beside it is the consumer's text, set small and uppercase.
+  given a `label`, which makes it an image. A product's name beside it is the consumer's text, a wordmark, set small
+  and uppercase (§ Type).
 - **`Progress`** is the block meter: a row of `segments` squares (16 by default), filled from the start along the
   ramp so a full meter shows the whole ramp; unfilled blocks are `--field-line` at 22%. Bits UI keeps the
   `progressbar` role and its values; the blocks are decoration on it.
@@ -207,7 +225,8 @@ whatever colour the person chose.
 
 `StateStrip` is a row of counts, one per state, each a toggle button (`aria-pressed`) that filters by its state. Each
 state has a block in the ramp, spread from `--block-1` to `--block-5` across the states, and a bar under the row gives
-each its share of the whole in the same blocks. A count rolls to its new value with `RollingDigits` and stands still
+each its share of the whole in the same blocks. A toggle's visible label names its state in sentence case, `text-xs`
+and muted (the pressed one's in the secondary text), a caption over the count. A count rolls to its new value with `RollingDigits` and stands still
 under reduced motion. `bar={false}` leaves the bar out where the counts alone are the point (a single-choice filter
 row over a log).
 

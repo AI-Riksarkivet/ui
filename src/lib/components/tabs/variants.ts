@@ -2,13 +2,13 @@
 // package): the variants cut to the two this design uses and re-skinned to its tokens.
 import { tv, type VariantProps } from 'tailwind-variants';
 
-// The list is the control height; triggers fill it. Labels are small uppercase with tracking (CSS, so the accessible
-// name is the text as written); the selected tab is marked by the sliding indicator, measured from its trigger.
+// The list is the control height; triggers fill it. Labels are sentence case at the text step (`text-sm`), the
+// accessible name the text as written; the selected tab is marked by the sliding indicator, measured from its trigger.
 export const tabsFrame = tv({
 	slots: {
 		list: 'relative inline-flex w-max items-stretch',
 		trigger:
-			'text-muted-foreground hover:text-foreground focus-visible:ring-ring relative z-10 inline-flex shrink-0 items-center justify-center text-[0.75rem] leading-none tracking-[0.07em] whitespace-nowrap uppercase transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
+			'text-muted-foreground hover:text-foreground focus-visible:ring-ring relative z-10 inline-flex shrink-0 items-center justify-center text-sm leading-none whitespace-nowrap transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
 		indicator:
 			'pointer-events-none absolute left-0 transition-[transform,width,height] duration-(--duration-slow) ease-(--ease-drawer) motion-reduce:transition-none',
 	},

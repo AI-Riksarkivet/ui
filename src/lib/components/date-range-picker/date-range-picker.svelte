@@ -102,8 +102,7 @@
 	calendarLabel={label}
 >
 	<div data-slot="date-range-picker" class={cn('flex flex-col gap-1', className)}>
-		<DateRangePicker.Label
-			class={hideLabel ? 'sr-only' : 'text-muted-foreground text-xs tracking-[0.07em] uppercase'}
+		<DateRangePicker.Label class={hideLabel ? 'sr-only' : 'text-foreground text-xs'}
 			>{label}</DateRangePicker.Label
 		>
 		<div

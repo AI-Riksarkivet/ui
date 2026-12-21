@@ -27,4 +27,6 @@
 
 <Story name="Default" args={{ variant: 'default', label: 'Revoke', confirmedLabel: 'Revoked' }} />
 
-<Story name="Small" args={{ size: 'xs' }} />
+<Story name="Small" args={{ size: 'sm' }} />
+
+<Story name="Extra small" args={{ size: 'xs' }} />

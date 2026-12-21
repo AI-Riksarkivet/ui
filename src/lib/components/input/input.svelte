@@ -27,7 +27,7 @@
 		bind:this={ref}
 		data-slot={dataSlot}
 		class={cn(
-			'bg-input border-field-line placeholder:text-muted-foreground hover:bg-accent/60 focus-visible:border-primary focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] aria-invalid:border-destructive aria-invalid:shadow-[inset_0_-1px_0_0_var(--destructive)] w-full min-w-0 rounded-none border-0 border-b px-2.5 text-base transition-[background-color,border-color,box-shadow] duration-(--duration-fast) outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm file:text-foreground h-8 py-1 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-xs file:uppercase',
+			'bg-input border-field-line placeholder:text-muted-foreground hover:bg-accent/60 focus-visible:border-primary focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] aria-invalid:border-destructive aria-invalid:shadow-[inset_0_-1px_0_0_var(--destructive)] w-full min-w-0 rounded-none border-0 border-b px-2.5 text-base transition-[background-color,border-color,box-shadow] duration-(--duration-fast) outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm h-8 py-1 file:mr-2.5 file:inline-flex file:h-6 file:cursor-pointer file:items-center file:rounded-none file:border-0 file:bg-secondary file:px-2.5 file:text-sm file:text-secondary-foreground file:transition-colors file:duration-(--duration-fast) hover:file:bg-secondary-hover',
 			className,
 		)}
 		type="file"
@@ -40,7 +40,7 @@
 		bind:this={ref}
 		data-slot={dataSlot}
 		class={cn(
-			'bg-input border-field-line placeholder:text-muted-foreground hover:bg-accent/60 focus-visible:border-primary focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] aria-invalid:border-destructive aria-invalid:shadow-[inset_0_-1px_0_0_var(--destructive)] w-full min-w-0 rounded-none border-0 border-b px-2.5 text-base transition-[background-color,border-color,box-shadow] duration-(--duration-fast) outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm file:text-foreground h-8 py-1 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-xs file:uppercase',
+			'bg-input border-field-line placeholder:text-muted-foreground hover:bg-accent/60 focus-visible:border-primary focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] aria-invalid:border-destructive aria-invalid:shadow-[inset_0_-1px_0_0_var(--destructive)] w-full min-w-0 rounded-none border-0 border-b px-2.5 text-base transition-[background-color,border-color,box-shadow] duration-(--duration-fast) outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm h-8 py-1 file:mr-2.5 file:inline-flex file:h-6 file:cursor-pointer file:items-center file:rounded-none file:border-0 file:bg-secondary file:px-2.5 file:text-sm file:text-secondary-foreground file:transition-colors file:duration-(--duration-fast) hover:file:bg-secondary-hover',
 			className,
 		)}
 		{type}

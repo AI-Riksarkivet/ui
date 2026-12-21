@@ -9,7 +9,7 @@ export const diffTableVariants = tv({
 		counts: 'flex items-center gap-1.5',
 		body: 'bg-background overflow-x-auto',
 		table: 'w-full table-fixed border-collapse text-left text-sm',
-		head: 'text-muted-foreground h-8 px-2.5 text-[0.6875rem] font-normal tracking-[0.07em] uppercase',
+		head: 'text-muted-foreground h-8 px-2.5 text-xs font-normal',
 		signHead: 'w-8 px-0',
 		category: 'w-[22%] @max-[26rem]:hidden',
 		checkHead: 'w-11',

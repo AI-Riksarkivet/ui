@@ -5,14 +5,19 @@
 
 	const { Story } = defineMeta({ title: 'Components/Sheet', tags: ['autodocs'] });
 
-	const SIDES = ['right', 'left', 'top', 'bottom'] as const;
+	const SIDES = [
+		['right', 'Right'],
+		['left', 'Left'],
+		['top', 'Top'],
+		['bottom', 'Bottom'],
+	] as const;
 </script>
 
 <Story name="Every side">
 	<div class="flex gap-2">
-		{#each SIDES as side (side)}
+		{#each SIDES as [side, name] (side)}
 			<Sheet.Root>
-				<Sheet.Trigger class={buttonVariants({ variant: 'outline' })}>{side}</Sheet.Trigger>
+				<Sheet.Trigger class={buttonVariants({ variant: 'outline' })}>{name}</Sheet.Trigger>
 				<Sheet.Content {side}>
 					<Sheet.Header>
 						<Sheet.Title>A sheet from the {side}</Sheet.Title>

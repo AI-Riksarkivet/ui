@@ -1,6 +1,18 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { ArrowRight, Plus, X } from '@lucide/svelte';
 	import Button from './button.svelte';
+
+	const variants = [
+		['default', 'Primary'],
+		['secondary', 'Secondary'],
+		['outline', 'Outline'],
+		['ghost', 'Ghost'],
+		['destructive', 'Destructive'],
+		['link', 'Link'],
+	] as const;
+	const sizes = ['xs', 'sm', 'default', 'lg'] as const;
+	const iconSizes = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'] as const;
 
 	const { Story } = defineMeta({
 		title: 'Components/Button',
@@ -61,10 +73,47 @@
 <Story name="Disabled, every variant">
 	{#snippet template(args)}
 		<div class="flex flex-wrap items-center gap-2">
-			{#each ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'] as const as variant (variant)}
-				<Button {...args} {variant} disabled>{variant}</Button>
+			{#each variants as [variant, label] (variant)}
+				<Button {...args} {variant} disabled>{label}</Button>
 			{/each}
 			<Button {...args} href="#disabled" disabled>As a link</Button>
+		</div>
+	{/snippet}
+</Story>
+
+<!-- Every variant at every size, labels in sentence case at the text step (the compact xs at text-xs), beside body text,
+     so a label that clips, wraps or pushes its control's height shows here. -->
+<Story name="Every variant and size">
+	{#snippet template(args)}
+		<div class="flex flex-col gap-3">
+			<p class="text-sm">
+				Body text at the same step, for the hierarchy: a button reads by its fill and edge.
+			</p>
+			{#each sizes as size (size)}
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-muted-foreground w-24 text-xs">{size}</span>
+					{#each variants as [variant, label] (variant)}
+						<Button {...args} {variant} {size}>{label} action</Button>
+					{/each}
+				</div>
+			{/each}
+			{#each sizes as size (size)}
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-muted-foreground w-24 text-xs">{size}, icons</span>
+					{#each variants as [variant, label] (variant)}
+						<Button {...args} {variant} {size}><Plus data-icon="inline-start" />{label}</Button>
+						<Button {...args} {variant} {size}>{label}<ArrowRight data-icon="inline-end" /></Button>
+					{/each}
+				</div>
+			{/each}
+			{#each iconSizes as size (size)}
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-muted-foreground w-24 text-xs">{size}</span>
+					{#each variants as [variant, label] (variant)}
+						<Button {...args} {variant} {size} aria-label="{label}: close"><X /></Button>
+					{/each}
+				</div>
+			{/each}
 		</div>
 	{/snippet}
 </Story>

@@ -21,23 +21,17 @@
 	const active = $derived(sortKey === col);
 </script>
 
-<th
-	class="text-muted-foreground px-3 py-2 text-[0.6875rem] font-normal tracking-[0.07em] uppercase {className}"
->
-	<!-- A button does not inherit its head's case (the browser's own sheet sets `text-transform: none` on it), so it says
-	     `uppercase` itself: every table head is one small uppercase label. -->
+<th class="text-muted-foreground px-3 py-2 text-sm font-normal {className}">
 	<button
-		class="hover:text-foreground inline-flex items-center gap-1 uppercase transition-colors duration-(--duration-fast) ease-(--ease-ui-out) {active
-			? 'text-foreground'
-			: ''}"
+		class="hover:text-foreground inline-flex items-center gap-1 transition-colors duration-(--duration-fast) ease-(--ease-ui-out)"
 		onclick={() => onsort(col)}
 	>
 		{label}
 		{#if active}
 			{#if sortDir === 'asc'}
-				<ChevronUp class="h-3 w-3" />
+				<ChevronUp class="text-foreground h-3 w-3" />
 			{:else}
-				<ChevronDown class="h-3 w-3" />
+				<ChevronDown class="text-foreground h-3 w-3" />
 			{/if}
 		{:else}
 			<ChevronsUpDown class="h-3 w-3 opacity-30" />

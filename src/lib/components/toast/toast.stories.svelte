@@ -33,3 +33,19 @@
 	</div>
 	<Toaster />
 </Story>
+
+<!-- A toast with an action and a cancel, shown as the story opens: the action a solid fill, the cancel a ghost (muted
+     text, the foreground and a tint on hover and focus). -->
+<Story
+	name="An action and a cancel"
+	play={() => {
+		toast('Moved to the trash', {
+			description: 'Three items.',
+			duration: Number.POSITIVE_INFINITY,
+			action: { label: 'Undo', onClick: () => {} },
+			cancel: { label: 'Dismiss', onClick: () => {} },
+		});
+	}}
+>
+	<Toaster />
+</Story>

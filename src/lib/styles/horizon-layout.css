@@ -60,12 +60,10 @@
 	opacity: 1;
 }
 
-/* The design's tab: a small uppercase label (CSS only; the tab's name is its title as written), square, and the active
-   one marked by a line of the accent along its top edge. */
+/* The design's tab: a sentence-case label at the text step (`text-sm`, 0.875rem), square, and the active one marked by
+   a line of the accent along its top edge. */
 .horizon-layout-tabgroup__tab-title {
-	font-size: 0.6875rem;
-	text-transform: uppercase;
-	letter-spacing: 0.07em;
+	font-size: 0.875rem;
 }
 
 .horizon-layout-tabgroup__tab--active {

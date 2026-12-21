@@ -22,7 +22,7 @@ export const combobox = tv({
 	variants: {
 		size: {
 			sm: {
-				trigger: 'h-7 gap-1.5 px-2 text-xs [&_svg]:size-3',
+				trigger: 'h-7 gap-1.5 px-2 text-sm [&_svg]:size-3',
 				list: '[&_[data-slot=command-item]]:py-1 [&_[data-slot=command-item]]:text-xs',
 			},
 			default: {

@@ -5,8 +5,8 @@
 	const { Story } = defineMeta({ title: 'Components/Tabs', tags: ['autodocs'] });
 </script>
 
-{#snippet strip(variant: 'line' | 'segment')}
-	<Tabs.Root value="items" {variant} class="w-[28rem]">
+{#snippet strip(variant: 'line' | 'segment', size: 'sm' | 'default' = 'default')}
+	<Tabs.Root value="items" {variant} {size} class="w-[28rem]">
 		<Tabs.List aria-label="Project">
 			<Tabs.Trigger value="items">Items</Tabs.Trigger>
 			<Tabs.Trigger value="browse">Browse</Tabs.Trigger>
@@ -32,4 +32,12 @@
 
 <Story name="Segment">
 	{@render strip('segment')}
+</Story>
+
+<!-- The small strip, 28px high: the labels stay at the text step. -->
+<Story name="Small">
+	<div class="flex flex-col gap-6">
+		{@render strip('line', 'sm')}
+		{@render strip('segment', 'sm')}
+	</div>
 </Story>

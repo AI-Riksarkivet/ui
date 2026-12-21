@@ -37,8 +37,9 @@
 		padding: 0 0.75rem;
 		border: 1px solid transparent;
 		border-radius: calc(infinity * 1px);
-		font-size: 0.8125rem;
-		font-weight: 500;
+		/* The type scale's text step (`text-sm`) and the one weight, as every button's label. */
+		font-size: 0.875rem;
+		font-weight: 400;
 		cursor: pointer;
 		color: var(--foreground, inherit);
 		/* Border-box paints the surface, border slot paints the moving rainbow ring. */

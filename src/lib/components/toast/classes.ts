@@ -17,9 +17,9 @@ export const TOAST_CLASSES = {
 	title: 'text-foreground text-sm leading-5',
 	description: 'text-muted-foreground mt-0.5 line-clamp-3 text-xs',
 	actionButton:
-		'col-start-1 row-start-2 mt-2 inline-flex h-7 items-center justify-self-start rounded-none bg-primary px-2.5 text-[0.6875rem] tracking-[0.07em] uppercase text-primary-foreground transition-colors duration-(--duration-fast) hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring outline-none group-has-[[data-icon]]/toast:col-start-2',
+		'col-start-1 row-start-2 mt-2 inline-flex h-7 items-center justify-self-start rounded-none bg-primary px-2.5 text-sm text-primary-foreground transition-colors duration-(--duration-fast) hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring outline-none group-has-[[data-icon]]/toast:col-start-2',
 	cancelButton:
-		'col-start-2 row-start-2 mt-2 inline-flex h-7 items-center justify-self-end rounded-none px-2.5 text-[0.6875rem] tracking-[0.07em] uppercase text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none group-has-[[data-icon]]/toast:col-start-3',
+		'col-start-2 row-start-2 mt-2 inline-flex h-7 items-center justify-self-end rounded-none px-2.5 text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none group-has-[[data-icon]]/toast:col-start-3',
 	closeButton:
 		'col-start-2 row-start-1 inline-flex size-6 items-center justify-center rounded-none text-muted-foreground transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring outline-none group-has-[[data-icon]]/toast:col-start-3 [&_svg]:size-3.5',
 	// The loader stays mounted after a promise settles, flagged hidden; hide it for real.
