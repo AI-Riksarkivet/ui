@@ -50,7 +50,8 @@
 	const pageIndex = $derived(table.getState().pagination.pageIndex);
 	const pageSize = $derived(String(table.getState().pagination.pageSize));
 	const totalRows = $derived(table.getCoreRowModel().rows.length);
-	// Shown once there is a second page (a page the server cuts counts its own pages) or the rows outgrow the smallest size.
+	// Shown once there is a second page (a page the server cuts counts its own pages) or the rows outgrow the smallest
+	// size, which is then the way back from a larger one; the arrows and the count only once there is a page to turn.
 	const showPagination = $derived(pageCount > 1 || totalRows > (PAGE_SIZES[0] ?? 10));
 
 	/** What owns its own click inside a row: a click landing on one is that control's, never the row's. */
@@ -241,27 +242,29 @@
 					onValueChange={(size) => table.setPageSize(Number(size))}
 					options={PAGE_SIZES.map((size) => ({ value: String(size), label: `${size} a page` }))}
 				/>
-				<span class="text-muted-foreground text-xs tabular-nums">
-					Page {pageIndex + 1} of {Math.max(pageCount, 1)}
-				</span>
-				<Button
-					variant="outline"
-					size="icon-sm"
-					aria-label="Previous page"
-					onclick={() => table.previousPage()}
-					disabled={!table.getCanPreviousPage()}
-				>
-					<ChevronLeft class="size-4" />
-				</Button>
-				<Button
-					variant="outline"
-					size="icon-sm"
-					aria-label="Next page"
-					onclick={() => table.nextPage()}
-					disabled={!table.getCanNextPage()}
-				>
-					<ChevronRight class="size-4" />
-				</Button>
+				{#if pageCount > 1}
+					<span class="text-muted-foreground text-xs tabular-nums">
+						Page {pageIndex + 1} of {Math.max(pageCount, 1)}
+					</span>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label="Previous page"
+						onclick={() => table.previousPage()}
+						disabled={!table.getCanPreviousPage()}
+					>
+						<ChevronLeft class="size-4" />
+					</Button>
+					<Button
+						variant="outline"
+						size="icon-sm"
+						aria-label="Next page"
+						onclick={() => table.nextPage()}
+						disabled={!table.getCanNextPage()}
+					>
+						<ChevronRight class="size-4" />
+					</Button>
+				{/if}
 			</div>
 		{/if}
 	</div>

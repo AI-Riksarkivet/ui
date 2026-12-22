@@ -3,10 +3,12 @@
 	// controls a row commonly holds (a button, a link, a field), so a test can tell a click or a key on
 	// the row from one on a control inside it; and two columns that show no head, one named by its id and one by
 	// its `headerLabel`.
+	import { untrack } from 'svelte';
 	import {
 		DataTable,
 		createSvelteTable,
 		getCoreRowModel,
+		getPaginationRowModel,
 		renderSnippet,
 		type ColumnDef,
 	} from '../../src/lib/components/data-table/index.js';
@@ -18,11 +20,13 @@
 		onrowclick,
 		rowLabel,
 		refreshing = false,
+		pageSize,
 	}: {
 		rows: Row[];
 		onrowclick: (row: Row) => void;
 		rowLabel?: (row: Row) => string;
 		refreshing?: boolean;
+		pageSize?: number;
 	} = $props();
 
 	const columns: ColumnDef<Row>[] = [
@@ -42,6 +46,12 @@
 		},
 		columns,
 		getCoreRowModel: getCoreRowModel(),
+		...(untrack(() => pageSize) === undefined
+			? {}
+			: {
+					getPaginationRowModel: getPaginationRowModel(),
+					initialState: { pagination: { pageIndex: 0, pageSize: untrack(() => pageSize) } },
+				}),
 	});
 </script>
 

@@ -362,6 +362,8 @@ state with one mark.
   text stays the foreground, so every tone reads at AA. Dismissed, it folds its row shut.
 - **Nothing here** (`Empty`) is plain markup: its media is `aria-hidden`, its title and description carry the meaning,
   and a page that needs the title as a heading puts one inside it.
+- **A key** (`Kbd`) is a cap beside what it does, one key or chord a cap; a control says its key in its tooltip, never
+  in its label.
 - **A wait** (`Spinner`) is a `status` region that mounts empty and is given its words a frame later ("Loading
   members"), visible with `showLabel` and visually hidden otherwise: a screen reader announces text that changes in a
   live region it already knows, and reads neither a region inserted already full nor its `aria-label` reliably. Under

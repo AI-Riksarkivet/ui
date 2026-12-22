@@ -132,6 +132,24 @@ describe('DataTable row activation', () => {
 		expect(card.querySelector('[data-slot="data-table-refreshing"]')).not.toBeNull();
 	});
 
+	it('offers pages to turn only once there is a second one, and the size of a page once the rows outgrow the smallest', () => {
+		const many = Array.from({ length: 11 }, (_, n) => ({ id: `r${n}`, name: `Row ${n}` }));
+		const pager = (pageSize: number) => {
+			if (host) unmount(host);
+			host = mount(DataTableHost, {
+				target: document.body,
+				props: { rows: many, onrowclick: vi.fn(), pageSize },
+			});
+			flushSync();
+			return [
+				document.querySelector('button[aria-label="Next page"]') !== null,
+				document.querySelector('[data-slot="select-trigger"]') !== null,
+			];
+		};
+		expect(pager(10)).toEqual([true, true]);
+		expect(pager(25)).toEqual([false, true]);
+	});
+
 	it('keeps the row a table row, and opens it from a real button in its first cell', () => {
 		const { onrowclick, row } = render();
 		// No role override: the row and its cells stay the table's, so a reader can move through them.

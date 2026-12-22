@@ -133,6 +133,10 @@
 			"types": "./src/lib/components/input/index.ts",
 			"svelte": "./src/lib/components/input/index.ts"
 		},
+		"./kbd": {
+			"types": "./src/lib/components/kbd/index.ts",
+			"svelte": "./src/lib/components/kbd/index.ts"
+		},
 		"./list-row": {
 			"types": "./src/lib/components/list-row/index.ts",
 			"svelte": "./src/lib/components/list-row/index.ts"
