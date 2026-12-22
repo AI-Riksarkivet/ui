@@ -2,11 +2,11 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	// The chip family's look, shared by the static `Chip` and the pressable `ChipButton`: small sentence-case text on a
-	// flat block, neutral (the quiet band, muted text) or accent (a tint of the accent, the foreground on it). Every
+	// flat block with a small corner, neutral (the quiet band, muted text) or accent (a tint of the accent, the foreground on it). Every
 	// fill is opaque, so a chip reads the same over the page as over a picture or a canvas it floats on: the accent
 	// tint is the accent mixed into the page colour, never the accent at an alpha over whatever lies beneath.
 	export const chipVariants = tv({
-		base: 'rounded-none text-[0.7rem] leading-tight whitespace-nowrap',
+		base: 'rounded-xs text-[0.7rem] leading-tight whitespace-nowrap',
 		variants: {
 			tone: {
 				neutral: 'bg-muted text-muted-foreground',

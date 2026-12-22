@@ -8,9 +8,11 @@
 
 <Story name="Default">
 	<Popover.Root>
-		<Popover.Trigger class={buttonVariants({ variant: 'outline' })}>Filters</Popover.Trigger>
+		<Popover.Trigger class={buttonVariants({ variant: 'secondary' })}>Filters</Popover.Trigger>
 		<Popover.Content class="w-72">
-			<p class="text-sm">Whatever floats takes the one elevated shadow and the popover surface.</p>
+			<p class="p-4 text-sm">
+				Whatever floats takes the one elevated shadow and the popover surface.
+			</p>
 		</Popover.Content>
 	</Popover.Root>
 </Story>

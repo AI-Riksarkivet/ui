@@ -48,7 +48,7 @@
 				<Empty.Title>No members</Empty.Title>
 				<Empty.Description>Invite someone to share the project.</Empty.Description>
 			</Empty.Header>
-			<Empty.Content><Button size="sm" variant="outline">Invite</Button></Empty.Content>
+			<Empty.Content><Button size="sm" variant="secondary">Invite</Button></Empty.Content>
 		</Empty.Root>
 	</div>
 </Story>

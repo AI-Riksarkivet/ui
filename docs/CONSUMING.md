@@ -78,7 +78,7 @@ The app's main stylesheet:
 @import '@ui-kit/core/styles.css';
 ```
 
-`styles.css` brings the fonts (IBM Plex Sans and Mono, weight 400, self-hosted), `tw-animate-css`, the themes and the
+`styles.css` brings the fonts (IBM Plex Sans at 400, 500 and 600, IBM Plex Mono at 400, self-hosted), `tw-animate-css`, the themes and the
 tokens, and an `@source` that points Tailwind at the package's own sources, its stories and tests left out (their
 classes lay out a demo and would only add rules to the app's stylesheet). Tailwind 4 skips `node_modules` when it
 looks for classes, and an `@source` path is read relative to the stylesheet that declares it, so this one works
@@ -173,6 +173,10 @@ page's stylesheets, finds them):
 @import 'horizon-layout/horizon-layout.css' layer(base);
 @import '@ui-kit/core/styles/horizon-layout.css' layer(base);
 ```
+
+The theme draws every docked group as a card on the page: `--dock-radius` (8px, the card's corner) and `--dock-gap` (6px
+between two panels) are set on the layout's root and may be set again there. A panel fills its card and draws no edge or
+corner of its own.
 
 ## 5. Upgrading
 

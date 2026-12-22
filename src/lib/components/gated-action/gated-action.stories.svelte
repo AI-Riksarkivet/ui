@@ -30,7 +30,7 @@
 <Story name="Refused">
 	{#snippet template(args)}
 		<GatedAction allowed={args.allowed} reason={args.reason} action={args.action}>
-			<Button variant="outline" size="sm">New project</Button>
+			<Button variant="secondary" size="sm">New project</Button>
 		</GatedAction>
 	{/snippet}
 </Story>
@@ -38,7 +38,7 @@
 <Story name="Allowed" args={{ allowed: true }}>
 	{#snippet template(args)}
 		<GatedAction allowed={args.allowed} reason={args.reason} action={args.action}>
-			<Button variant="outline" size="sm">New project</Button>
+			<Button variant="secondary" size="sm">New project</Button>
 		</GatedAction>
 	{/snippet}
 </Story>
@@ -58,11 +58,11 @@
 <Story name="In a row, allowed vs refused">
 	{#snippet template(args)}
 		<div class="flex items-center gap-2">
-			<Button variant="outline" size="sm">Refresh</Button>
+			<Button variant="secondary" size="sm">Refresh</Button>
 			<GatedAction allowed={args.allowed} reason={args.reason} action={args.action}>
-				<Button variant="outline" size="sm">New project</Button>
+				<Button variant="secondary" size="sm">New project</Button>
 			</GatedAction>
-			<Button variant="outline" size="sm">Export</Button>
+			<Button variant="secondary" size="sm">Export</Button>
 		</div>
 	{/snippet}
 </Story>

@@ -10,7 +10,7 @@ export const emptyVariants = tv({
 			'group-data-[align=start]/empty:items-start group-data-[align=start]/empty:text-left',
 		],
 		title: [
-			'text-foreground text-base',
+			'text-foreground text-base font-medium',
 			'transition-[translate,opacity] duration-(--duration-base) ease-(--ease-ui-out) starting:translate-y-[0.3em] starting:opacity-0 motion-reduce:transition-none',
 			'group-data-[size=sm]/empty:text-sm group-data-[size=lg]/empty:text-lg',
 		],
@@ -28,8 +28,8 @@ export const emptyVariants = tv({
 	variants: {
 		variant: {
 			default: {},
-			outline: { root: 'border-border-strong border border-dashed' },
-			card: { root: 'bg-card' },
+			outline: { root: 'border-border-strong rounded-lg border border-dashed' },
+			card: { root: 'bg-card rounded-lg border' },
 		},
 		layout: {
 			vertical: { root: 'flex-col items-center justify-center text-center' },
@@ -60,7 +60,7 @@ export const emptyMediaVariants = tv({
 	variants: {
 		variant: {
 			default: 'mb-1 group-data-[layout=horizontal]/empty:mb-0',
-			icon: "mb-2 size-10 group-data-[layout=horizontal]/empty:mb-0 [&_svg:not([class*='size-'])]:size-5",
+			icon: "mb-2 size-10 rounded-md group-data-[layout=horizontal]/empty:mb-0 [&_svg:not([class*='size-'])]:size-5",
 		},
 		tone: {
 			neutral: '',

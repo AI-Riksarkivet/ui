@@ -6,41 +6,50 @@ document and the CSS disagree, the CSS is what ships and this document is wrong:
 
 ## Principles
 
-- **Quiet surfaces, one loud colour.** Pages are near-neutral; the accent marks what can be acted on and what is
-  selected. Status colours appear only where there is a status.
-- **Hierarchy from size and colour, never from weight.** One weight of one family is loaded.
-- **Sharp geometry.** Corners are square or nearly so. Round is kept for what is round by nature (an avatar, a dot).
-- **Flat until it floats.** Containers are told apart by their background step, not by borders or shadows. Only what
+- **Quiet surfaces, one loud colour.** Pages are near-neutral; the accent marks the one primary action and what is
+  chosen, and every other control is a tint of the text. Status colours appear only where there is a status.
+- **Hierarchy from size and colour, then one step of weight.** Text is regular; what names or acts (a title, a button,
+  a tab, a label, a column head) is medium. Nothing here is bolder.
+- **Soft corners that grow with the thing.** A mark 2px, a checkbox 3px, a small control 4px, a control 6px, a panel
+  8px. Fully round is for badges, dots, avatars and switches, never for a button.
+- **Flat until it floats.** Containers are told apart by their background step and a hairline, not by shadows. Only what
   floats over the page (a dialog, a popover, a menu, a floating panel) casts a shadow, and there is one shadow.
-- **Colour is the person's.** Five themes ship, and a person may pick an accent of their own. Every colour on the page
-  derives from a few seeds, so a choice restyles everything, the shadow and the mark included.
+- **Colour is the person's.** Six themes ship, and a person may pick an accent of their own. Every colour on the page
+  derives from a few seeds, so a choice restyles everything, the mark included.
 - **Readable first.** Every text and control pair meets WCAG 2.2 AA in every theme and mode, and a chosen accent is
   corrected until it does.
 - **Motion is short and optional.** It explains a change; it never decorates. Reduced motion turns it off.
 
 ## Geometry
 
-`--radius` is `0px`. Tailwind's radius steps are remapped so a screen that writes `rounded-lg` still gets the
-geometry:
+`--radius` is `6px`, the corner of a control. Every step of the scale is a multiple of it, so one value rounds or
+squares the whole system:
 
-| Utility                                     | Radius                                    |
-| ------------------------------------------- | ----------------------------------------- |
-| `rounded-xs`, `rounded-sm`                  | 0px                                       |
-| `rounded-md`                                | 1px                                       |
-| `rounded-lg`, `rounded-xl`                  | 2px                                       |
-| `rounded-2xl`, `rounded-3xl`, `rounded-4xl` | 3px                                       |
-| `rounded-full`                              | round (avatars, dots, the switch's thumb) |
+| Utility                                     | Radius | For                                                                            |
+| ------------------------------------------- | ------ | ------------------------------------------------------------------------------ |
+| `rounded-2xs`                               | 2px    | A class mark, a tooltip's arrow                                                |
+| `rounded-xs`                                | 3px    | A checkbox, a chip, a key, a class mark's number, a button in a field          |
+| `rounded-sm`                                | 4px    | A small control (`xs`, `sm`), a menu's row, a tab, a tooltip, a toast's button |
+| `rounded-md`                                | 6px    | A button, a field, a message, a code block                                     |
+| `rounded-lg`                                | 8px    | A card, a table's frame, a dialog, a popover, a menu, a toast, a dock's panel  |
+| `rounded-xl`                                | 10px   | A larger panel a screen draws                                                  |
+| `rounded-2xl`, `rounded-3xl`, `rounded-4xl` | 12px   | The largest                                                                    |
+| `rounded-full`                              | round  | Badges, dots, avatars, a switch, a slider, the line under a tab                |
 
-Components write `rounded-none` where a corner must be square whatever the scale says.
+What lies inside a rounded thing takes the outer corner less the gap between them: a menu's 4px rows stand 4px inside
+its 8px corner, a chosen segment's 4px block 2px inside its 6px track. What fills its container from edge to edge (a
+table's row, a list row, a tree's row) and a sheet, which lies against the window, have no corners of their own. A small
+picture in a row takes 3px, one on a card the card's corners. A dock's panels are cards of 8px, 6px apart.
 
 ## Type
 
 - **Families.** IBM Plex Sans for text (`font-sans`), IBM Plex Mono for code, ids and figures that must align
   (`font-mono`), both self-hosted from `@fontsource` and imported by `@ui-kit/core/styles.css`. Fallbacks are the
   system's sans and monospace.
-- **One weight, 400.** `font-medium`, `font-semibold`, `font-bold`, `font-extrabold` and `font-black` all resolve to
-  400, so nothing synthesises a bold from the one face. `<strong>` and `<b>` carry emphasis by colour (the foreground),
-  not weight.
+- **Three weights.** Text is 400. What names or acts is 500 (`font-medium`): the label of a button, a tab, a field or a
+  badge, a column head, a title. `font-semibold` and every heavier utility resolve to 600, the heaviest face loaded, and
+  `font-synthesis-weight: none` keeps the browser from inventing one. `<strong>` and `<b>` are 500 in the foreground
+  colour. The mono face is loaded at 400 alone.
 - **The scale.** Data sizes stay dense; headings take a few large steps with tight leading and negative tracking.
 
 | Token       | Size      | Line height | Tracking |
@@ -56,8 +65,8 @@ Components write `rounded-none` where a corner must be square whatever the scale
 
 - **Controls speak in sentence case.** The labels of buttons (a hold-to-confirm, a toast's action and cancel, a file
   field's button, a state strip's toggles and the rainbow button included), of tabs (a dock's tabs included), of
-  inputs (a `Field`'s label, which the accent dialog's and the date-range picker's fields share: `text-xs` in the
-  foreground) and every column head of a table are sentence case, never transformed, at the text step, `text-sm`
+  inputs (a `Field`'s label, which the accent dialog's and the date-range picker's fields share: `text-xs`, medium, in
+  the foreground) and every column head of a table are sentence case, never transformed, at the text step, `text-sm`
   (0.875rem). Something compact follows its own text rather than the step: a compact control's label (a button's or a
   hold-to-confirm's `xs`) takes `text-xs`, the one compact exception among buttons, and a compact table's column heads
   follow its cells (a diff table's, whose cells are `text-xs`, are `text-xs`). A state strip's toggle names its state
@@ -66,17 +75,15 @@ Components write `rounded-none` where a corner must be square whatever the scale
   no case of its own. A head's words stay muted whether its column is sorted or not, so a head never reads as a cell;
   the sorted column is told by its chevron alone, in the foreground.
 - **A ghost button rests muted.** It has no fill and no edge, so at rest its label is `--muted-foreground`, which tells
-  it from body text; hovered, focused or open (`aria-expanded`, `data-state="open"`) it takes the foreground on the
-  `--accent` tint, pressed (`aria-pressed`) the secondary tint and its text, and disabled the quiet band like every
-  variant. An icon-only ghost's icon follows the same colours. A toast's cancel is drawn the same way.
-- **Small uppercase is for a few named things, and nothing else.** A group heading (a field set's legend, a menu's
-  label, a command group's heading, a sidebar's group label, a code block's title), a calendar's weekday heads (the
-  date-range picker's, which head the days' columns of a calendar grid, not a table's data), a badge (a tag), and a
-  product's wordmark beside the block mark are small uppercase (0.6875rem to 0.75rem). A diff table's row head (each
-  row's field name) is neither: it is the row's own text, in the cells' mono. Anything set `uppercase` tracks at 0.07em
-  unless a utility says otherwise. Uppercase is CSS only (`text-transform`): the text in the markup, and so the
-  accessible name, is written in sentence case.
-- Headings (`h1` to `h4`) balance their lines.
+  it from body text; hovered, focused or open (`aria-expanded`) it takes the foreground on the `--control` tint. Disabled,
+  its words fade to 70% and it has no band, the one variant without: beside ghosts at rest a band would make the button
+  that cannot be pressed the most visible of its row. An icon-only ghost's icon follows the same colours. A toast's
+  cancel is drawn the same way.
+- **Nothing is set in capitals.** What heads a group (a field set's legend, a menu's label, a command group's heading, a
+  sidebar's group label, a code block's title) is told from what it heads by its size and colour: `text-xs`, medium and
+  muted, in sentence case. A calendar's weekday heads are the same, regular. A badge's words are written as they are, at
+  `text-xs`, and a diff table's row head is the row's own text, in the cells' mono.
+- **Headings** (`h1` to `h4`) are medium and balance their lines.
 
 ## Colour
 
@@ -88,6 +95,7 @@ A theme sets only seeds, on `[data-theme]` on `<html>`:
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `--tone-h`, `--tone-c`                    | The hue and chroma the neutrals are tinted with                                                 |
 | `--accent-h`                              | The accent's hue                                                                                |
+| `--tint-h`                                | The hue of the quiet tints: a chosen toggle, a hovered row (optional; the accent's otherwise)   |
 | `--accent-c-light`, `--accent-c-dark`     | The accent's chroma in each mode                                                                |
 | `--accent-l-light`, `--accent-l-dark`     | The accent's lightness in each mode                                                             |
 | `--on-accent-light`, `--on-accent-dark`   | The text drawn on the accent (optional; near-white or near-black in the accent's hue otherwise) |
@@ -103,59 +111,71 @@ seeds, so a panel in another appearance paints whole.
 Every other colour token is computed from the seeds in OKLCH:
 
 - **Surfaces**: `--background` (the page), `--card` (a raised surface), `--popover` (what floats), `--muted` (a quiet
-  band), `--sidebar`, `--input` (a field's fill), each a fixed lightness tinted by `--tone-c`.
+  band), `--sidebar`, each a fixed lightness tinted by `--tone-c`, and `--input` (a field's fill, the card's).
 - **Text**: `--foreground`, `--muted-foreground` (secondary text, at L 0.46 in light and 0.74 in dark unless the theme
   sets `--muted-fg-l-*`, so it clears 4.5:1 on every surface it is drawn on, a hovered row and a tint included).
 - **The accent family**: `--primary` (the accent itself), `--primary-foreground` (`--on-accent`), `--primary-hover`
-  (one step away from the page), `--secondary` and `--secondary-foreground` (a soft tint of the accent and the text on
-  it), `--secondary-hover`, `--accent` (the hover and selected surface of a row or item, a faint tint), `--ring` (the
-  focus ring, the accent), `--sidebar-accent`.
-- **Lines**: `--border` (a hairline between things, 10% of the foreground), `--border-strong`, and `--field-line`, the
-  3:1 edge a control needs to be found (WCAG 2.2 § 1.4.11).
+  (one step away from the page), `--secondary` and `--secondary-foreground` (what is chosen: a soft tint of the accent
+  and the text on it), `--secondary-hover`, `--accent` (the hover surface of a row or item, a faint tint), `--ring` (the
+  focus ring, the accent), `--sidebar-accent` (an open row of the sidebar).
+- **The control's tint**: `--control` and `--control-hover`, the text's own colour at 7% and 12% (9% and 15% in dark), so
+  a second button reads as one on any surface it stands on.
+- **Lines**: `--border` (a hairline between things, 10% of the foreground), `--border-strong` (an outline button's and a
+  disabled field's), and `--field-line`, the 3:1 edge a field needs to be found (WCAG 2.2 § 1.4.11).
 - **Status**, fixed hues, not derived from the accent: `--destructive` (and `--destructive-ink`, the destructive colour
-  as text on the page and on its own tint), `--success`, `--warning`, each with its foreground. Each pair is 4.5:1 or
-  better, and each colour is 3:1 or better as a mark on the page.
+  as text on the page and on its own tint), `--success`, `--warning` (and `--warning-ink`, likewise), each with its
+  foreground. Each pair is 4.5:1 or better, and each colour is 3:1 or better as a mark on every surface. `--warning` is a
+  mark's colour and a tint's, never a word's: a warning's words are in `--warning-ink`.
 - **The block ramp**: `--block-1` to `--block-5`, five steps of the accent walking from the page toward it (lighter
   steps in light mode, darker in dark), each with a small hue shift; `--block-4` is `--primary`.
-- **The shadow tint**: `--shadow-tint`, a dark colour in the accent's hue, which the elevated shadow and the scrim are
-  made from.
+- **The shadow tint**: `--shadow-tint`, a dark neutral in the surfaces' hue, which the shadows and the scrim are made
+  from.
 
 Every token is exposed to Tailwind as a colour (`bg-card`, `text-muted-foreground`, `border-field-line`,
 `bg-block-3`, `bg-scrim`, …).
 
 ### The shipped themes
 
-| Theme           | Surfaces             | Accent                                                                                         |
-| --------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
-| `ink` (default) | Neutral greys        | Blue-violet                                                                                    |
-| `fjord`         | Cool blue-grey       | Sea-glass teal                                                                                 |
-| `paper`         | Warm paper           | Sealing-wax red; secondary text further from the page (L 0.40 light, 0.80 dark)                |
-| `moss`          | Green-grey           | Forest green                                                                                   |
-| `contrast`      | Pure black and white | Saturated blue; also sets the surfaces, secondary text and lines a hue cannot reach (7:1 text) |
+| Theme           | Surfaces                         | Accent                                                                                         |
+| --------------- | -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ink` (default) | Neutral greys                    | Blue-violet                                                                                    |
+| `fjord`         | Cool blue-grey                   | Sea-glass teal                                                                                 |
+| `paper`         | Warm paper                       | Sealing-wax red; secondary text further from the page (L 0.40 light, 0.80 dark)                |
+| `ember`         | Cream; a warm near-black in dark | Burnt orange; its quiet tints are cream, since an orange's tint is a pink                      |
+| `moss`          | Green-grey                       | Forest green                                                                                   |
+| `contrast`      | Pure black and white             | Saturated blue; also sets the surfaces, secondary text and lines a hue cannot reach (7:1 text) |
 
-Every shipped accent is in the sRGB gamut at both lightnesses. Measured in Chromium on 2026-12-04, each token resolved by
+Every shipped accent is in the sRGB gamut at both lightnesses. Measured in Chromium on 2026-12-22, each token resolved by
 the browser and composited on an sRGB canvas, every pair below passes in every theme and mode (the least value across the
-five themes is given; `paper` is given apart where the walk found it faint):
+six themes is given; "every surface" is the page, a card, what floats, a quiet band and the sidebar):
 
 | Pair                                                                 | Light | Dark  | Floor |
 | -------------------------------------------------------------------- | ----- | ----- | ----- |
 | Text on the page                                                     | 16.64 | 16.90 | 4.5   |
 | Muted text on the page                                               | 6.48  | 8.39  | 4.5   |
-| Muted text on a hovered row (`--accent`)                             | 5.73  | 6.07  | 4.5   |
-| Muted text on a tint (`--secondary`, `--sidebar-accent`, accent 10%) | 5.34  | 5.65  | 4.5   |
-| Muted text on a tint, `paper`                                        | 6.87  | 7.15  | 4.5   |
-| Muted text in a field (`--input`)                                    | 6.08  | 7.41  | 4.5   |
-| Text on the primary button                                           | 6.87  | 8.94  | 4.5   |
-| Text on the secondary button                                         | 10.79 | 10.61 | 4.5   |
-| A disabled button's text (any variant)                               | 5.97  | 7.25  | 4.5   |
-| Accent as text on the page                                           | 6.51  | 8.87  | 4.5   |
-| Destructive text on the page                                         | 6.96  | 8.84  | 4.5   |
-| A field's edge on the page                                           | 5.06  | 4.89  | 3     |
-| The focus ring on the page                                           | 6.51  | 8.87  | 3     |
-| A destructive hold-to-confirm's edge on the page                     | 5.61  | 7.18  | 3     |
-| A split handle's line and grip at rest, on the page and either pane  | 4.64  | 4.23  | 3     |
-| A split handle with the keyboard, against either pane                | 5.95  | 7.67  | 3     |
-| A split handle's line and grip on its focus fill                     | 6.87  | 8.94  | 3     |
+| Muted text on every surface, a disabled button's included            | 5.97  | 7.24  | 4.5   |
+| A disabled ghost button's text on every surface                      | 3.13  | 4.24  | none  |
+| Muted text on a hovered row (`--accent`)                             | 5.72  | 6.06  | 4.5   |
+| Muted text on a tint (`--secondary`, `--sidebar-accent`, accent 10%) | 5.16  | 5.64  | 4.5   |
+| Muted text in a field (`--input`)                                    | 6.90  | 7.86  | 4.5   |
+| Text on the primary button                                           | 6.78  | 8.02  | 4.5   |
+| Text on a second button, hovered, on every surface                   | 11.85 | 9.52  | 4.5   |
+| Muted text on a second button, hovered, on every surface             | 4.66  | 4.72  | 4.5   |
+| Text on what is chosen (`--secondary`)                               | 10.78 | 10.61 | 4.5   |
+| Text on a badge's or a message's tint                                | 11.01 | 10.02 | 4.5   |
+| Accent as text on the page                                           | 6.43  | 7.95  | 4.5   |
+| Accent as text on its own 10% tint over any surface or tint          | 4.54  | 4.58  | 4.5   |
+| Destructive text on the page                                         | 6.95  | 8.84  | 4.5   |
+| Destructive text on its own tint                                     | 5.22  | 6.38  | 4.5   |
+| Warning text on every surface                                        | 5.88  | 9.77  | 4.5   |
+| Warning text on its own tint                                         | 5.30  | 8.00  | 4.5   |
+| A field's edge on every surface                                      | 3.18  | 3.27  | 3     |
+| A status mark on every surface                                       | 3.12  | 6.20  | 3     |
+| The focus ring on every surface                                      | 5.88  | 6.86  | 3     |
+| A chosen segment's edge, on its tint and on the strip                | 3.38  | 3.77  | 3     |
+| An armed destructive hold-to-confirm's edge, on its tint             | 4.21  | 5.18  | 3     |
+| A split handle's line and grip at rest, on the page and either pane  | 3.18  | 3.27  | 3     |
+| A split handle's line and grip on its focus fill                     | 6.78  | 8.02  | 3     |
 
 ### A custom accent
 
@@ -172,24 +192,41 @@ seeds it amounts to are derived on the page (`appearance.ts`) and set inline on 
    whichever reads better at rest and hovered) reads at 4.58:1 too. Chroma follows the sRGB gamut at each lightness.
 4. The surfaces are measured again with the derived chroma until nothing moves.
 
-Measured across the five themes with deliberately hard picks (`#ff00ff`, `#ffe94d`, `#888888`, `#0000ff`, `#000000`,
-`#ffffff`), the corrected accent's least contrast as text was 4.59 in light (on `--sidebar-accent`, or `--secondary` in
-`contrast`, under a 10% tint) and 4.58 in dark (on `--secondary` under a 10% tint); the text on the accent was at least 6.77 in light and 7.58 in dark.
-Black as the accent, in dark mode, is lifted until it reads (4.60); white in light mode is darkened (4.63).
+Measured across the six themes with deliberately hard picks (`#ff00ff`, `#ffe94d`, `#888888`, `#0000ff`, `#000000`,
+`#ffffff`, `#ff7000`), the corrected accent's least contrast as text was 4.58 in light (on `--sidebar-accent` under a 10%
+tint) and 4.58 in dark (on `--secondary` under a 10% tint); the text on the accent was at least 6.75 in light and 7.57 in
+dark. Black as the accent, in dark mode, is lifted until it reads (4.60); white in light mode is darkened (4.58).
 
 ## Surfaces and borders
 
-Containers are told apart by their background step: page (`bg-background`), raised (`bg-card`), quiet band
-(`bg-muted`), field (`bg-input` with a bottom `border-field-line`). `* { border-color: var(--border) }` is the default,
-so a bare `border` is the hairline. A control that must be found by its edge (an outline button, a checkbox, a field)
-uses `--field-line` or `--border-strong`, never the hairline.
+Containers are told apart by their background step: page (`bg-background`), raised (`bg-card`, with a hairline round
+it), quiet band (`bg-muted`). `* { border-color: var(--border) }` is the default, so a bare `border` is the hairline. A
+control says by its surface what may be done with it:
+
+- **An edge says write here.** A field that is typed in (an input, a text area, a date range), a checkbox and a radio are
+  filled as a card is with `--field-line` all round, since an empty one has nothing else to be found by: darker under the
+  pointer, two pixels of the accent with the focus, the destructive colour where the value is refused.
+- **A tint of the text says press here.** A second button and what opens a list (a `Select`'s or a `Combobox`'s trigger)
+  are `--control` with no edge: WCAG asks 3:1 of what identifies a control, which is its label or its value and chevron.
+  A list's trigger takes the field's accent edge with the focus and while its list is open.
+- **A tint of the accent says chosen.** A pressed toggle, an open row, a chosen segment and a chosen card are
+  `--secondary`. Where the choice lies among its neighbours an accent mark of 3:1 or better says so too: a chosen segment
+  and a chosen card have an edge of the accent, an open row a 2px bar at its start. A row with corners of its own (a
+  sidebar's) draws the bar with `active-mark`, inside them; a row that fills its container from edge to edge draws it as
+  an inset shadow.
+- **A hairline says one of several.** An outline button is an option of a set (`--border-strong`), until it is chosen.
+
+What fields share is written once, in `src/lib/utils/field.ts` (`fieldSurface`, `listSurface`, `fieldSize`,
+`fieldFocus`, `fieldOpen`), and a card's look in `cardVariants` (`interactive`, `selected`), so a link or a button that is
+a card takes it.
 
 ## Elevation
 
-One shadow, `--shadow-elevated`: a 1px edge and three layers cast to the lower left, tinted with the theme's accent hue
-rather than grey, stronger in dark. `shadow-sm` and below are `none`; `shadow`, `shadow-md` to `shadow-2xl` and
-`shadow-float` are all the one shadow. A modal dims the page with `--scrim`, the shadow's tint at 42% (light) or 62%
-(dark). A card is a surface, not a raised box.
+One shadow for what floats, `--shadow-elevated`: a 1px edge, a small close layer and a wide soft one straight below, in
+the surfaces' own dark neutral, stronger in dark. `shadow`, `shadow-md` to `shadow-2xl` and `shadow-float` are all that
+one. `shadow-xs` and `shadow-sm` are `--shadow-raised`, a pixel down, for the thumb of a switch or a slider;
+`shadow-2xs` is `none`. A modal dims the page with `--scrim`, the shadow's tint at 42% (light) or 62%
+(dark). A card is a surface, not a raised box. What floats keeps 8px from the window's edge, so no corner of it is cut.
 
 ## Motion
 
@@ -215,8 +252,7 @@ The block motif is a row of small squares stepping through the accent's ramp (`-
 whatever colour the person chose.
 
 - **`BlockMark`** is a product's mark: up to five blocks, `sm`/`md`/`lg`. It is decoration (`aria-hidden`) unless it is
-  given a `label`, which makes it an image. A product's name beside it is the consumer's text, a wordmark, set small
-  and uppercase (§ Type).
+  given a `label`, which makes it an image. A product's name beside it is the consumer's text, `text-sm` and medium.
 - **`Progress`** is the block meter: a row of `segments` squares (16 by default), filled from the start along the
   ramp so a full meter shows the whole ramp; unfilled blocks are `--field-line` at 22%. Bits UI keeps the
   `progressbar` role and its values; the blocks are decoration on it.
@@ -225,7 +261,7 @@ whatever colour the person chose.
 
 `StateStrip` is a row of counts, one per state, each a toggle button (`aria-pressed`) that filters by its state. Each
 state has a block in the ramp, spread from `--block-1` to `--block-5` across the states, and a bar under the row gives
-each its share of the whole in the same blocks. A toggle's visible label names its state in sentence case, `text-xs`
+each its share of the whole in the same blocks. A pressed toggle is a tint with an edge of the accent. A toggle's visible label names its state in sentence case, `text-xs`
 and muted (the pressed one's in the secondary text), a caption over the count. A count rolls to its new value with `RollingDigits` and stands still
 under reduced motion. `bar={false}` leaves the bar out where the counts alone are the point (a single-choice filter
 row over a log).
@@ -236,17 +272,17 @@ state with one mark.
 
 ## The class mark and the status mark
 
-- **`ClassMark`** is a small square in a class's own colour, the one colour in the package that is not a token: only
+- **`ClassMark`** is a small square, its corners softened, in a class's own colour, the one colour in the package that is not a token: only
   the caller knows it, so it is given as `#rgb` or `#rrggbb` (anything else is a `TypeError`). With a `number` (a
   track's, say) it widens to carry it in tabular figures, in black or white, whichever has the higher contrast with
   the colour (`inkOn`); the better of the two is never under √21 ≈ 4.58:1, so the number reads at AA on any colour.
   Without a colour it is the mark of no class, an empty square with a dashed edge in `--muted-foreground`. It is
   decoration (`aria-hidden`) unless it is given a `label`, which makes it an image of that name.
-- **`StatusMark`** is the badge's tone square standing alone: `neutral` (`--muted-foreground`), `accent`
-  (`--primary`), `success`, `warning`, `destructive`, in `sm`, `md` or `lg`, each 3:1 or better as a mark on the page.
+- **`StatusMark`** is the badge's dot standing alone: `neutral` (`--muted-foreground`), `accent`
+  (`--primary`), `success`, `warning`, `destructive`, in `sm`, `md` or `lg`, each 3:1 or better on every surface.
   A colour says nothing to a person who cannot see it, so its `label` is a visually hidden word beside it; without one
   it is decoration (`aria-hidden`), for a caller that says the status in words elsewhere.
-- Both are square, as every mark here is.
+- A class is a square and a status is a dot, so neither is taken for the other.
 
 ## Component conventions
 
@@ -259,10 +295,14 @@ state with one mark.
 - **`tv()` and `cn()`.** Variants are declared with `tailwind-variants` (`tv({ base, variants, defaultVariants })`)
   and exported (`buttonVariants`), so a link or a Bits UI trigger can take a button's look. A caller's `class` is
   merged last with `cn()` (`clsx` + `tailwind-merge`), so it wins over the component's own utilities.
-- **Variants and sizes.** Buttons: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; sizes `xs`,
-  `sm`, `default`, `lg` and the square `icon`, `icon-xs`, `icon-sm`, `icon-lg`. Badges: `default`, `secondary`,
-  `outline`, `destructive`, `success`, `warning`, each with a small square in its tone. New components reuse these
-  names before inventing others.
+- **Variants and sizes.** Buttons: `default` (the one primary action of a view), `secondary` (every other button),
+  `ghost` (a toolbar's, an icon's), `outline` (an option of a set), `destructive`, `link`; sizes `xs`, `sm`, `default`,
+  `lg` and the square `icon`, `icon-xs`, `icon-sm`, `icon-lg`. A pressed toggle (`aria-pressed`) takes the chosen look
+  whatever its variant, so a caller never swaps variants to say it is on. Badges: `default`, `secondary`, `outline`,
+  `destructive`, `success`, `warning`, each with a dot of its tone. New components reuse these names before inventing
+  others.
+- **One size word to a line.** A field's heights are the buttons': `xs` (24px) in a panel's toolbar or a table's head,
+  `sm` (28px) in a popover or a side pane, the default (32px) on a page. What stands on one line takes one of them.
 - **Bits UI for behaviour.** Anything with focus management, a portal, a roving tabindex or a dismissable layer is
   built on a Bits UI primitive, which owns its keyboard and ARIA behaviour.
 - **Props, not mirrors.** A control whose truth may live in the caller's prop offers a change callback
@@ -305,8 +345,10 @@ state with one mark.
   close label are the app's (`mobileTitle`, `mobileDescription`, `mobileCloseLabel` on `Sidebar.Root`). It folds at
   `SHELL_COLLAPSE_BREAKPOINT` (1024px), which `IsMobile` asks about by default, so an app's top bar folds with it.
 - **A select says what it holds**: its trigger is named by its label and the value it shows ("Sort by Created"), so
-  the name holds the visible text (WCAG 2.5.3); given an `id` and no `ariaLabel`, a `Field`'s label names it instead, and a disabled option carries `aria-disabled="true"` (Bits UI marks it
-  only with `data-disabled`).
+  the name holds the visible text (WCAG 2.5.3); given an `id` and no `ariaLabel`, a `Field`'s label names it instead, and
+  a disabled option carries `aria-disabled="true"` (Bits UI marks it only with `data-disabled`). An option may stand for
+  none of them under an empty value ("Any class"): it shows as any chosen one does, and the placeholder, muted, stands
+  only where no option holds the value.
 - **Hold to confirm** (`HoldToConfirm`) fires a destructive action only after a press held for its duration (pointer,
   Space or Enter) **or two presses**, the first of which arms it for a few seconds: the second path is what a screen
   reader in browse mode, voice control or a switch can send. Its accessible name says both ("Clear — hold, or press
@@ -318,7 +360,7 @@ state with one mark.
   too cheap for what cannot come back.
 - **Gated actions** (`GatedAction`) are shown disabled with their reason, never hidden: the control stays
   focusable with `aria-disabled` and its click and Enter or Space blocked, and the reason is its tooltip on hover and
-  focus and its accessible description.
+  focus and its accessible description. A button inside draws its own disabled look; anything else is faded, once.
 - **A split's handle** (`ResizableSplit`) is a button found by a 1px line and a short grip in `--field-line`, the
   control edge, on the page between the panes; hovered or dragged they turn to the foreground, and with the keyboard the
   whole bar is filled with `--ring`, the line and grip on it in `--primary-foreground`. Arrows move it, a double-click
@@ -329,7 +371,7 @@ state with one mark.
   marks the row `aria-current="page"`. A folder whose children are still loading says so on a line of its own and is
   `aria-busy`. Rows ease in as they mount and folders open by their height, both stopped under reduced motion.
 - **A toggle group** (`ToggleGroup`) is one choice of a few, all on show (gallery or list, whose items): a radio group,
-  one option always chosen, the chosen one a raised block with an edge of the accent that slides to the next. A choice
+  one option always chosen, the chosen one a block of the accent's tint and edge that slides to the next. A choice
   that shows a panel of its own is `Tabs`; one of many, or one whose options are not known when the page is made, is a
   `Select`.
 - **A search field** (`SearchInput`) narrows what is on the page as it is typed. Its clear button is there while there
@@ -358,7 +400,7 @@ state with one mark.
   italic: only the upright face is loaded, and a synthesised slant is as false as a synthesised bold).
 - **A message in the page** (`Alert`) is announced by its occasion, not its tone (`live`): a state that stands on the
   page once a read lands is `polite` (`role="status"`, the default), whatever its tone; the outcome of something the
-  reader just did, a refusal above all, is `assertive` (`role="alert"`). The tone is a 2px edge and a tint, and the
+  reader just did, a refusal above all, is `assertive` (`role="alert"`). The tone is an edge all round and a tint, and the
   text stays the foreground, so every tone reads at AA. Dismissed, it folds its row shut.
 - **Nothing here** (`Empty`) is plain markup: its media is `aria-hidden`, its title and description carry the meaning,
   and a page that needs the title as a heading puts one inside it.
@@ -384,7 +426,6 @@ state with one mark.
   its keyboard focus (Alt+T) and its timing.
 - **Decoration is hidden**: the block mark, a class mark and a status mark without a label, the meter's blocks, a theme
   swatch are `aria-hidden`.
-- **Uppercase is CSS**, so screen readers read the words as written.
 
 ## Minimum browsers
 
@@ -415,8 +456,8 @@ give them. Only Chromium is exercised in this repository.
    the Storybook toolbar.
 4. Add a test under `tests/` for any logic that is not markup (a state machine, a formatter, a reducer).
 5. Run the Svelte autofixer on every `.svelte` and `.svelte.ts` file you wrote or changed, and fix what it reports.
-6. Use tokens only for colour, the radius scale for corners, the type scale and one weight for text, and the motion
-   tokens for any transition.
+6. Use tokens only for colour, the radius scale for corners, the type scale with 400 for text and 500 for what names or
+   acts, and the motion tokens for any transition.
 7. Run `make check` and `make axe` (no serious or critical violation in any story, light and dark).
 
 ## Third-party code

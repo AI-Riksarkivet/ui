@@ -9,8 +9,9 @@
  * Import them from the app's main stylesheet rather than from a route, so a popout window, which copies the page's
  * stylesheets when it opens, finds them already loaded.
  *
- * Only the palette is replaced; the library's own sheet supplies the structure every BEM class needs (the split panes,
- * the resizer handle, the drop zones and hints, a floating group, the popout frame). Every value resolves through a
+ * The palette is replaced, and the frame: each panel is a card of its own (§ below). The library's own sheet supplies
+ * the structure every BEM class needs (the split panes, the resizer handle, the drop zones and hints, a floating group,
+ * the popout frame). Every value resolves through a
  * token, which the person's theme, mode and accent set on <html>, so the dock follows them with no class of its own;
  * the library's `.light` variant is never set and stays inert.
  *
@@ -27,32 +28,66 @@
 	--hl-popover: var(--popover);
 	--hl-border: var(--border);
 	--hl-card: var(--card);
-	/* The active tab is the panel's own surface, so it reads as attached to the content below. */
-	--hl-secondary: var(--card);
+	/* The active tab has no block of its own: a line under it says which it is, as it does under every tab. */
+	--hl-secondary: transparent;
 	--hl-muted-foreground: var(--muted-foreground);
 	--hl-ring: var(--ring);
 	--hl-accent: var(--accent);
-	--hl-radius: 0px;
+	--hl-radius: calc(var(--radius) * 2 / 3);
 	--hl-glass-blur: 0px;
 	--hl-tab-inactive-color: var(--muted-foreground);
 	--hl-drop-hint-border: var(--ring);
 	--hl-drop-hint-bg: color-mix(in oklch, var(--primary) 16%, transparent);
 	/* A floating group is elevated like every other thing that floats. */
 	--hl-floating-shadow: var(--shadow-elevated);
+	--dock-gap: 0.375rem;
+	--dock-radius: calc(var(--radius) * 4 / 3);
 
 	font-family: inherit;
 	font-size: 0.8125rem;
 }
 
-/* A 36px tab strip. */
+/* Each docked group is a panel of its own on the page: rounded as a card is, with an edge all round and a small gap to
+   the next. Half the gap lies on each side of a split, so the resizer runs down the middle of it. */
+.horizon-layout__content--docked {
+	border: 0;
+	padding: calc(var(--dock-gap) / 2);
+}
+
+.horizon-layout__content--docked .horizon-layout-tabgroup {
+	width: calc(100% - var(--dock-gap));
+	height: calc(100% - var(--dock-gap));
+	margin: calc(var(--dock-gap) / 2);
+	border: 1px solid var(--hl-border);
+	border-radius: var(--dock-radius);
+}
+
+/* A maximized view stands alone in the same frame. */
+.horizon-layout__content--maximized {
+	width: calc(100% - 2 * var(--dock-gap));
+	height: calc(100% - 2 * var(--dock-gap));
+	margin: var(--dock-gap);
+	border-radius: var(--dock-radius);
+}
+
+.horizon-layout-floating {
+	border-radius: var(--dock-radius);
+}
+
+/* A drop's preview lies 2px inside the group it would split. */
+.horizon-layout-tabgroup__drop-hint {
+	border-radius: calc(var(--dock-radius) - 2px);
+}
+
+/* A 36px tab strip, on the panel's own surface. */
 .horizon-layout-tabgroup__tab-bar {
 	min-height: 2.25rem;
+	background: transparent;
 }
 
 .horizon-layout-tabgroup__tab {
 	min-height: 1.75rem;
 	margin-block: 0.25rem;
-	border-radius: 0;
 }
 
 /* The resizer is invisible at rest and shows the ring colour while hovered, dragged or focused. */
@@ -60,14 +95,22 @@
 	opacity: 1;
 }
 
-/* The design's tab: a sentence-case label at the text step (`text-sm`, 0.875rem), square, and the active one marked by
-   a line of the accent along its top edge. */
+/* The design's tab: a sentence-case label at the text step (`text-sm`, 0.875rem), and the active one, which the library
+   sets medium, over a line of the accent on the strip's bottom edge. */
 .horizon-layout-tabgroup__tab-title {
 	font-size: 0.875rem;
 }
 
-.horizon-layout-tabgroup__tab--active {
-	box-shadow: inset 0 2px 0 0 var(--primary);
-	/* One weight: the library's 500 would be synthesised from the one face loaded. */
-	font-weight: 400;
+.horizon-layout-tabgroup__tablist:focus-visible ~ .horizon-layout-tabgroup__tab--active {
+	border-radius: var(--hl-radius);
+}
+
+.horizon-layout-tabgroup__tab--active::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0.5rem;
+	bottom: -0.25rem;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--primary);
 }

@@ -22,9 +22,9 @@
 
 <Story name="Beside the product's name">
 	{#snippet template()}
-		<span class="flex items-end gap-2">
+		<span class="flex items-center gap-2">
 			<BlockMark />
-			<span class="text-[0.75rem] leading-none uppercase">product</span>
+			<span class="text-sm leading-none font-medium">Product</span>
 		</span>
 	{/snippet}
 </Story>

@@ -80,7 +80,7 @@
 					data-slot="state-strip-item"
 					data-value={item.value}
 					aria-pressed={on}
-					class="group/state text-muted-foreground hover:bg-accent hover:text-foreground aria-pressed:bg-secondary aria-pressed:text-secondary-foreground focus-visible:ring-ring inline-flex h-8 items-center gap-2 rounded-none px-2.5 text-sm whitespace-nowrap transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2"
+					class="group/state text-muted-foreground hover:bg-accent hover:text-foreground aria-pressed:bg-secondary aria-pressed:text-secondary-foreground focus-visible:ring-ring inline-flex h-8 items-center gap-2 rounded-md px-2.5 text-sm whitespace-nowrap transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2"
 					onclick={() => press(item.value)}
 				>
 					{@render block(i, item)}
@@ -98,7 +98,7 @@
 					data-slot="state-strip-item"
 					data-value={item.value}
 					aria-pressed={on}
-					class="group/state hover:bg-accent aria-pressed:bg-secondary aria-pressed:text-secondary-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex min-w-24 flex-col items-start gap-1 rounded-none px-3 py-2 text-left transition-[background-color,color] duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-offset-1 aria-pressed:shadow-[inset_0_-2px_0_0_var(--primary)]"
+					class="group/state hover:bg-accent aria-pressed:bg-secondary aria-pressed:text-secondary-foreground focus-visible:ring-ring focus-visible:ring-offset-background flex min-w-24 flex-col items-start gap-1 rounded-md px-3 py-2 text-left transition-[background-color,color] duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-offset-1 aria-pressed:inset-ring-primary aria-pressed:inset-ring-1"
 					onclick={() => press(item.value)}
 				>
 					<span class="flex items-center gap-1.5">
@@ -114,7 +114,11 @@
 		{/each}
 	</div>
 	{#if bar && size !== 'sm'}
-		<div aria-hidden="true" data-slot="state-strip-bar" class="bg-muted flex h-1.5 w-full gap-px">
+		<div
+			aria-hidden="true"
+			data-slot="state-strip-bar"
+			class="bg-muted flex h-1.5 w-full gap-px overflow-hidden rounded-full"
+		>
 			{#each items as item, i (item.value)}
 				<span
 					class="h-full basis-0 transition-[flex-grow] duration-(--duration-slow) ease-(--ease-ui-out) motion-reduce:transition-none"

@@ -39,10 +39,10 @@
 	style:background-color={colour}
 	style:color={ink}
 	class={cn(
-		'inline-flex shrink-0 items-center justify-center rounded-none',
+		'inline-flex shrink-0 items-center justify-center rounded-2xs',
 		number === undefined
 			? 'size-2.5'
-			: 'h-4 min-w-6 px-1 font-mono text-xs leading-none tabular-nums',
+			: 'h-4 min-w-6 rounded-xs px-1 font-mono text-xs leading-none tabular-nums',
 		colour === undefined && 'border-muted-foreground text-foreground border border-dashed',
 		className,
 	)}

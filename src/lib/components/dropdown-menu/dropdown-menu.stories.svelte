@@ -12,7 +12,7 @@
 
 <Story name="Items, a label and a radio group">
 	<DropdownMenu.Root>
-		<DropdownMenu.Trigger class={buttonVariants({ variant: 'outline' })}
+		<DropdownMenu.Trigger class={buttonVariants({ variant: 'secondary' })}
 			>Options</DropdownMenu.Trigger
 		>
 		<DropdownMenu.Content class="w-56">

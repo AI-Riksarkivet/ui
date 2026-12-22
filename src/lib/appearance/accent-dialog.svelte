@@ -56,7 +56,7 @@
 					<input
 						{...control}
 						type="color"
-						class="border-field-line bg-input h-8 w-14 cursor-pointer rounded-none border-0 border-b p-0.5"
+						class="border-field-line bg-input h-8 w-14 cursor-pointer rounded-md border p-0.5"
 						value={valid ? draft : FALLBACK}
 						oninput={(event) => pick(event.currentTarget.value)}
 					/>
@@ -76,7 +76,7 @@
 			</Field>
 		</div>
 		<!-- A preview, not controls: what the accent looks like on the things it colours. -->
-		<div class="bg-muted flex flex-wrap items-center gap-4 p-4" aria-hidden="true">
+		<div class="bg-muted flex flex-wrap items-center gap-4 rounded-md p-4" aria-hidden="true">
 			<BlockMark size="lg" />
 			<span class={buttonVariants({ size: 'sm' })}>Primary</span>
 			<span class={buttonVariants({ size: 'sm', variant: 'secondary' })}>Secondary</span>

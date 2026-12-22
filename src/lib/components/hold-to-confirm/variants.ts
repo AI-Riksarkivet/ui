@@ -1,13 +1,13 @@
 // Adapted from Baby UI's `hold-to-confirm` (Apache-2.0; see THIRD_PARTY.md in this package), re-skinned to the tokens:
-// sharp, its label sentence case like every button's, the fill the destructive colour.
+// its corners and its label a button's, the fill the destructive colour.
 import { tv, type VariantProps } from 'tailwind-variants';
 
 // The fill is a second, inverted copy of the face revealed by clip-path, so the text flips colour exactly at the
 // fill's edge.
 export const holdToConfirm = tv({
 	slots: {
-		root: 'group/hold focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex touch-manipulation items-center justify-center rounded-none border text-sm leading-none transition-[background-color,border-color,opacity,scale] duration-(--duration-fast) ease-(--ease-ui-out) outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:border-border-strong disabled:bg-muted disabled:text-muted-foreground aria-disabled:cursor-default data-holding:scale-[0.98] motion-reduce:transition-none',
-		fill: 'pointer-events-none absolute -inset-px flex items-center justify-center',
+		root: 'group/hold focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex touch-manipulation items-center justify-center rounded-md border text-sm leading-none font-medium transition-[background-color,border-color,opacity,scale] duration-(--duration-fast) ease-(--ease-ui-out) outline-none select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:border-border-strong disabled:bg-muted disabled:text-muted-foreground aria-disabled:cursor-default data-holding:scale-[0.98] motion-reduce:transition-none',
+		fill: 'pointer-events-none absolute -inset-px flex items-center justify-center rounded-[inherit]',
 		face: 'inline-flex items-center gap-2 whitespace-nowrap',
 		icon: 'grid size-[1.125em] flex-none place-items-center [&_svg]:size-[1.125em]',
 		// pathLength=1 lets one dash draw the tick from its short stroke once the hold completes.
@@ -17,19 +17,19 @@ export const holdToConfirm = tv({
 	variants: {
 		variant: {
 			default: {
-				root: 'border-field-line text-foreground hover:bg-accent data-[state=armed]:bg-accent bg-transparent',
+				root: 'bg-control text-foreground hover:bg-control-hover data-[state=armed]:border-muted-foreground border-transparent',
 				fill: 'bg-primary text-primary-foreground',
 			},
 			destructive: {
-				// The edge is the destructive colour whole: a control's boundary reads at 3:1 on the page (WCAG 1.4.11), and the
-				// destructive colour is 3:1 or better as a mark in every theme; arming is told by the tint.
-				root: 'border-destructive text-destructive-ink hover:bg-destructive/10 data-[state=armed]:bg-destructive/14 bg-transparent',
+				// At rest a destructive button's own tint; armed, its edge drawn in the destructive colour, which is 3:1 or better
+				// as a mark in every theme (WCAG 1.4.11).
+				root: 'bg-destructive/12 text-destructive-ink hover:bg-destructive/16 data-[state=armed]:border-destructive border-transparent',
 				fill: 'bg-destructive text-destructive-foreground',
 			},
 		},
 		size: {
-			xs: { root: 'h-6 px-2 text-xs' },
-			sm: { root: 'h-7 px-2.5' },
+			xs: { root: 'h-6 rounded-sm px-2 text-xs' },
+			sm: { root: 'h-7 rounded-sm px-2.5' },
 			default: { root: 'h-8 px-3' },
 		},
 	},

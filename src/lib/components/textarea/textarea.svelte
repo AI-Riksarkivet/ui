@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { HTMLTextareaAttributes } from 'svelte/elements';
+	import { fieldFocus, fieldSurface } from '../../utils/field.js';
 	import { cn, type WithElementRef } from '../../utils/index.js';
 
 	type Props = WithElementRef<HTMLTextareaAttributes>;
@@ -17,7 +18,9 @@
 	bind:this={ref}
 	data-slot={dataSlot}
 	class={cn(
-		'bg-input border-field-line placeholder:text-muted-foreground hover:bg-accent/60 focus-visible:border-primary focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] aria-invalid:border-destructive aria-invalid:shadow-[inset_0_-1px_0_0_var(--destructive)] w-full min-w-0 rounded-none border-0 border-b px-2.5 text-base transition-[background-color,border-color,box-shadow] duration-(--duration-fast) outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm min-h-16 py-1.5',
+		fieldSurface,
+		fieldFocus,
+		'placeholder:text-muted-foreground w-full min-w-0 px-2.5 text-base disabled:border-border-strong disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed md:text-sm min-h-16 py-1.5',
 		className,
 	)}
 	bind:value

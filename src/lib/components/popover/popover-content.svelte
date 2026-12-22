@@ -6,6 +6,7 @@
 		class: className,
 		ref = $bindable(null),
 		sideOffset = 4,
+		collisionPadding = 8,
 		align = 'end',
 		children,
 		...rest
@@ -16,9 +17,10 @@
 	<BitsPopover.Content
 		bind:ref
 		{sideOffset}
+		{collisionPadding}
 		{align}
 		class={cn(
-			'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50 w-72 origin-[var(--bits-popover-content-transform-origin)] rounded-none p-0 shadow-float outline-none',
+			'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50 w-72 origin-[var(--bits-popover-content-transform-origin)] rounded-lg p-0 shadow-float outline-none',
 			className,
 		)}
 		{...rest}

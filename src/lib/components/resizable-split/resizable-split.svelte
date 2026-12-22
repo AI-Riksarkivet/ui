@@ -174,14 +174,14 @@
 			aria-hidden="true"
 			data-slot="resizable-split-grip"
 			class={[
-				'bg-field-line group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none relative transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
+				'bg-field-line group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none relative rounded-full transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
 				vertical ? 'h-1 w-6' : 'h-6 w-1',
 			]}
 		></span>
 		<!-- Hover tooltip that confirms the affordance -->
 		<span
 			class="border-border bg-card text-muted-foreground pointer-events-none absolute top-1/2 left-1/2
-                 -translate-x-1/2 translate-y-6 rounded border px-2 py-0.5 text-[10px] whitespace-nowrap opacity-0
+                 -translate-x-1/2 translate-y-6 rounded-xs border px-2 py-0.5 text-[10px] whitespace-nowrap opacity-0
                  transition-opacity group-hover:opacity-100"
 		>
 			drag to resize

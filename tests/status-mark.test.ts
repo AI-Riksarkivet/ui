@@ -18,14 +18,14 @@ function render(props: Record<string, unknown>) {
 }
 
 describe('a status mark', () => {
-	it('says its status in a word that is read and not shown, the square hidden', () => {
+	it('says its status in a word that is read and not shown, the dot hidden', () => {
 		const mark = render({ tone: 'destructive', label: 'Rejected' });
 		expect(mark.hasAttribute('aria-hidden')).toBe(false);
 		const word = mark.querySelector('.sr-only');
 		expect(word?.textContent).toBe('Rejected');
-		expect(
-			mark.querySelector('[data-slot="status-mark-square"]')?.getAttribute('aria-hidden'),
-		).toBe('true');
+		expect(mark.querySelector('[data-slot="status-mark-dot"]')?.getAttribute('aria-hidden')).toBe(
+			'true',
+		);
 	});
 
 	it('is decoration, saying nothing, when the caller says the status elsewhere', () => {

@@ -57,7 +57,9 @@
 	)}
 >
 	{#if label}
-		<label data-slot="field-label" for={id} class="text-foreground text-xs">{label}</label>
+		<label data-slot="field-label" for={id} class="text-foreground text-xs font-medium"
+			>{label}</label
+		>
 	{/if}
 	<div class={inline ? 'flex items-center gap-2' : 'contents'}>
 		{@render children(control)}

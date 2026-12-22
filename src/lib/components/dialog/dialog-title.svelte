@@ -10,6 +10,6 @@
 	}: WithoutChild<BitsDialog.TitleProps> = $props();
 </script>
 
-<BitsDialog.Title bind:ref class={cn('text-xl', className)} {...rest}>
+<BitsDialog.Title bind:ref class={cn('text-xl font-medium', className)} {...rest}>
 	{@render children?.()}
 </BitsDialog.Title>

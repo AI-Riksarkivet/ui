@@ -12,6 +12,7 @@
 	import type { DateValue } from '@internationalized/date';
 	import { tick } from 'svelte';
 	import { cn } from '../../utils/cn.js';
+	import { fieldSurface } from '../../utils/field.js';
 	import { type IsoDateRange, parseIsoDate, toIsoDate } from './range.js';
 
 	let {
@@ -83,9 +84,9 @@
 	}
 
 	const segment =
-		'focus-visible:bg-secondary focus-visible:text-secondary-foreground aria-[valuetext=Empty]:text-muted-foreground data-[segment=literal]:text-muted-foreground rounded-none px-px tabular-nums outline-none';
+		'focus-visible:bg-secondary focus-visible:text-secondary-foreground aria-[valuetext=Empty]:text-muted-foreground data-[segment=literal]:text-muted-foreground rounded-2xs px-px tabular-nums outline-none';
 	const iconButton =
-		'text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring focus-visible:ring-offset-background inline-flex size-7 shrink-0 items-center justify-center rounded-none transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none [&_svg]:size-4';
+		'text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring focus-visible:ring-offset-background inline-flex size-7 shrink-0 items-center justify-center rounded-sm transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:pointer-events-none [&_svg]:size-4';
 </script>
 
 <DateRangePicker.Root
@@ -102,13 +103,16 @@
 	calendarLabel={label}
 >
 	<div data-slot="date-range-picker" class={cn('flex flex-col gap-1', className)}>
-		<DateRangePicker.Label class={hideLabel ? 'sr-only' : 'text-foreground text-xs'}
+		<DateRangePicker.Label class={hideLabel ? 'sr-only' : 'text-foreground text-xs font-medium'}
 			>{label}</DateRangePicker.Label
 		>
 		<div
 			bind:this={field}
 			data-slot="date-range-picker-field"
-			class="bg-input border-field-line hover:bg-accent/60 focus-within:border-primary focus-within:shadow-[inset_0_-1px_0_0_var(--primary)] has-data-invalid:border-destructive flex h-8 w-fit items-center gap-1 rounded-none border-0 border-b pr-0.5 pl-2.5 text-sm transition-[background-color,border-color,box-shadow] duration-(--duration-fast) has-data-disabled:cursor-not-allowed has-data-disabled:bg-muted has-data-disabled:text-muted-foreground"
+			class={cn(
+				fieldSurface,
+				'focus-within:border-primary focus-within:ring-primary has-data-invalid:border-destructive has-data-invalid:focus-within:ring-destructive flex h-8 w-fit items-center gap-1 pr-px pl-2.5 text-sm focus-within:ring-1 has-data-disabled:cursor-not-allowed has-data-disabled:bg-muted has-data-disabled:text-muted-foreground',
+			)}
 		>
 			{#each ['start', 'end'] as const as type (type)}
 				{#if type === 'end'}
@@ -148,9 +152,10 @@
 	</div>
 	<DateRangePicker.Content
 		sideOffset={4}
+		collisionPadding={8}
 		align="start"
 		data-slot="date-range-picker-content"
-		class="bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 shadow-float z-50 rounded-none p-3 duration-(--duration-fast) outline-none"
+		class="bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 shadow-float z-50 rounded-lg p-3 duration-(--duration-fast) outline-none"
 	>
 		<DateRangePicker.Calendar>
 			{#snippet children({ months, weekdays })}
@@ -162,7 +167,7 @@
 							<DateRangePicker.PrevButton class={iconButton}>
 								<ChevronLeft aria-hidden="true" />
 							</DateRangePicker.PrevButton>
-							<DateRangePicker.Heading class="text-sm" />
+							<DateRangePicker.Heading class="text-sm font-medium" />
 							<DateRangePicker.NextButton class={iconButton}>
 								<ChevronRight aria-hidden="true" />
 							</DateRangePicker.NextButton>
@@ -175,7 +180,7 @@
 							<DateRangePicker.GridRow class="flex">
 								{#each weekdays as day, i (`${day}-${i}`)}
 									<DateRangePicker.HeadCell
-										class="text-muted-foreground w-8 pb-1 text-[0.6875rem] tracking-[0.07em] uppercase"
+										class="text-muted-foreground w-8 pb-1 text-xs font-normal"
 										>{day.slice(0, 2)}</DateRangePicker.HeadCell
 									>
 								{/each}
@@ -187,7 +192,7 @@
 									{#each week as date (date.toString())}
 										<DateRangePicker.Cell {date} month={month.value} class="p-0">
 											<DateRangePicker.Day
-												class="text-foreground hover:bg-accent focus-visible:ring-ring data-highlighted:bg-secondary data-selected:bg-secondary data-selected:text-secondary-foreground data-selection-start:bg-primary data-selection-start:text-primary-foreground data-selection-end:bg-primary data-selection-end:text-primary-foreground data-today:shadow-[inset_0_-2px_0_0_var(--primary)] data-outside-month:text-muted-foreground data-disabled:text-muted-foreground data-disabled:pointer-events-none data-unavailable:line-through inline-flex size-8 items-center justify-center rounded-none text-sm tabular-nums transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-inset data-outside-month:pointer-events-none"
+												class="text-foreground hover:bg-accent focus-visible:ring-ring data-highlighted:bg-secondary data-selected:bg-secondary data-selected:text-secondary-foreground data-selection-start:bg-primary data-selection-start:text-primary-foreground data-selection-end:bg-primary data-selection-end:text-primary-foreground data-highlighted:rounded-none data-range-middle:rounded-none data-range-start:rounded-e-none data-range-end:rounded-s-none data-outside-month:text-muted-foreground data-disabled:text-muted-foreground data-disabled:pointer-events-none data-unavailable:line-through relative inline-flex size-8 items-center justify-center rounded-md text-sm tabular-nums data-today:after:absolute data-today:after:bottom-1 data-today:after:h-0.5 data-today:after:w-3 data-today:after:rounded-full data-today:after:bg-primary data-today:data-selection-start:after:bg-current data-today:data-selection-end:after:bg-current transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-inset data-outside-month:pointer-events-none"
 											/>
 										</DateRangePicker.Cell>
 									{/each}

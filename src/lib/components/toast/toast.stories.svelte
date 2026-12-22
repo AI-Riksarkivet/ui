@@ -8,25 +8,25 @@
 
 <Story name="Every type">
 	<div class="flex flex-wrap gap-2">
-		<Button size="sm" variant="outline" onclick={() => toast('A plain message')}>Plain</Button>
+		<Button size="sm" variant="secondary" onclick={() => toast('A plain message')}>Plain</Button>
 		<Button
 			size="sm"
-			variant="outline"
+			variant="secondary"
 			onclick={() => toast.success('Saved', { description: 'The change is in version 8.' })}
 			>Success</Button
 		>
-		<Button size="sm" variant="outline" onclick={() => toast.error('The save was refused')}
+		<Button size="sm" variant="secondary" onclick={() => toast.error('The save was refused')}
 			>Error</Button
 		>
-		<Button size="sm" variant="outline" onclick={() => toast.warning('The table is protected')}
+		<Button size="sm" variant="secondary" onclick={() => toast.warning('The table is protected')}
 			>Warning</Button
 		>
-		<Button size="sm" variant="outline" onclick={() => toast.info('A new version is out')}
+		<Button size="sm" variant="secondary" onclick={() => toast.info('A new version is out')}
 			>Info</Button
 		>
 		<Button
 			size="sm"
-			variant="outline"
+			variant="secondary"
 			onclick={() => toast('Moved to the trash', { action: { label: 'Undo', onClick: () => {} } })}
 			>With an action</Button
 		>

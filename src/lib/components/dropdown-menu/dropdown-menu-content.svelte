@@ -6,6 +6,7 @@
 		class: className,
 		ref = $bindable(null),
 		sideOffset = 4,
+		collisionPadding = 8,
 		children,
 		...rest
 	}: WithoutChild<BitsDropdownMenu.ContentProps> = $props();
@@ -15,8 +16,9 @@
 	<BitsDropdownMenu.Content
 		bind:ref
 		{sideOffset}
+		{collisionPadding}
 		class={cn(
-			'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50 max-h-[var(--bits-dropdown-menu-content-available-height)] min-w-[8rem] origin-[var(--bits-dropdown-menu-content-transform-origin)] overflow-x-hidden overflow-y-auto rounded-none p-1 shadow-float',
+			'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50 max-h-[var(--bits-dropdown-menu-content-available-height)] min-w-[8rem] origin-[var(--bits-dropdown-menu-content-transform-origin)] overflow-x-hidden overflow-y-auto rounded-lg p-1 shadow-float',
 			className,
 		)}
 		{...rest}

@@ -21,7 +21,7 @@
 	<div class="p-12">
 		<Tooltip.Provider>
 			<Tooltip.Root>
-				<Tooltip.Trigger class={buttonVariants({ variant: 'outline' })}
+				<Tooltip.Trigger class={buttonVariants({ variant: 'secondary' })}
 					>Hover or focus me</Tooltip.Trigger
 				>
 				<Tooltip.Content>The full value, as a tooltip</Tooltip.Content>
@@ -36,7 +36,7 @@
 	<div class="flex gap-6 p-12">
 		<Tooltip.Provider delayDuration={300}>
 			<Tooltip.Root>
-				<Tooltip.Trigger class={buttonVariants({ variant: 'outline' })} onclick={go}
+				<Tooltip.Trigger class={buttonVariants({ variant: 'secondary' })} onclick={go}
 					>Go to the other page</Tooltip.Trigger
 				>
 				<Tooltip.Content>Opens page {page === 1 ? 2 : 1}</Tooltip.Content>

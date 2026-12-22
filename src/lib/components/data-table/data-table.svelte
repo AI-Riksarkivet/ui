@@ -110,7 +110,7 @@
 <div
 	data-slot="data-table-card"
 	aria-busy={loading || refreshing || undefined}
-	class="bg-card relative w-full max-w-full min-w-0 overflow-hidden rounded-none"
+	class="bg-card relative w-full max-w-full min-w-0 overflow-hidden rounded-lg border"
 >
 	{#if refreshing && !loading}
 		<!-- Baby UI's refetch state (see THIRD_PARTY.md): a short read shows nothing, since the line fades in late. -->
@@ -247,7 +247,7 @@
 						Page {pageIndex + 1} of {Math.max(pageCount, 1)}
 					</span>
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="icon-sm"
 						aria-label="Previous page"
 						onclick={() => table.previousPage()}
@@ -256,7 +256,7 @@
 						<ChevronLeft class="size-4" />
 					</Button>
 					<Button
-						variant="outline"
+						variant="secondary"
 						size="icon-sm"
 						aria-label="Next page"
 						onclick={() => table.nextPage()}

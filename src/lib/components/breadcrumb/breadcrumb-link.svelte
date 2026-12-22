@@ -15,7 +15,7 @@
 	bind:this={ref}
 	data-slot="breadcrumb-link"
 	class={cn(
-		'text-muted-foreground hover:text-foreground focus-visible:ring-ring truncate rounded-none transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2',
+		'text-muted-foreground hover:text-foreground focus-visible:ring-ring truncate rounded-xs transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2',
 		className,
 	)}
 	{...restProps}

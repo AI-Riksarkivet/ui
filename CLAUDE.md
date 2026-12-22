@@ -18,8 +18,8 @@ is the contract with the apps.
   once `make install` has installed it; no CI runs it. A file that must name one is listed in
   `scripts/forbidden-names.allow` with its reason, and the list is empty.
 - **No app code**: no routes, no fetching, no API client, no domain view of one app's records.
-- **Tokens only** for colour; the radius scale for corners; the type scale and ONE weight (400) for text; the motion
-  tokens for transitions, and reduced motion respected.
+- **Tokens only** for colour; the radius scale for corners; the type scale for text, at 400, and at 500 for what names
+  or acts; the motion tokens for transitions, and reduced motion respected.
 - **Never copy Svelte Bits** (its licence forbids redistribution in a bundle). Baby UI (Apache-2.0) may be adapted, with
   a row in `THIRD_PARTY.md` saying what changed.
 - **No runtime code evaluation** (`eval`, `new Function`) and no WebGL/WebGPU: consumers run a strict CSP.

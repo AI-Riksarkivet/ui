@@ -32,14 +32,17 @@
 
 <!-- Inline: the search filters the rows as typed, exact and prefix matches first. -->
 <Story name="Default">
-	<Command.Root class="bg-popover w-96" noun={{ one: 'row', other: 'rows' }}>
+	<Command.Root
+		class="bg-popover w-96 overflow-hidden rounded-lg border"
+		noun={{ one: 'row', other: 'rows' }}
+	>
 		{@render rows()}
 	</Command.Root>
 </Story>
 
 <!-- A caller searching itself: `shouldFilter={false}`, the loading line while its answer is out. -->
 <Story name="Loading">
-	<Command.Root class="bg-popover w-96" shouldFilter={false}>
+	<Command.Root class="bg-popover w-96 overflow-hidden rounded-lg border" shouldFilter={false}>
 		<Command.Input placeholder="Search tables…" value="ord" />
 		<Command.Loading>Searching…</Command.Loading>
 		<Command.List></Command.List>
@@ -47,7 +50,7 @@
 </Story>
 
 <Story name="Empty">
-	<Command.Root class="bg-popover w-96" shouldFilter={false}>
+	<Command.Root class="bg-popover w-96 overflow-hidden rounded-lg border" shouldFilter={false}>
 		<Command.Input placeholder="Search tables…" value="zzz" />
 		<Command.Empty>No table matches.</Command.Empty>
 		<Command.List></Command.List>
@@ -58,7 +61,7 @@
 <Story name="Palette">
 	<button
 		type="button"
-		class={buttonVariants({ variant: 'outline' })}
+		class={buttonVariants({ variant: 'secondary' })}
 		onclick={() => (open = true)}
 	>
 		Open the palette

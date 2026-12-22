@@ -13,7 +13,7 @@
 <BitsAlertDialog.Title
 	bind:ref
 	data-slot="alert-dialog-title"
-	class={cn('text-xl', className)}
+	class={cn('text-xl font-medium', className)}
 	{...rest}
 >
 	{@render children?.()}

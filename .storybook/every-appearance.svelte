@@ -17,7 +17,7 @@
 				class={[mode, 'bg-background text-foreground flex flex-col gap-3 p-4']}
 				aria-label="{theme.label}, {mode}"
 			>
-				<p class="text-muted-foreground text-xs tracking-[0.07em] uppercase">
+				<p class="text-muted-foreground text-xs font-medium">
 					{theme.label} · {mode}
 				</p>
 				{@render children()}

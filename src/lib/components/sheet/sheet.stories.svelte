@@ -17,7 +17,7 @@
 	<div class="flex gap-2">
 		{#each SIDES as [side, name] (side)}
 			<Sheet.Root>
-				<Sheet.Trigger class={buttonVariants({ variant: 'outline' })}>{name}</Sheet.Trigger>
+				<Sheet.Trigger class={buttonVariants({ variant: 'secondary' })}>{name}</Sheet.Trigger>
 				<Sheet.Content {side}>
 					<Sheet.Header>
 						<Sheet.Title>A sheet from the {side}</Sheet.Title>

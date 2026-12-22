@@ -5,11 +5,11 @@ import { type VariantProps, tv } from 'tailwind-variants';
 export const codeBlockVariants = tv({
 	slots: {
 		root: [
-			'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-none text-sm',
+			'group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-md text-sm',
 			'has-[>[data-slot=code-block-content]:focus-visible]:ring-ring has-[>[data-slot=code-block-content]:focus-visible]:ring-2',
 		],
 		header: 'text-muted-foreground flex min-w-0 shrink-0 items-center gap-2 px-3 pt-2',
-		title: 'text-muted-foreground min-w-0 truncate text-[0.6875rem] tracking-[0.07em] uppercase',
+		title: 'text-muted-foreground min-w-0 truncate text-xs font-medium',
 		// In a header the actions sit at its end; placed straight in the root they float over the code.
 		actions: [
 			'ms-auto flex shrink-0 items-center gap-1',

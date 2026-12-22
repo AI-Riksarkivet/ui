@@ -1,6 +1,6 @@
 # @ui-kit/core
 
-A Svelte 5 design system on Bits UI and Tailwind 4: tokens and five themes, an appearance a person picks (theme, mode,
+A Svelte 5 design system on Bits UI and Tailwind 4: tokens and six themes, an appearance a person picks (theme, mode,
 an accent of their own corrected for contrast), the components, and the Vite plugin and stylesheet an app needs to use
 them. Apps install it from this repository pinned to a commit and compile it from source; there is no build step and
 no registry release.

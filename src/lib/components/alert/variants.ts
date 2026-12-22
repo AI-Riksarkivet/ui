@@ -1,9 +1,9 @@
 import { type VariantProps, tv } from 'tailwind-variants';
 
-// A flat tinted block with a 2px edge of its tone at the start: the tone is carried by the edge and the tint, the text
-// stays the foreground, so every tone reads at AA in every theme. `sm` is one dense line inside a card or a cell.
+// A flat tinted block with an edge of its tone all round: the tone is carried by the edge, the tint and the icon, the
+// text stays the foreground, so every tone reads at AA in every theme. `sm` is one dense line inside a card or a cell.
 export const alertVariants = tv({
-	base: 'relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-none text-foreground shadow-[inset_2px_0_0_0_var(--alert-tone)] has-[>svg]:grid-cols-[1rem_1fr] has-[>svg]:gap-x-2.5 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-(--alert-tone)',
+	base: 'relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-md border border-(--alert-tone)/35 text-foreground has-[>svg]:grid-cols-[1rem_1fr] has-[>svg]:gap-x-2.5 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-(--alert-tone)',
 	variants: {
 		variant: {
 			info: 'bg-muted [--alert-tone:var(--primary)]',

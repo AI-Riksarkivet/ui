@@ -1,10 +1,10 @@
 <script lang="ts" module>
 	import { type VariantProps, tv } from 'tailwind-variants';
 
-	// A status's mark: a small sharp square in a token tone, the square a badge opens with, standing alone. The tones
+	// A status's mark: a small dot in a token tone, the dot a badge opens with, standing alone. The tones
 	// are the chip's two (neutral, accent) and the badge's three statuses; each clears 3:1 as a mark on the page.
 	export const statusMarkVariants = tv({
-		base: 'inline-block shrink-0 rounded-none',
+		base: 'inline-block shrink-0 rounded-full',
 		variants: {
 			tone: {
 				neutral: 'bg-muted-foreground',
@@ -53,7 +53,7 @@
 	class={cn('inline-flex shrink-0 items-center', className)}
 	{...restProps}
 >
-	<span data-slot="status-mark-square" aria-hidden="true" class={statusMarkVariants({ tone, size })}
+	<span data-slot="status-mark-dot" aria-hidden="true" class={statusMarkVariants({ tone, size })}
 	></span>
 	{#if label}<span class="sr-only">{label}</span>{/if}
 </span>

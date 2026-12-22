@@ -39,6 +39,12 @@
 	{/snippet}
 </Story>
 
+<Story name="Secondary" args={{ variant: 'secondary' }}>
+	{#snippet template(args)}
+		<Button {...args}>Secondary</Button>
+	{/snippet}
+</Story>
+
 <Story name="Outline" args={{ variant: 'outline' }}>
 	{#snippet template(args)}
 		<Button {...args}>Outline</Button>
@@ -60,6 +66,18 @@
 <Story name="Large" args={{ size: 'lg' }}>
 	{#snippet template(args)}
 		<Button {...args}>Large</Button>
+	{/snippet}
+</Story>
+
+<!-- A toggle, not pressed and pressed: the accent's tint says which, whatever the variant. -->
+<Story name="Pressed, a toggle">
+	{#snippet template(args)}
+		<div class="flex flex-wrap items-center gap-2">
+			{#each ['secondary', 'outline', 'ghost'] as const as variant (variant)}
+				<Button {...args} {variant} aria-pressed="false">{variant}</Button>
+				<Button {...args} {variant} aria-pressed="true">{variant}, pressed</Button>
+			{/each}
+		</div>
 	{/snippet}
 </Story>
 

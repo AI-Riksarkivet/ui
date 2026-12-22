@@ -1,5 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { Button } from '../button/index.js';
+	import { Input } from '../input/index.js';
 	import Select from './select.svelte';
 
 	const { Story } = defineMeta({
@@ -24,3 +26,14 @@
 <Story name="Chosen" args={{ value: 'created' }} />
 
 <Story name="Disabled" args={{ disabled: true, value: 'name' }} />
+
+<!-- One line of a toolbar: a field, a select and a button of one height. -->
+<Story name="Small, in a toolbar" args={{ size: 'sm', value: 'name' }}>
+	{#snippet template(args)}
+		<div class="flex items-center gap-1.5">
+			<Select {...args} />
+			<Input size="sm" placeholder="Search" aria-label="Search" class="w-64" />
+			<Button size="sm">Search</Button>
+		</div>
+	{/snippet}
+</Story>

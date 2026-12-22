@@ -18,6 +18,20 @@
 
 <Story name="Disabled" args={{ disabled: true }} />
 
+<!-- The buttons' heights: what stands on one line takes one size. -->
+<Story name="Sizes">
+	<div class="flex items-center gap-2">
+		<Input
+			size="xs"
+			placeholder="xs, in a table's head"
+			aria-label="An extra small field"
+			class="w-48"
+		/>
+		<Input size="sm" placeholder="sm, in a toolbar" aria-label="A small field" class="w-48" />
+		<Input placeholder="default, in a form" aria-label="A field" class="w-48" />
+	</div>
+</Story>
+
 <!-- A file field: its button is the secondary button's tint at the field's compact height, the chosen file's name after it. -->
 <Story
 	name="A file"

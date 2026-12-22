@@ -14,7 +14,7 @@
 <div
 	bind:this={ref}
 	data-slot="alert-title"
-	class={cn('text-foreground col-start-2 min-h-4', className)}
+	class={cn('text-foreground col-start-2 min-h-4 font-medium', className)}
 	{...restProps}
 >
 	{@render children?.()}

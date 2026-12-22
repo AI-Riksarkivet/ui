@@ -10,7 +10,7 @@
 <kbd
 	data-slot="kbd"
 	class={cn(
-		'bg-muted text-muted-foreground inline-flex h-5 min-w-5 shrink-0 items-center justify-center px-1.5 font-mono text-xs leading-none whitespace-nowrap',
+		'bg-control text-muted-foreground inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-xs px-1.5 font-mono text-xs leading-none whitespace-nowrap',
 		'in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background',
 		className,
 	)}

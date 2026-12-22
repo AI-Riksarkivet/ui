@@ -1,8 +1,25 @@
 @import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import './themes.css';
 
 @custom-variant dark (&:is(.dark *));
+
+/* The mark of the row that is open or chosen, where a row has corners of its own: a short bar of the accent at its
+   start. A row that runs from edge to edge has the bar at its full height instead, an inset shadow. */
+@utility active-mark {
+	position: relative;
+	&::before {
+		content: '';
+		position: absolute;
+		inset-block: 0.5rem;
+		left: 0;
+		width: 2px;
+		border-radius: 1px;
+		background: var(--primary);
+	}
+}
 
 /* Cross-document View Transitions (the view-transition at-rule, navigation auto) are deliberately NOT enabled: a
    full document load would crossfade the whole viewport, the identical sidebar included, which reads as a flicker. Soft
@@ -13,10 +30,11 @@
 
    COLOUR IS THE PERSON'S. A theme (`themes.css`, `[data-theme]` on <html>) sets a handful of SEEDS: the neutral tint
    (`--tone-h`, `--tone-c`), the accent hue and chroma (`--accent-h`, `--accent-c`), the accent's lightness in each mode
-   (`--accent-l-light`, `--accent-l-dark`) and the text drawn on it (`--on-accent-light`, `--on-accent-dark`). A custom
-   accent is the same seeds set inline on <html> by the appearance module (`appearance.ts`), which corrects them for
-   contrast before it writes them. Every token below is DERIVED from the seeds, so a theme or a chosen colour restyles
-   the whole app, the shadow and the block motif included.
+   (`--accent-l-light`, `--accent-l-dark`) and the text drawn on it (`--on-accent-light`, `--on-accent-dark`); it may
+   give the quiet tints (a secondary button, a hovered or selected row) a hue of their own (`--tint-h`), else they are
+   tints of the accent. A custom accent is the accent's seeds set inline on <html> by the appearance module
+   (`appearance.ts`), which corrects them for contrast before it writes them. Every token below is DERIVED from the
+   seeds, so a theme or a chosen colour restyles the whole app, the block motif included.
 
    The light set is declared on `.light` as well as on the root, and the dark set on `.dark`, so a hidden probe can
    carry either mode and a theme and read what they paint (the appearance store measures the surfaces an accent must
@@ -26,8 +44,9 @@
 /* Geometry and motion do not change with the mode, so they are declared once, on the root, and inherited: a nested
    `.light` or `.dark` re-declares only colour, and the reduced-motion zeroes below reach every element. */
 :root {
-	/* Near-zero radius: sharp, architectural corners. Kept as a token so a component that computes from it still works. */
-	--radius: 0px;
+	/* The corner of a control. Every step of the radius scale is a multiple of it (`@theme` below), so this one value rounds
+	   or squares the whole system. */
+	--radius: 6px;
 
 	/* Motion is short and purposeful; under reduced motion every duration is zero (the tokens themselves, so a copied
 	   component reading them obeys too). */
@@ -59,23 +78,28 @@
 	--muted: oklch(0.942 calc(var(--tone-c) * 1.4) var(--tone-h));
 	--muted-foreground: oklch(var(--muted-fg-l-light, 0.46) calc(var(--tone-c) * 2.2) var(--tone-h));
 	/* The hover/selected surface of a row or an item. */
-	--accent: oklch(0.93 calc(var(--accent-c) * 0.16) var(--accent-h));
+	--accent: oklch(0.93 calc(var(--accent-c) * 0.16) var(--tint-h, var(--accent-h)));
 	--accent-foreground: var(--foreground);
 
-	/* ── Actions: a solid high-contrast primary, a soft tinted secondary (ghost is transparent). ── */
+	/* ── Actions: a solid high-contrast primary, and a faint tint of the text for every other button (`--control`). What
+	   is chosen, a pressed toggle or an open row, is the accent's own tint (`--secondary`), so the two never look alike.
+	   ── */
 	--primary: oklch(var(--accent-l) var(--accent-c) var(--accent-h));
 	--primary-foreground: var(--on-accent);
-	--secondary: oklch(0.915 calc(var(--accent-c) * 0.28) var(--accent-h));
+	--secondary: oklch(0.915 calc(var(--accent-c) * 0.28) var(--tint-h, var(--accent-h)));
 	--secondary-foreground: oklch(0.29 calc(var(--accent-c) * 0.55) var(--accent-h));
 	/* A hovered fill moves one step away from the page: darker in light mode, lighter in dark. */
 	--primary-hover: oklch(from var(--primary) calc(l - 0.05 * var(--ramp-dir)) c h);
 	--secondary-hover: oklch(from var(--secondary) calc(l - 0.035 * var(--ramp-dir)) c h);
+	--control: oklch(from var(--foreground) l c h / 0.07);
+	--control-hover: oklch(from var(--foreground) l c h / 0.12);
 
 	/* ── Lines: a hairline between things, and the 3:1 edge a control needs to be found (WCAG 2.2 § 1.4.11). ── */
 	--border: oklch(0.2 calc(var(--tone-c) * 2) var(--tone-h) / 0.1);
 	--border-strong: oklch(0.2 calc(var(--tone-c) * 2) var(--tone-h) / 0.24);
-	--input: oklch(0.948 calc(var(--tone-c) * 1.4) var(--tone-h));
-	--field-line: oklch(0.52 calc(var(--tone-c) * 2) var(--tone-h));
+	/* A field is filled as a card is, and found by its edge. */
+	--input: var(--card);
+	--field-line: oklch(0.61 calc(var(--tone-c) * 2) var(--tone-h));
 	--ring: var(--primary);
 
 	/* ── Status: each pair 4.5:1 or better, and each colour 3:1 or better as a mark on the page. ── */
@@ -85,14 +109,16 @@
 	--destructive-ink: oklch(0.47 0.19 27);
 	--success: oklch(0.5 0.13 150);
 	--success-foreground: oklch(0.99 0 0);
-	--warning: oklch(0.76 0.16 80);
-	--warning-foreground: oklch(0.2 0.02 80);
+	--warning: oklch(0.62 0.13 72);
+	--warning-foreground: oklch(0.18 0.02 72);
+	/* The warning colour as text, on the page and on its own tint. */
+	--warning-ink: oklch(0.47 0.1 68);
 
 	--sidebar: oklch(0.948 calc(var(--tone-c) * 1.4) var(--tone-h));
 	--sidebar-foreground: var(--foreground);
 	--sidebar-primary: var(--primary);
 	--sidebar-primary-foreground: var(--primary-foreground);
-	--sidebar-accent: oklch(0.905 calc(var(--accent-c) * 0.22) var(--accent-h));
+	--sidebar-accent: oklch(0.905 calc(var(--accent-c) * 0.22) var(--tint-h, var(--accent-h)));
 	--sidebar-accent-foreground: var(--foreground);
 	--sidebar-border: var(--border);
 	--sidebar-ring: var(--ring);
@@ -116,16 +142,16 @@
 			calc(var(--accent-h) - 8)
 	);
 
-	/* ── Elevation: ONE shadow for what floats (dialogs, popovers, menus, floating panels), cast to the lower left in
-	   layers and tinted with the theme's own accent hue rather than grey. A flat page needs no shadow at all. ── */
-	--shadow-tint: oklch(0.3 calc(var(--accent-c) * 0.7) var(--accent-h));
-	--elevation-edge: oklch(0.2 calc(var(--tone-c) * 2) var(--tone-h) / 0.08);
+	/* ── Elevation: ONE shadow for what floats (dialogs, popovers, menus, floating panels), straight down, wide and soft
+	   over a hairline edge, in the page's own neutral. A switch's and a slider's thumb cast a small one. A flat page needs no shadow at all. ── */
+	--shadow-tint: oklch(0.2 calc(var(--tone-c) * 2) var(--tone-h));
+	--elevation-edge: oklch(0.2 calc(var(--tone-c) * 2) var(--tone-h) / 0.1);
 	/* What a modal dims the page with: the shadow's own tint. */
 	--scrim: oklch(from var(--shadow-tint) l c h / 0.42);
+	--shadow-raised: 0 1px 2px oklch(from var(--shadow-tint) l c h / 0.14);
 	--shadow-elevated:
-		0 0 0 1px var(--elevation-edge), -4px 8px 16px -6px oklch(from var(--shadow-tint) l c h / 0.18),
-		-16px 32px 48px -16px oklch(from var(--shadow-tint) l c h / 0.14),
-		-36px 72px 96px -32px oklch(from var(--shadow-tint) l c h / 0.1);
+		0 0 0 1px var(--elevation-edge), 0 2px 6px -2px oklch(from var(--shadow-tint) l c h / 0.1),
+		0 16px 48px -8px oklch(from var(--shadow-tint) l c h / 0.18);
 
 	/* The legacy palette names a few components still style with, mapped onto the tokens. */
 	--ink: var(--foreground);
@@ -155,14 +181,15 @@
 	--muted: oklch(0.235 calc(var(--tone-c) * 1.5) var(--tone-h));
 	/* L 0.74 clears 4.5:1 on every dark surface it is drawn on, a hovered row included. */
 	--muted-foreground: oklch(var(--muted-fg-l-dark, 0.74) calc(var(--tone-c) * 1.6) var(--tone-h));
-	--accent: oklch(0.29 calc(var(--accent-c) * 0.22) var(--accent-h));
-	--secondary: oklch(0.31 calc(var(--accent-c) * 0.38) var(--accent-h));
+	--accent: oklch(0.29 calc(var(--accent-c) * 0.22) var(--tint-h, var(--accent-h)));
+	--secondary: oklch(0.31 calc(var(--accent-c) * 0.38) var(--tint-h, var(--accent-h)));
 	--secondary-foreground: oklch(0.93 calc(var(--accent-c) * 0.25) var(--accent-h));
+	--control: oklch(from var(--foreground) l c h / 0.09);
+	--control-hover: oklch(from var(--foreground) l c h / 0.15);
 
 	--border: oklch(1 0 0 / 0.09);
 	--border-strong: oklch(1 0 0 / 0.2);
-	--input: oklch(0.225 calc(var(--tone-c) * 1.5) var(--tone-h));
-	--field-line: oklch(0.6 calc(var(--tone-c) * 1.6) var(--tone-h));
+	--field-line: oklch(0.54 calc(var(--tone-c) * 1.6) var(--tone-h));
 
 	--destructive: oklch(0.72 0.17 25);
 	--destructive-foreground: oklch(0.17 0.02 25);
@@ -171,17 +198,18 @@
 	--success-foreground: oklch(0.17 0.02 150);
 	--warning: oklch(0.8 0.15 82);
 	--warning-foreground: oklch(0.18 0.02 82);
+	--warning-ink: oklch(0.83 0.13 84);
 
 	--sidebar: oklch(0.185 calc(var(--tone-c) * 1.4) var(--tone-h));
-	--sidebar-accent: oklch(0.3 calc(var(--accent-c) * 0.3) var(--accent-h));
+	--sidebar-accent: oklch(0.3 calc(var(--accent-c) * 0.3) var(--tint-h, var(--accent-h)));
 
-	--shadow-tint: oklch(0.05 calc(var(--accent-c) * 0.5) var(--accent-h));
-	--elevation-edge: oklch(1 0 0 / 0.1);
+	--shadow-tint: oklch(0.05 calc(var(--tone-c) * 2) var(--tone-h));
+	--elevation-edge: oklch(1 0 0 / 0.12);
 	--scrim: oklch(from var(--shadow-tint) l c h / 0.62);
+	--shadow-raised: 0 1px 2px oklch(from var(--shadow-tint) l c h / 0.5);
 	--shadow-elevated:
-		0 0 0 1px var(--elevation-edge), -4px 8px 16px -6px oklch(from var(--shadow-tint) l c h / 0.5),
-		-16px 32px 48px -16px oklch(from var(--shadow-tint) l c h / 0.45),
-		-36px 72px 96px -32px oklch(from var(--shadow-tint) l c h / 0.35);
+		0 0 0 1px var(--elevation-edge), 0 2px 6px -2px oklch(from var(--shadow-tint) l c h / 0.5),
+		0 16px 48px -8px oklch(from var(--shadow-tint) l c h / 0.6);
 
 	color-scheme: dark;
 }
@@ -195,24 +223,26 @@
 }
 
 @theme inline {
-	/* Sharp: every radius step is near zero, so a screen's `rounded-lg` inherits the geometry. `rounded-full` stays
-	   round for what is round by nature (an avatar, a dot). */
-	--radius-xs: 0px;
-	--radius-sm: 0px;
-	--radius-md: 1px;
-	--radius-lg: 2px;
-	--radius-xl: 2px;
-	--radius-2xl: 3px;
-	--radius-3xl: 3px;
-	--radius-4xl: 3px;
+	/* The larger a thing, the larger its corner: 2px a small mark, 3px a chip or a checkbox, 4px a small control, 6px a
+	   control, 8px a panel, and what lies inside a rounded thing takes the outer corner less the gap between them.
+	   `rounded-full` is for badges and dots, an avatar and a switch. */
+	--radius-2xs: calc(var(--radius) / 3);
+	--radius-xs: calc(var(--radius) / 2);
+	--radius-sm: calc(var(--radius) * 2 / 3);
+	--radius-md: var(--radius);
+	--radius-lg: calc(var(--radius) * 4 / 3);
+	--radius-xl: calc(var(--radius) * 5 / 3);
+	--radius-2xl: calc(var(--radius) * 2);
+	--radius-3xl: calc(var(--radius) * 2);
+	--radius-4xl: calc(var(--radius) * 2);
 
-	/* One weight. Hierarchy comes from size and colour, never from weight, so the weight utilities a screen writes all
-	   resolve to the one face that is loaded (no synthesised bold). */
-	--font-weight-medium: 400;
-	--font-weight-semibold: 400;
-	--font-weight-bold: 400;
-	--font-weight-extrabold: 400;
-	--font-weight-black: 400;
+	/* Three weights: text at 400, what names or acts at 500, and 600 for the little a screen makes bold. The steps above
+	   resolve to the heaviest face loaded, so nothing synthesises a bold. */
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 600;
+	--font-weight-extrabold: 600;
+	--font-weight-black: 600;
 	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
@@ -240,10 +270,11 @@
 	--text-4xl--line-height: 0.98;
 	--text-4xl--letter-spacing: -0.04em;
 
-	/* Flat by default: a card is a surface, not a raised box. Whatever floats takes the one elevated shadow. */
+	/* Flat by default: a card is a surface with a hairline, not a raised box. Whatever floats takes the one elevated
+	   shadow. */
 	--shadow-2xs: none;
-	--shadow-xs: none;
-	--shadow-sm: none;
+	--shadow-xs: var(--shadow-raised);
+	--shadow-sm: var(--shadow-raised);
 	--shadow: var(--shadow-elevated);
 	--shadow-md: var(--shadow-elevated);
 	--shadow-lg: var(--shadow-elevated);
@@ -270,6 +301,8 @@
 	--color-destructive-ink: var(--destructive-ink);
 	--color-primary-hover: var(--primary-hover);
 	--color-secondary-hover: var(--secondary-hover);
+	--color-control: var(--control);
+	--color-control-hover: var(--control-hover);
 	--color-border: var(--border);
 	--color-border-strong: var(--border-strong);
 	--color-input: var(--input);
@@ -279,6 +312,7 @@
 	--color-success-foreground: var(--success-foreground);
 	--color-warning: var(--warning);
 	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-ink: var(--warning-ink);
 	--color-scrim: var(--scrim);
 	--color-block-1: var(--block-1);
 	--color-block-2: var(--block-2);
@@ -308,17 +342,19 @@
 		@apply bg-background text-foreground font-sans antialiased;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+		font-synthesis-weight: none;
 	}
-	/* Uppercase is a label: it always tracks, unless a utility says otherwise. */
-	:where(.uppercase) {
-		letter-spacing: 0.07em;
-	}
-	/* Emphasis inside prose is carried by colour, not weight (one weight, no synthesised bold). */
+	/* Emphasis inside prose: the medium weight, in the text's full colour. */
 	:where(strong, b) {
-		font-weight: inherit;
+		font-weight: 500;
 		color: var(--foreground);
 	}
-	:where(h1, h2, h3, h4) {
+	/* A heading names what is under it: the medium weight, whatever its size. */
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-weight: 500;
 		text-wrap: balance;
 	}
 	::selection {

@@ -47,7 +47,10 @@
 >
 	{#snippet children({ thumbs })}
 		<span
-			class={cn('bg-secondary relative h-1.5 w-full grow overflow-hidden rounded-full', trackClass)}
+			class={cn(
+				'bg-control-hover relative h-1.5 w-full grow overflow-hidden rounded-full',
+				trackClass,
+			)}
 			data-slot="slider-track"
 		>
 			<Slider.Range class="bg-primary absolute h-full" />
@@ -58,7 +61,7 @@
 				{index}
 				aria-label={ariaLabel}
 				aria-valuetext={ariaValueText}
-				class="border-primary bg-background focus-visible:ring-ring block size-4 rounded-full border-2 shadow transition-colors focus-visible:ring-2 focus-visible:outline-none"
+				class="border-primary bg-background focus-visible:ring-ring block size-4 rounded-full border-2 shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
 			/>
 		{/each}
 	{/snippet}

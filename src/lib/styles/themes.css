@@ -43,6 +43,28 @@
 	--accent-l-dark: 0.77;
 }
 
+/* Ember: cream surfaces with a burnt orange. Its quiet tints are cream too, not the accent's: at a tint's lightness an
+   orange is a pink, and beside it a destructive action's own tint would say nothing. In the dark the cream's hue would
+   turn olive, so the surfaces go towards the accent's. */
+[data-theme='ember'] {
+	--tone-h: 88;
+	--tone-c: 0.016;
+	--tint-h: 80;
+	--muted-fg-l-light: 0.42;
+	--muted-fg-l-dark: 0.78;
+	--accent-h: 40;
+	--accent-c-light: 0.146;
+	--accent-c-dark: 0.15;
+	--accent-l-light: 0.48;
+	--accent-l-dark: 0.74;
+}
+
+[data-theme='ember'].dark {
+	--tone-h: 55;
+	--tone-c: 0.008;
+	--tint-h: 55;
+}
+
 /* Moss: green-grey surfaces with a forest green. */
 [data-theme='moss'] {
 	--tone-h: 140;

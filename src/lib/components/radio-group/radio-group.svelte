@@ -16,11 +16,11 @@
 <RadioGroup.Root bind:value data-slot="radio-group" class={cn('grid gap-1', className)}>
 	{#each options as opt (opt.value)}
 		<label
-			class="hover:bg-secondary/40 flex cursor-pointer items-start gap-2 rounded p-1.5 transition-colors"
+			class="hover:bg-secondary/40 flex cursor-pointer items-start gap-2 rounded-sm p-1.5 transition-colors"
 		>
 			<RadioGroup.Item
 				value={opt.value}
-				class="border-border focus-visible:ring-ring data-[state=checked]:border-primary mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+				class="border-field-line bg-card focus-visible:ring-ring data-[state=checked]:border-primary mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
 			>
 				{#snippet children({ checked })}
 					{#if checked}<span class="bg-primary size-2 rounded-full"></span>{/if}

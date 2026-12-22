@@ -19,6 +19,10 @@
 
 <Story name="Disabled" args={{ disabled: true }} />
 
+<Story name="Small" args={{ size: 'sm', value: 'harbour' }} />
+
+<Story name="Smallest, in a toolbar" args={{ size: 'xs', value: 'harbour' }} />
+
 <Story name="Every theme and mode">
 	<EveryAppearance>
 		<SearchInput label="Search the collections" value="harbour" />

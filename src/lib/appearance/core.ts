@@ -15,6 +15,7 @@ export const THEMES = [
 	{ id: 'ink', label: 'Ink', description: 'Neutral greys, a blue-violet accent' },
 	{ id: 'fjord', label: 'Fjord', description: 'Cool blue-grey, a sea-glass teal' },
 	{ id: 'paper', label: 'Paper', description: 'Warm paper, a sealing-wax red' },
+	{ id: 'ember', label: 'Ember', description: 'Cream, a burnt orange' },
 	{ id: 'moss', label: 'Moss', description: 'Green-grey, a forest green' },
 	{ id: 'contrast', label: 'Contrast', description: 'Black and white, 7:1 text' },
 ] as const;

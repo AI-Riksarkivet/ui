@@ -16,7 +16,7 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button {...props} variant="outline">Appearance</Button>
+				<Button {...props} variant="secondary">Appearance</Button>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content class="min-w-64" align="start">

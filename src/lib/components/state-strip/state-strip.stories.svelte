@@ -78,7 +78,7 @@
 	{#snippet template(args)}
 		<div class="flex flex-col items-start gap-3">
 			<StateStrip {...args} {items} />
-			<Button variant="outline" size="sm" onclick={advance}>Move work on</Button>
+			<Button variant="secondary" size="sm" onclick={advance}>Move work on</Button>
 		</div>
 	{/snippet}
 </Story>

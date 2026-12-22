@@ -20,7 +20,7 @@
 	<div class="p-12">
 		<Tooltip.Provider>
 			<Tooltip.Root open>
-				<Tooltip.Trigger class={buttonVariants({ variant: 'outline' })}>Save</Tooltip.Trigger>
+				<Tooltip.Trigger class={buttonVariants({ variant: 'secondary' })}>Save</Tooltip.Trigger>
 				<Tooltip.Content>Save <Kbd>Ctrl+S</Kbd></Tooltip.Content>
 			</Tooltip.Root>
 		</Tooltip.Provider>

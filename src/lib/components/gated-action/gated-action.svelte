@@ -94,11 +94,15 @@
 			     Delegating lets the trigger BE this span, so there is one element and it is not a button. -->
 			<Tooltip.Trigger>
 				{#snippet child({ props })}
-					<!-- An inline box the size of the control, so the pointer reaches it (see 3 above). -->
+					<!-- An inline box the size of the control, so the pointer reaches it (see 3 above). A button draws its own
+					     disabled look from the `aria-disabled` it is given; anything else is faded, once. -->
 					<span
 						{...props}
 						data-slot="gated-action"
-						class={cn('inline-flex [&_*]:cursor-not-allowed [&_*]:opacity-50', className)}
+						class={cn(
+							"inline-flex [&_*]:cursor-not-allowed [&_[aria-disabled=true]:not([class*='group/button'])]:opacity-60",
+							className,
+						)}
 						onfocusin={() => (open = true)}
 						onfocusout={() => (open = false)}
 						{@attach block}

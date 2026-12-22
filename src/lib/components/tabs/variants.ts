@@ -3,12 +3,13 @@
 import { tv, type VariantProps } from 'tailwind-variants';
 
 // The list is the control height; triggers fill it. Labels are sentence case at the text step (`text-sm`), the
-// accessible name the text as written; the selected tab is marked by the sliding indicator, measured from its trigger.
+// accessible name the text as written, and medium whether or not the tab is the selected one, so no tab moves as another
+// is chosen; the selected tab is marked by the sliding indicator, measured from its trigger.
 export const tabsFrame = tv({
 	slots: {
 		list: 'relative inline-flex w-max items-stretch',
 		trigger:
-			'text-muted-foreground hover:text-foreground focus-visible:ring-ring relative z-10 inline-flex shrink-0 items-center justify-center text-sm leading-none whitespace-nowrap transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
+			'text-muted-foreground hover:text-foreground focus-visible:ring-ring relative z-10 inline-flex shrink-0 items-center justify-center rounded-sm text-sm leading-none font-medium whitespace-nowrap transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-45 aria-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
 		indicator:
 			'pointer-events-none absolute left-0 transition-[transform,width,height] duration-(--duration-slow) ease-(--ease-drawer) motion-reduce:transition-none',
 	},
@@ -17,14 +18,14 @@ export const tabsFrame = tv({
 			/** A rule under the strip, the selected tab underlined in the accent. */
 			line: {
 				list: 'border-border gap-5 border-b',
-				trigger: 'px-0.5',
-				indicator: 'bg-primary -bottom-px h-0.5',
+				trigger: 'aria-selected:text-primary px-0.5',
+				indicator: 'bg-primary -bottom-px h-0.5 rounded-full',
 			},
-			/** A recessed strip, the selected tab a raised block of the card surface. */
+			/** A quiet strip, the selected tab a block of the accent's tint with an edge of it. */
 			segment: {
-				list: 'bg-muted gap-0.5 p-0.5',
-				trigger: 'px-3',
-				indicator: 'bg-card top-0.5 bottom-0.5',
+				list: 'bg-muted gap-0.5 rounded-md p-0.5',
+				trigger: 'aria-selected:text-secondary-foreground px-3',
+				indicator: 'bg-secondary inset-ring-primary/75 top-0.5 bottom-0.5 rounded-sm inset-ring-1',
 			},
 		},
 		size: {

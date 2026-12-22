@@ -14,7 +14,7 @@
 <legend
 	bind:this={ref}
 	data-slot="field-legend"
-	class={cn('text-muted-foreground mb-1 text-[0.6875rem] tracking-[0.07em] uppercase', className)}
+	class={cn('text-muted-foreground mb-1 text-xs font-medium', className)}
 	{...restProps}
 >
 	{@render children?.()}

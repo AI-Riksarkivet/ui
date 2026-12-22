@@ -3,13 +3,13 @@ import { tv } from 'tailwind-variants';
 // A quiet band with the table set into it: the header and the footer sit on the band.
 export const diffTableVariants = tv({
 	slots: {
-		root: '@container w-full bg-muted p-1',
+		root: '@container w-full rounded-lg bg-muted p-1',
 		header: 'flex items-center justify-between gap-3 px-2 pt-1.5 pb-2',
-		title: 'text-foreground text-sm',
+		title: 'text-foreground text-sm font-medium',
 		counts: 'flex items-center gap-1.5',
-		body: 'bg-background overflow-x-auto',
+		body: 'bg-background overflow-x-auto rounded-md',
 		table: 'w-full table-fixed border-collapse text-left text-sm',
-		head: 'text-muted-foreground h-8 px-2.5 text-xs font-normal',
+		head: 'text-muted-foreground h-8 px-2.5 text-xs font-medium',
 		signHead: 'w-8 px-0',
 		category: 'w-[22%] @max-[26rem]:hidden',
 		checkHead: 'w-11',

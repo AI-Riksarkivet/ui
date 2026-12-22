@@ -71,7 +71,7 @@
 				data-slot="alert-dismiss"
 				aria-label={dismissLabel}
 				onclick={close}
-				class="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-none transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2"
+				class="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-xs transition-colors duration-(--duration-fast) outline-none focus-visible:ring-2"
 			>
 				<XIcon class="size-3.5" aria-hidden="true" />
 			</button>

@@ -1,6 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { Check } from '@lucide/svelte';
+	import { Button } from '../button/index.js';
 	import * as Combobox from './index.js';
 
 	const { Story } = defineMeta({ title: 'Components/Combobox', tags: ['autodocs'] });
@@ -68,6 +69,17 @@
 		<Combobox.Trigger aria-label="Fruit" size="sm" class="w-48">Pick a fruit</Combobox.Trigger>
 		<Combobox.Content size="sm">{@render fruitRows()}</Combobox.Content>
 	</Combobox.Root>
+</Story>
+
+<!-- The least of the fields' heights, a compact button's. -->
+<Story name="Smallest, in a panel's toolbar">
+	<div class="flex items-center gap-1.5">
+		<Combobox.Root>
+			<Combobox.Trigger aria-label="Fruit" size="xs" class="w-40">Pick a fruit</Combobox.Trigger>
+			<Combobox.Content size="xs">{@render fruitRows()}</Combobox.Content>
+		</Combobox.Root>
+		<Button size="xs" variant="ghost">Refresh</Button>
+	</div>
 </Story>
 
 <Story name="Disabled">

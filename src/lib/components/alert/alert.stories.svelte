@@ -12,7 +12,7 @@
 	<div class="flex w-96 flex-col gap-3">
 		{#each VARIANTS as variant (variant)}
 			<Alert.Root {variant}>
-				<Alert.Title>A {variant} message</Alert.Title>
+				<Alert.Title>{variant === 'info' ? 'An' : 'A'} {variant} message</Alert.Title>
 				<Alert.Description>What happened, and what to do next.</Alert.Description>
 			</Alert.Root>
 		{/each}
