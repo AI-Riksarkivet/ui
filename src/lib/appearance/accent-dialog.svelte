@@ -1,13 +1,11 @@
 <script lang="ts">
 	import { Button, buttonVariants } from '../components/button/index.js';
 	import { BlockMark } from '../components/block-mark/index.js';
+	import { ColorPanel } from '../components/color-picker/index.js';
 	import { Dialog } from '../components/dialog/index.js';
-	import { Field } from '../components/field/index.js';
-	import { Input } from '../components/input/index.js';
 	import type { AccentInMode } from './appearance.js';
 	import { appearance } from './appearance.svelte.js';
 	import { oklchToHex } from './color.js';
-	import { isAccent } from './core.js';
 
 	// An accent of the person's own: one colour, from which the accent's ramp, its tinted shadow and the block marks
 	// are derived. It applies as it is picked. Where the colour as chosen would not read (as text on the page, or with
@@ -19,12 +17,10 @@
 	let draft = $state(FALLBACK);
 	// What the colour becomes on the current theme, measured against its surfaces as the store will apply it.
 	const seeds = $derived(appearance.preview(draft));
-	const valid = $derived(seeds !== null);
 
-	function pick(hex: string): void {
-		draft = hex;
-		const accent = hex.trim().toLowerCase();
-		if (isAccent(accent)) appearance.set({ accent });
+	function pick(accent: string): void {
+		draft = accent;
+		appearance.set({ accent });
 	}
 
 	function describe(mode: AccentInMode, name: 'Light' | 'Dark'): string {
@@ -50,31 +46,7 @@
 				would not read, its lightness is adjusted.
 			</Dialog.Description>
 		</div>
-		<div class="flex items-end gap-3">
-			<Field label="Colour">
-				{#snippet children(control)}
-					<input
-						{...control}
-						type="color"
-						class="border-field-line bg-input h-8 w-14 cursor-pointer rounded-md border p-0.5"
-						value={valid ? draft : FALLBACK}
-						oninput={(event) => pick(event.currentTarget.value)}
-					/>
-				{/snippet}
-			</Field>
-			<Field label="Hex" class="flex-1">
-				{#snippet children(control)}
-					<Input
-						{...control}
-						value={draft}
-						aria-invalid={!valid}
-						spellcheck={false}
-						class="font-mono"
-						oninput={(event) => pick(event.currentTarget.value.trim())}
-					/>
-				{/snippet}
-			</Field>
-		</div>
+		<ColorPanel label="Accent" bind:value={() => draft, pick} />
 		<!-- A preview, not controls: what the accent looks like on the things it colours. -->
 		<div class="bg-muted flex flex-wrap items-center gap-4 rounded-md p-4" aria-hidden="true">
 			<BlockMark size="lg" />
@@ -90,8 +62,6 @@
 			{#if seeds}
 				<li>{describe(seeds.light, 'Light')}</li>
 				<li>{describe(seeds.dark, 'Dark')}</li>
-			{:else}
-				<li>Not a colour: write it as #rrggbb.</li>
 			{/if}
 		</ul>
 		<div class="flex flex-wrap justify-end gap-2">

@@ -65,8 +65,8 @@ picture in a row takes 3px, one on a card the card's corners. A dock's panels ar
 
 - **Controls speak in sentence case.** The labels of buttons (a hold-to-confirm, a toast's action and cancel, a file
   field's button, a state strip's toggles and the rainbow button included), of tabs (a dock's tabs included), of
-  inputs (a `Field`'s label, which the accent dialog's and the date-range picker's fields share: `text-xs`, medium, in
-  the foreground) and every column head of a table are sentence case, never transformed, at the text step, `text-sm`
+  inputs (a `Field`'s label, which the date-range picker's fields share: `text-xs`, medium, in the foreground) and every
+  column head of a table are sentence case, never transformed, at the text step, `text-sm`
   (0.875rem). Something compact follows its own text rather than the step: a compact control's label (a button's or a
   hold-to-confirm's `xs`) takes `text-xs`, the one compact exception among buttons, and a compact table's column heads
   follow its cells (a diff table's, whose cells are `text-xs`, are `text-xs`). A state strip's toggle names its state
@@ -370,6 +370,14 @@ state with one mark.
   `href` is a link in the treeitem role (the navigation treeview): it is followed as any link is, and the page it is
   marks the row `aria-current="page"`. A folder whose children are still loading says so on a line of its own and is
   `aria-busy`. Rows ease in as they mount and folders open by their height, both stopped under reduced motion.
+- **A colour** (`ColorPicker`, a square of the colour that opens the panel; `ColorPanel`, the panel alone) is chosen five
+  ways, each named and each reached by the keyboard: from ready colours, a set of radios named by what they stand for
+  rather than by their hex; in an area of saturation across and brightness up, a slider of two directions whose value
+  text says both (the arrows move by 1, with Shift by 10); along a track of hues; as a hex typed or pasted, taken once it
+  is whole, and said to be invalid while it is not a colour; and off the screen where the browser has an eyedropper. It
+  applies as it moves, so what holds it offers the way back. An opacity is there only where the caller gives one. A
+  square that stands for things of several colours shows them side by side, and its panel marks none of them as chosen. A
+  square that is disabled keeps its colour whole.
 - **A toggle group** (`ToggleGroup`) is one choice of a few, all on show (gallery or list, whose items): a radio group,
   one option always chosen, the chosen one a block of the accent's tint and edge that slides to the next. A choice
   that shows a panel of its own is `Tabs`; one of many, or one whose options are not known when the page is made, is a
@@ -446,7 +454,8 @@ give them. Only Chromium is exercised in this repository.
 - **WebGL or WebGPU**, and any runtime dependency that evaluates code (`eval`, `new Function`): consumers run a
   strict CSP without `unsafe-eval`.
 - **Colours outside the tokens**: a component never writes a hex, `rgb()` or a Tailwind palette colour
-  (`bg-blue-500`); it uses a token.
+  (`bg-blue-500`); it uses a token. A colour picker is the one exception, since what it draws is colour itself: its area,
+  its track of hues, the colours it is given, and the white ring and dark edge that find its thumb over any of them.
 
 ## Adding a component
 

@@ -73,6 +73,10 @@
 			"types": "./src/lib/hooks/color-mode.svelte.ts",
 			"svelte": "./src/lib/hooks/color-mode.svelte.ts"
 		},
+		"./color-picker": {
+			"types": "./src/lib/components/color-picker/index.ts",
+			"svelte": "./src/lib/components/color-picker/index.ts"
+		},
 		"./combobox": {
 			"types": "./src/lib/components/combobox/index.ts",
 			"svelte": "./src/lib/components/combobox/index.ts"
