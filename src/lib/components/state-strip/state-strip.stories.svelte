@@ -54,6 +54,21 @@
 
 <Story name="Without the bar" args={{ bar: false, multiple: false }} />
 
+<!-- One line of a toolbar, each state in the tone its rows are marked with. -->
+<Story
+	name="Compact, in the rows' tones"
+	args={{
+		size: 'sm',
+		pressed: ['in_review'],
+		items: [
+			{ value: 'new', label: 'New', count: 128, tone: 'neutral' },
+			{ value: 'in_progress', label: 'In progress', count: 42, tone: 'accent' },
+			{ value: 'in_review', label: 'In review', count: 17, tone: 'warning' },
+			{ value: 'done', label: 'Done', count: 311, tone: 'success' },
+		],
+	}}
+/>
+
 <Story name="Nothing counted" args={{ items: ITEMS.map((i) => ({ ...i, count: 0 })) }} />
 
 <Story name="Capped at 99+" args={{ format: (n: number) => (n > 99 ? '99+' : String(n)) }} />

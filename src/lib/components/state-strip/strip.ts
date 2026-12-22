@@ -1,5 +1,13 @@
-/** One state the strip counts: its value (what a filter holds), its label and how many are in it. */
-export type StateStripItem = { value: string; label: string; count: number };
+import type { StatusMarkTone } from '../status-mark/index.js';
+
+/** One state the strip counts: its value (what a filter holds), its label and how many are in it. `tone` is the status
+ *  the rows beside the strip mark the state with, which the compact strip then wears too in place of its ramp block. */
+export type StateStripItem = {
+	value: string;
+	label: string;
+	count: number;
+	tone?: StatusMarkTone;
+};
 
 /** The ramp step (1 to 5, `--block-1` to `--block-5`) the item at `index` of `total` is drawn in: spread from the
  *  lightest step to the darkest so neighbours differ however many states there are; a lone state is the accent

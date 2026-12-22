@@ -132,6 +132,11 @@
 	<div class="w-[40rem]"><DataTable table={empty} loading /></div>
 </Story>
 
+<!-- The rows on screen are read again: they stay, under a line that shows only when the read is slow. -->
+<Story name="Reading its rows again">
+	<div class="w-[40rem]"><DataTable table={openable} refreshing /></div>
+</Story>
+
 <Story name="Empty">
 	<div class="w-[40rem]"><DataTable table={empty} emptyMessage="No collections yet." /></div>
 </Story>

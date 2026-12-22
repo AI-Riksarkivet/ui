@@ -4,6 +4,7 @@
 	import { ChevronLeft, ChevronRight, TriangleAlert } from '@lucide/svelte';
 	import * as TablePrimitive from '../table/index.js';
 	import { Button } from '../button/index.js';
+	import { Select } from '../select/index.js';
 	import { Skeleton } from '../skeleton/index.js';
 	import { cn } from '../../utils/cn.js';
 	import FlexRender from './flex-render.svelte';
@@ -17,6 +18,7 @@
 	let {
 		table,
 		loading = false,
+		refreshing = false,
 		error = null,
 		emptyMessage = 'No results.',
 		onrowclick,
@@ -26,6 +28,9 @@
 		table: Table<TData>;
 		/** True while the first load is in flight — renders skeleton rows instead of the body. */
 		loading?: boolean;
+		/** True while the rows on screen are read again (a sort, a page, a refresh): they stay, muted, under a moving line,
+		 *  and the table says it is busy. */
+		refreshing?: boolean;
 		/** A load failure to surface in-table (the row area shows it; header stays for context). */
 		error?: string | null;
 		emptyMessage?: string;
@@ -37,6 +42,8 @@
 	} = $props();
 
 	const PAGE_SIZES = [10, 25, 50, 100];
+	/** Skeleton rows of uneven lengths, so a table that is loading reads as rows and not as a block. */
+	const SKELETONS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-5/12', 'w-3/5', 'w-1/2'];
 
 	const columnCount = $derived(table.getAllColumns().length);
 	const pageCount = $derived(table.getPageCount());
@@ -101,8 +108,21 @@
      card off the right edge of the screen. -->
 <div
 	data-slot="data-table-card"
-	class="bg-card w-full max-w-full min-w-0 overflow-hidden rounded-none"
+	aria-busy={loading || refreshing || undefined}
+	class="bg-card relative w-full max-w-full min-w-0 overflow-hidden rounded-none"
 >
+	{#if refreshing && !loading}
+		<!-- Baby UI's refetch state (see THIRD_PARTY.md): a short read shows nothing, since the line fades in late. -->
+		<span
+			aria-hidden="true"
+			data-slot="data-table-refreshing"
+			class="animate-in fade-in-0 fill-mode-backwards absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden delay-200 duration-(--duration-base)"
+		>
+			<span
+				class="bg-primary block h-full w-1/3 animate-[data-table-sweep_1.1s_var(--ease-ui-in-out)_infinite] motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-50"
+			></span>
+		</span>
+	{/if}
 	<TablePrimitive.Root>
 		<TablePrimitive.Header>
 			{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
@@ -135,10 +155,10 @@
 		</TablePrimitive.Header>
 		<TablePrimitive.Body>
 			{#if loading}
-				{#each [0, 1, 2, 3, 4] as i (i)}
-					<TablePrimitive.Row>
-						<TablePrimitive.Cell colspan={columnCount} class="px-3 py-2.5">
-							<Skeleton class="h-4 w-full" />
+				{#each SKELETONS as width, i (i)}
+					<TablePrimitive.Row class="hover:bg-transparent">
+						<TablePrimitive.Cell colspan={columnCount} class="px-3 py-3">
+							<Skeleton class={cn('h-4', width)} />
 						</TablePrimitive.Cell>
 					</TablePrimitive.Row>
 				{/each}
@@ -215,18 +235,12 @@
 		</div>
 		{#if showPagination}
 			<div class="ml-auto flex items-center gap-3">
-				<label class="text-muted-foreground flex items-center gap-1.5 text-xs">
-					Rows
-					<select
-						class="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-7 rounded-lg border px-2 py-0.5 text-xs transition-colors outline-none focus-visible:ring-3"
-						value={pageSize}
-						onchange={(e) => table.setPageSize(Number(e.currentTarget.value))}
-					>
-						{#each PAGE_SIZES as size (size)}
-							<option value={String(size)}>{size}</option>
-						{/each}
-					</select>
-				</label>
+				<Select
+					ariaLabel="Rows a page"
+					value={pageSize}
+					onValueChange={(size) => table.setPageSize(Number(size))}
+					options={PAGE_SIZES.map((size) => ({ value: String(size), label: `${size} a page` }))}
+				/>
 				<span class="text-muted-foreground text-xs tabular-nums">
 					Page {pageIndex + 1} of {Math.max(pageCount, 1)}
 				</span>
@@ -252,3 +266,14 @@
 		{/if}
 	</div>
 {/if}
+
+<style>
+	@keyframes -global-data-table-sweep {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(300%);
+		}
+	}
+</style>

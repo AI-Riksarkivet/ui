@@ -42,6 +42,8 @@
 
 	// The trigger is named by its label AND the value it shows ('Sort by Created'): a name that left the value on screen
 	// out would hide the choice from a screen reader and fail WCAG 2.5.3 for a voice user who says what they see.
+	// The trigger is `relative`, so that label, set visually hidden, is laid out in it: against a far ancestor it would
+	// lengthen whatever clips the page, which a focus could then scroll.
 	const uid = $props.id();
 </script>
 
@@ -50,7 +52,7 @@
 		{id}
 		aria-labelledby={ariaLabel ? `${uid}-label ${uid}-value` : undefined}
 		data-slot="select-trigger"
-		class="bg-input border-field-line hover:bg-accent/60 focus-visible:border-primary data-[state=open]:border-primary inline-flex h-8 min-w-30 items-center justify-between gap-2 rounded-none border-0 border-b px-2.5 text-sm transition-[background-color,border-color,box-shadow] duration-(--duration-fast) focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[state=open]:shadow-[inset_0_-1px_0_0_var(--primary)]"
+		class="bg-input border-field-line hover:bg-accent/60 relative focus-visible:border-primary data-[state=open]:border-primary inline-flex h-8 min-w-30 items-center justify-between gap-2 rounded-none border-0 border-b px-2.5 text-sm transition-[background-color,border-color,box-shadow] duration-(--duration-fast) focus-visible:shadow-[inset_0_-1px_0_0_var(--primary)] focus-visible:outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[state=open]:shadow-[inset_0_-1px_0_0_var(--primary)]"
 	>
 		{#if ariaLabel}<span id="{uid}-label" class="sr-only">{ariaLabel}</span>{/if}
 		<span id="{uid}-value" class={value ? '' : 'text-muted-foreground'}>{label}</span>

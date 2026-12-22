@@ -57,6 +57,25 @@ describe('a state strip', () => {
 		expect(button('review').getAttribute('aria-pressed')).toBe('false');
 	});
 
+	test('compact, an item is its mark in the tone it was given, its name and its count', () => {
+		mounted = mount(StateStrip, {
+			target: document.body,
+			props: {
+				label: 'Filter by state',
+				size: 'sm',
+				items: [{ value: 'done', label: 'Done', count: 10, tone: 'success' }],
+			},
+		});
+		flushSync();
+		const button = document.querySelector<HTMLElement>('[data-slot="state-strip-item"]')!;
+		expect(button.querySelector('[data-slot="status-mark"]')?.getAttribute('data-tone')).toBe(
+			'success',
+		);
+		// The rolling digits' own strips are decoration, hidden from assistive technology.
+		for (const hidden of button.querySelectorAll('[aria-hidden="true"]')) hidden.remove();
+		expect(button.textContent?.replace(/\s+/g, ' ').trim()).toBe('Done 10');
+	});
+
 	test('one at a time, a press replaces the filter that was on', () => {
 		const { button, onPressedChange } = render({ multiple: false, pressed: ['new'] });
 		button('done').click();

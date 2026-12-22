@@ -17,7 +17,13 @@
 		rows,
 		onrowclick,
 		rowLabel,
-	}: { rows: Row[]; onrowclick: (row: Row) => void; rowLabel?: (row: Row) => string } = $props();
+		refreshing = false,
+	}: {
+		rows: Row[];
+		onrowclick: (row: Row) => void;
+		rowLabel?: (row: Row) => string;
+		refreshing?: boolean;
+	} = $props();
 
 	const columns: ColumnDef<Row>[] = [
 		{ accessorKey: 'name', header: 'Name' },
@@ -45,4 +51,4 @@
 	<input aria-label="Note for {row.name}" />
 {/snippet}
 
-<DataTable {table} {onrowclick} {rowLabel} />
+<DataTable {table} {onrowclick} {rowLabel} {refreshing} />

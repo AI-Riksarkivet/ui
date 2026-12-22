@@ -230,6 +230,10 @@ and muted (the pressed one's in the secondary text), a caption over the count. A
 under reduced motion. `bar={false}` leaves the bar out where the counts alone are the point (a single-choice filter
 row over a log).
 
+At `size="sm"` it is one line of a toolbar: each toggle its mark, its name and its count on the control height, and no
+bar. There an item may carry a `tone`, the status its rows are marked with, so the strip and the rows it filters say a
+state with one mark.
+
 ## The class mark and the status mark
 
 - **`ClassMark`** is a small square in a class's own colour, the one colour in the package that is not a token: only
@@ -324,6 +328,16 @@ row over a log).
   `href` is a link in the treeitem role (the navigation treeview): it is followed as any link is, and the page it is
   marks the row `aria-current="page"`. A folder whose children are still loading says so on a line of its own and is
   `aria-busy`. Rows ease in as they mount and folders open by their height, both stopped under reduced motion.
+- **A toggle group** (`ToggleGroup`) is one choice of a few, all on show (gallery or list, whose items): a radio group,
+  one option always chosen, the chosen one a raised block with an edge of the accent that slides to the next. A choice
+  that shows a panel of its own is `Tabs`; one of many, or one whose options are not known when the page is made, is a
+  `Select`.
+- **A search field** (`SearchInput`) narrows what is on the page as it is typed. Its clear button is there while there
+  is something to clear and gives the focus back to the field; Escape clears it, and in an empty field Escape is left to
+  what holds the field.
+- **A table that is reading** says which reading it is: `loading` (nothing read yet) is skeleton rows of uneven
+  lengths; `refreshing` (the rows on screen are read again) keeps the rows under a moving line that appears only when
+  the read is slow enough to notice. Both set `aria-busy`.
 - **A combobox** (`Combobox`) is a field-like button in the combobox role, named by the app (`aria-label`), whose popup
   holds a search field over a listbox of rows. **A command palette** (`Command.Dialog`) is the same command in a
   dialog, named and described for a screen reader by visually hidden text. A command's search says how many rows

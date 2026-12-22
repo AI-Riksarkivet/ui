@@ -120,6 +120,18 @@ describe('DataTable row activation', () => {
 		return { onrowclick, row, control };
 	}
 
+	it('keeps its rows while they are read again, and says it is busy', () => {
+		host = mount(DataTableHost, {
+			target: document.body,
+			props: { rows, onrowclick: vi.fn(), refreshing: true },
+		});
+		flushSync();
+		const card = document.querySelector('[data-slot="data-table-card"]')!;
+		expect(card.getAttribute('aria-busy')).toBe('true');
+		expect(card.querySelectorAll('tbody tr')).toHaveLength(2);
+		expect(card.querySelector('[data-slot="data-table-refreshing"]')).not.toBeNull();
+	});
+
 	it('keeps the row a table row, and opens it from a real button in its first cell', () => {
 		const { onrowclick, row } = render();
 		// No role override: the row and its cells stay the table's, so a reader can move through them.

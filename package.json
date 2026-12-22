@@ -169,6 +169,10 @@
 			"types": "./src/lib/components/rolling-digits/index.ts",
 			"svelte": "./src/lib/components/rolling-digits/index.ts"
 		},
+		"./search-input": {
+			"types": "./src/lib/components/search-input/index.ts",
+			"svelte": "./src/lib/components/search-input/index.ts"
+		},
 		"./select": {
 			"types": "./src/lib/components/select/index.ts",
 			"svelte": "./src/lib/components/select/index.ts"
@@ -228,6 +232,10 @@
 		"./toast": {
 			"types": "./src/lib/components/toast/index.ts",
 			"svelte": "./src/lib/components/toast/index.ts"
+		},
+		"./toggle-group": {
+			"types": "./src/lib/components/toggle-group/index.ts",
+			"svelte": "./src/lib/components/toggle-group/index.ts"
 		},
 		"./tooltip": {
 			"types": "./src/lib/components/tooltip/index.ts",
