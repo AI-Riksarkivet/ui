@@ -27,6 +27,25 @@
 
 <Story name="Disabled" args={{ disabled: true, value: 'name' }} />
 
+<!-- A value longer than its place is cut inside the field, whole in its tooltip and in the list. -->
+<Story
+	name="A long value"
+	args={{
+		value: 'long',
+		options: [
+			{
+				value: 'long',
+				label: 'Letters from the harbour office to the county governor, 1840 to 1861',
+			},
+			{ value: 'short', label: 'Maps' },
+		],
+	}}
+>
+	{#snippet template(args)}
+		<div class="flex w-72 flex-col"><Select {...args} /></div>
+	{/snippet}
+</Story>
+
 <!-- One line of a toolbar: a field, a select and a button of one height. -->
 <Story name="Small, in a toolbar" args={{ size: 'sm', value: 'name' }}>
 	{#snippet template(args)}

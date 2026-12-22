@@ -13,9 +13,9 @@ export const cardVariants = tv({
 		interactive: {
 			true: 'hover:bg-accent hover:border-border-strong focus-visible:ring-ring focus-visible:ring-offset-background overflow-hidden transition-[background-color,border-color] duration-(--duration-fast) outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
 		},
-		/** The one that is open or chosen among its like. */
+		/** The one that is open or chosen among its like. Its frame is outside it, so a picture it holds covers none of it. */
 		selected: {
-			true: 'bg-secondary border-primary shadow-[inset_0_0_0_1px_var(--primary)] hover:bg-secondary hover:border-primary',
+			true: 'bg-secondary border-primary ring-primary hover:bg-secondary hover:border-primary ring-1',
 		},
 	},
 });

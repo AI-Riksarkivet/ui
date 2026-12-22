@@ -74,15 +74,17 @@
 			fieldFocus,
 			fieldOpen,
 			fieldSize[size],
-			'relative inline-flex min-w-30 items-center justify-between gap-2',
+			'relative inline-flex max-w-full min-w-30 items-center justify-between gap-2',
 			size === 'xs' ? 'text-xs' : 'text-sm',
 		)}
 	>
 		{#if ariaLabel}<span id="{uid}-label" class="sr-only">{ariaLabel}</span>{/if}
-		<span id="{uid}-value" class={chosen ? '' : 'text-muted-foreground'}>
-			{chosen?.label ?? placeholder}
-		</span>
-		<ChevronDown size={13} class="opacity-60" />
+		<span
+			id="{uid}-value"
+			class={['min-w-0 truncate text-start', chosen === undefined && 'text-muted-foreground']}
+			title={chosen?.label}>{chosen?.label ?? placeholder}</span
+		>
+		<ChevronDown size={13} class="shrink-0 opacity-60" />
 	</Select.Trigger>
 	<Select.Portal>
 		<Select.Content
