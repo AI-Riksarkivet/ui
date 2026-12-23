@@ -320,7 +320,8 @@ state with one mark.
   person still reads what they cannot press.
 - **Focus** is always visible: a 2px ring in `--ring` (the accent) with a 1px offset in the page colour
   (`focus-visible:ring-2 ring-offset-1`), or the destructive colour on a destructive control. Never remove an outline
-  without putting the ring in its place.
+  without putting the ring in its place. A menu or a popover opened by the pointer holds the focus itself until a key
+  reaches one of its rows or controls, and is not framed for it: the row's highlight or the control's ring says it then.
 - **Keyboard**: everything a pointer can do, a keyboard can. Menus, selects, tabs, dialogs, sheets, tooltips and the
   date-range picker get their keys from Bits UI.
 - **A date range** (`DateRangePicker`) is two dates typed in segments (arrows step a segment and move between them,
