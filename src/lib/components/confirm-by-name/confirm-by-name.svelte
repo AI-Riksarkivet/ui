@@ -2,8 +2,8 @@
 	// A destructive action that asks for the thing's name, typed. Its action is armed only while the field holds the
 	// name exactly (`namesMatch`), and editing the field disarms it again, so the consent is to destroy this thing,
 	// not to have once typed something. The field is labelled with what to type; Enter in the field confirms once it
-	// is armed; Escape and Cancel close it. While the caller's request runs (`busy`) both buttons wait. The dialog
-	// stays open until the caller closes it (`open`), so a refusal can be read in `error` beside the field.
+	// is armed; Escape and Cancel close it. While the caller's request runs (`busy`) both buttons and Escape wait. The
+	// dialog stays open until the caller closes it (`open`), so a refusal can be read in `error` beside the field.
 	import type { Snippet } from 'svelte';
 	import * as AlertDialog from '../alert-dialog/index.js';
 	import ConfirmByNameForm from './confirm-by-name-form.svelte';
@@ -35,6 +35,7 @@
 	} = $props();
 
 	function setOpen(next: boolean): void {
+		if (busy && !next) return;
 		open = next;
 		onOpenChange?.(next);
 	}

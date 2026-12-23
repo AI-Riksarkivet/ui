@@ -120,6 +120,20 @@ describe('DataTable row activation', () => {
 		return { onrowclick, row, control };
 	}
 
+	it('leaves a click that ends the selecting of its text, or that carries a modifier key, to the browser', () => {
+		const { onrowclick, row } = render();
+		const click = (init: MouseEventInit = {}) =>
+			row.cells[0]!.dispatchEvent(new MouseEvent('click', { bubbles: true, ...init }));
+		for (const key of ['ctrlKey', 'metaKey', 'shiftKey', 'altKey']) click({ [key]: true });
+		getSelection()!.selectAllChildren(row.cells[0]!);
+		click();
+		expect(onrowclick).not.toHaveBeenCalled();
+		// A text selected elsewhere on the page is no part of the row.
+		getSelection()!.selectAllChildren(document.querySelector('thead')!);
+		click();
+		expect(onrowclick).toHaveBeenCalledTimes(1);
+	});
+
 	it('keeps its rows while they are read again, and says it is busy', () => {
 		host = mount(DataTableHost, {
 			target: document.body,

@@ -53,6 +53,30 @@ describe('a confirm by name', () => {
 		expect(onconfirm).toHaveBeenCalledTimes(1);
 	});
 
+	test('stays open on Escape while the request it sent runs, and closes on it after', async () => {
+		const props = $state({
+			open: true,
+			onOpenChange: vi.fn((open: boolean) => (props.open = open)),
+			title: 'Drop table sales',
+			name: 'sales',
+			actionLabel: 'Drop table',
+			busy: true,
+			onconfirm: vi.fn(),
+		});
+		mounted = mount(ConfirmByName, { target: document.body, props });
+		const escape = async () => {
+			// bits-ui listens for the key from the next turn on.
+			await new Promise((done) => setTimeout(done));
+			document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+			await new Promise((done) => setTimeout(done));
+		};
+		await escape();
+		expect(props.onOpenChange).not.toHaveBeenCalled();
+		props.busy = false;
+		await escape();
+		expect(props.onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+	});
+
 	test('closed by its caller and opened again, it waits for the name again', () => {
 		const props = $state({
 			open: true,

@@ -2,6 +2,7 @@
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Badge } from '../badge/index.js';
 	import Checkbox from '../checkbox/checkbox.svelte';
+	import { isPlainClick } from '../../utils/click.js';
 	import { cn } from '../../utils/cn.js';
 	import { getDiffTable } from './context.js';
 	import { DIFF_SIGN, type DiffRow, isDiffRowIncluded } from './diff.js';
@@ -21,7 +22,8 @@
 
 	// The checkbox takes its own clicks; the rest of the row is a larger target for a pointer.
 	function onclick(event: MouseEvent): void {
-		if (!choosable || (event.target as Element).closest('[data-slot=checkbox]')) return;
+		if (!choosable || !isPlainClick(event)) return;
+		if ((event.target as Element).closest('[data-slot=checkbox]')) return;
 		table.setRow(row, !on);
 	}
 </script>

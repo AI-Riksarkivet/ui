@@ -1,5 +1,6 @@
 export { cn } from './cn.js';
 export { formatBytes } from './bytes.js';
+export { isPlainClick } from './click.js';
 export {
 	toDate,
 	formatAbsolute,

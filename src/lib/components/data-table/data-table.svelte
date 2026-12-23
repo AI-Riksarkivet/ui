@@ -6,6 +6,7 @@
 	import { Button } from '../button/index.js';
 	import { Select } from '../select/index.js';
 	import { Skeleton } from '../skeleton/index.js';
+	import { isPlainClick } from '../../utils/click.js';
 	import { cn } from '../../utils/cn.js';
 	import FlexRender from './flex-render.svelte';
 	import './types.js';
@@ -185,7 +186,7 @@
 						)}
 						onclick={onrowclick
 							? (e: MouseEvent) => {
-									if (!landedOnAControl(e)) onrowclick(row.original);
+									if (!landedOnAControl(e) && isPlainClick(e)) onrowclick(row.original);
 								}
 							: undefined}
 					>

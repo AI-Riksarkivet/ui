@@ -345,7 +345,8 @@ state with one mark.
   cells, and any link or field in them, one flat name, and take the row out of the table). It opens from a real
   button in its first cell, visually hidden and named `Open <the first column's value>` (`rowLabel` names it
   otherwise); when that button has the keyboard, a 2px `--ring` outline is drawn inside the whole row. A pointer click
-  anywhere on the row opens it too, as a convenience.
+  anywhere on the row opens it too, as a convenience, but for one that ends the selecting of its text or carries a
+  modifier key, which is the browser's (`isPlainClick`): what a row says can be copied.
 - **A row's activation never fires from an inner control.** A click on a link, a button, a field or a label inside a
   clickable row is that control's alone, and the control never stops its own click to get there (a client-side router
   reads a link's click where it bubbles to).
