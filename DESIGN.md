@@ -328,6 +328,7 @@ state with one mark.
   (`focus-visible:ring-2 ring-offset-1`), or the destructive colour on a destructive control. Never remove an outline
   without putting the ring in its place. A menu or a popover opened by the pointer holds the focus itself until a key
   reaches one of its rows or controls, and is not framed for it: the row's highlight or the control's ring says it then.
+  A popover closed by a press outside leaves the focus to what was pressed; closed any other way, its trigger has it.
 - **Keyboard**: everything a pointer can do, a keyboard can. Menus, selects, tabs, dialogs, sheets, tooltips and the
   date-range picker get their keys from Bits UI.
 - **A date range** (`DateRangePicker`) is two dates typed in segments (arrows step a segment and move between them,
