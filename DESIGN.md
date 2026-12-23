@@ -41,6 +41,12 @@ its 8px corner, a chosen segment's 4px block 2px inside its 6px track. What fill
 table's row, a list row, a tree's row) and a sheet, which lies against the window, have no corners of their own. A small
 picture in a row takes 3px, one on a card the card's corners. A dock's panels are cards of 8px, 6px apart.
 
+What a panel shows stands out from what is round it. No line runs under a dock's tabs: the one in front stands over a
+line of the accent as wide as its name, and only where its group holds others to tell it from. Tabs that do not fit are
+scrolled, and the strip fades at the edge they lie past. A panel's own controls (each tab's close, and those at the
+strip's end) keep their place and are reached by Tab, and are seen with the pointer over the panel or the keyboard's
+focus in it, while a menu one of them opened is open, and always where nothing can hover.
+
 ## Type
 
 - **Families.** IBM Plex Sans for text (`font-sans`), IBM Plex Mono for code, ids and figures that must align
@@ -174,7 +180,7 @@ six themes is given; "every surface" is the page, a card, what floats, a quiet b
 | The focus ring on every surface                                      | 5.88  | 6.86  | 3     |
 | A chosen segment's edge, on its tint and on the strip                | 3.38  | 3.77  | 3     |
 | An armed destructive hold-to-confirm's edge, on its tint             | 4.21  | 5.18  | 3     |
-| A split handle's line and grip at rest, on the page and either pane  | 3.18  | 3.27  | 3     |
+| A split handle's grip at rest, on the page and either pane           | 3.18  | 3.27  | 3     |
 | A split handle's line and grip on its focus fill                     | 6.78  | 8.02  | 3     |
 
 ### A custom accent
@@ -366,10 +372,10 @@ state with one mark.
 - **Gated actions** (`GatedAction`) are shown disabled with their reason, never hidden: the control stays
   focusable with `aria-disabled` and its click and Enter or Space blocked, and the reason is its tooltip on hover and
   focus and its accessible description. A button inside draws its own disabled look; anything else is faded, once.
-- **A split's handle** (`ResizableSplit`) is a button found by a 1px line and a short grip in `--field-line`, the
-  control edge, on the page between the panes; hovered or dragged they turn to the foreground, and with the keyboard the
-  whole bar is filled with `--ring`, the line and grip on it in `--primary-foreground`. Arrows move it, a double-click
-  resets it.
+- **A split's handle** (`ResizableSplit`) is a button found by a short grip in `--field-line`, the control edge, on the
+  hairline between the panes, so a consumer draws no edge of its own there; hovered or dragged both turn to the
+  foreground, and with the keyboard the whole bar is filled with `--ring`, the line and grip on it in
+  `--primary-foreground`. Arrows move it, a double-click resets it.
 - **A tree** (`FileTree`) is one tab stop (the selected row, else the first): Up and Down move, Right opens a folder
   or moves into it, Left closes it or goes to its parent, Home and End jump, Enter and Space activate. A row with an
   `href` is a link in the treeitem role (the navigation treeview): it is followed as any link is, and the page it is

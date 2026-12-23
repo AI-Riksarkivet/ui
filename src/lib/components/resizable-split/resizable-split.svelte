@@ -157,14 +157,15 @@
 		class:cursor-col-resize={!vertical}
 		class:cursor-row-resize={vertical}
 	>
-		<!-- The handle is found by its line and grip, both in the control-edge colour, which reads at 3:1 or better on the page
-		     and on any surface a pane is drawn on (WCAG 1.4.11); hovered or dragged they turn to the foreground, and with the
-		     keyboard the whole bar is the focus ring with the line and grip on it in the accent's own text colour. -->
+		<!-- The handle is found by its grip, in the control-edge colour, which reads at 3:1 or better on the page and on any
+		     surface a pane is drawn on (WCAG 1.4.11); the line it stands on is the hairline between two panes. Hovered or
+		     dragged both turn to the foreground, and with the keyboard the whole bar is the focus ring with the line and grip on
+		     it in the accent's own text colour. -->
 		<span
 			aria-hidden="true"
 			data-slot="resizable-split-line"
 			class={[
-				'bg-field-line group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none absolute transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
+				'bg-border group-hover:bg-foreground group-active:bg-foreground group-focus-visible:bg-primary-foreground pointer-events-none absolute transition-colors duration-(--duration-fast) ease-(--ease-ui-out)',
 				vertical
 					? 'inset-x-0 top-1/2 h-px -translate-y-1/2'
 					: 'inset-y-0 left-1/2 w-px -translate-x-1/2',

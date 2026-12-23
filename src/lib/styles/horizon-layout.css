@@ -28,7 +28,7 @@
 	--hl-popover: var(--popover);
 	--hl-border: var(--border);
 	--hl-card: var(--card);
-	/* The active tab has no block of its own: a line under it says which it is, as it does under every tab. */
+	/* The active tab has no block of its own: a line under it says which it is. */
 	--hl-secondary: transparent;
 	--hl-muted-foreground: var(--muted-foreground);
 	--hl-ring: var(--ring);
@@ -79,9 +79,11 @@
 	border-radius: calc(var(--dock-radius) - 2px);
 }
 
-/* A 36px tab strip, on the panel's own surface. */
+/* A 36px tab strip, on the panel's own surface and with no line under it: the panel's edge and its content say where it
+   ends. */
 .horizon-layout-tabgroup__tab-bar {
 	min-height: 2.25rem;
+	border-bottom: 0;
 	background: transparent;
 }
 
@@ -95,22 +97,92 @@
 	opacity: 1;
 }
 
-/* The design's tab: a sentence-case label at the text step (`text-sm`, 0.875rem), and the active one, which the library
-   sets medium, over a line of the accent on the strip's bottom edge. */
+/* The design's tab: a sentence-case label at the text step (`text-sm`, 0.875rem). The active one, which the library sets
+   medium, stands over a line of the accent where the group has others to tell it from: the label's own lower edge, as
+   wide as its words, which reaches past the tab's box to the strip's. */
 .horizon-layout-tabgroup__tab-title {
+	box-sizing: border-box;
+	height: 2rem;
+	margin-bottom: -0.25rem;
+	border-bottom: 2px solid transparent;
 	font-size: 0.875rem;
+	line-height: 1.75rem;
+}
+
+.horizon-layout-tabgroup__tab ~ .horizon-layout-tabgroup__tab--active,
+.horizon-layout-tabgroup__tab--active:has(~ .horizon-layout-tabgroup__tab) {
+	.horizon-layout-tabgroup__tab-title {
+		border-bottom-color: var(--primary);
+	}
 }
 
 .horizon-layout-tabgroup__tablist:focus-visible ~ .horizon-layout-tabgroup__tab--active {
 	border-radius: var(--hl-radius);
 }
 
-.horizon-layout-tabgroup__tab--active::after {
-	content: '';
-	position: absolute;
-	inset-inline: 0.5rem;
-	bottom: -0.25rem;
-	height: 2px;
-	border-radius: 1px;
-	background: var(--primary);
+/* A strip with more tabs than it has room for is scrolled, and fades at the edge more of them lie past. */
+@property --tabs-before {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --tabs-after {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@keyframes tabs-before {
+	to {
+		--tabs-before: 1.5rem;
+	}
+}
+
+@keyframes tabs-after {
+	from {
+		--tabs-after: 1.5rem;
+	}
+}
+
+@supports (animation-timeline: scroll()) {
+	.horizon-layout-tabgroup__tabs {
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			#000 var(--tabs-before),
+			#000 calc(100% - var(--tabs-after)),
+			transparent
+		);
+		animation:
+			tabs-before linear both,
+			tabs-after linear both;
+		animation-timeline: scroll(self inline);
+		animation-range:
+			0 1.5rem,
+			calc(100% - 1.5rem) 100%;
+	}
+}
+
+/* What a panel can be told (its own controls, and each tab's) is out of sight until it is wanted, so a page of several
+   panels shows what is in them: it comes with the pointer over the panel, or with the focus in it for who works by
+   keyboard, and stays while a menu it opened is open. A tab behind another shows its own under the pointer. It keeps
+   its place and is reached by Tab all along, and stands where nothing can hover. */
+@media (hover: hover) {
+	.horizon-layout-tabgroup__controls,
+	.horizon-layout-tabgroup__tab-controls {
+		opacity: 0;
+		transition: opacity var(--duration-fast) ease;
+	}
+
+	.horizon-layout-tabgroup:is(:hover, :has(:focus-visible))
+		:is(
+			.horizon-layout-tabgroup__controls,
+			.horizon-layout-tabgroup__tab--active .horizon-layout-tabgroup__tab-controls
+		),
+	.horizon-layout-tabgroup__controls:has([aria-expanded='true']),
+	.horizon-layout-tabgroup__tab:is(:hover, :has(:focus-visible))
+		.horizon-layout-tabgroup__tab-controls {
+		opacity: 1;
+	}
 }

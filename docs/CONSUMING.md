@@ -176,7 +176,9 @@ page's stylesheets, finds them):
 
 The theme draws every docked group as a card on the page: `--dock-radius` (8px, the card's corner) and `--dock-gap` (6px
 between two panels) are set on the layout's root and may be set again there. A panel fills its card and draws no edge or
-corner of its own.
+corner of its own. Nothing is drawn under the tabs, so a panel that opens on a toolbar needs no line above it either, and
+the controls of the tabs and of a group are transparent until the pointer is over the group or the keyboard's focus in
+it: a browser test that looks for one finds it in its place at `opacity: 0`.
 
 ## 5. Upgrading
 
