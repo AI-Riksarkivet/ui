@@ -211,9 +211,9 @@ control says by its surface what may be done with it:
   A list's trigger takes the field's accent edge with the focus and while its list is open.
 - **A tint of the accent says chosen.** A pressed toggle, an open row, a chosen segment and a chosen card are
   `--secondary`. Where the choice lies among its neighbours an accent mark of 3:1 or better says so too: a chosen segment
-  and a chosen card have an edge of the accent, an open row a 2px bar at its start. A row with corners of its own (a
-  sidebar's) draws the bar with `active-mark`, inside them; a row that fills its container from edge to edge draws it as
-  an inset shadow.
+  and a chosen card have an edge of the accent, an open row a 2px bar at its start, and a sidebar's open row, which has an
+  icon, that icon in the accent. A row with corners of its own draws the bar with `active-mark`, inside them; a row that
+  fills its container from edge to edge draws it as an inset shadow.
 - **A hairline says one of several.** An outline button is an option of a set (`--border-strong`), until it is chosen.
 
 What fields share is written once, in `src/lib/utils/field.ts` (`fieldSurface`, `listSurface`, `fieldSize`,
@@ -329,6 +329,10 @@ state with one mark.
   picks, Escape closes); it takes and gives ISO dates, either end may stand alone, and its clear button empties both.
 - **Motion follows what Bits UI marks**: an overlay's enter and exit are written against the `data-state` it sets
   (`open`, `closed`, and a tooltip's `delayed-open` and `instant-open`), never a `data-open` or `data-closed` it does not.
+- **A sidebar row's icon** is what the row leads with (its first child): 20px drawn with a 1.5 stroke, which puts a 24px
+  grid's straight lines on whole pixels where 16px puts them between two. It is muted at rest, so the names are read
+  first, takes the row's own colour under the pointer and the accent when the row is open. A small row (`sm`) keeps 16px,
+  and an icon further in keeps its own colour.
 - **An app controls a sidebar row's tooltip** through `tooltipOpen` (bindable) and `tooltipProps` (`disabled`,
   `onOpenChange`, `delayDuration`) on `Sidebar.MenuButton`.
 - **A table row that opens stays a table row.** It never takes a role of its own (a `button` role would make its
