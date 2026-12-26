@@ -10,6 +10,7 @@ import {
 	bring,
 	closePanel,
 	closedPanels,
+	docked,
 	dockBack,
 	homeOf,
 	maximizePanel,
@@ -18,13 +19,10 @@ import {
 	readStoredLayout,
 	revealPanel,
 	shownPanels,
-	type Arranged,
 } from '../src/lib/components/dock/layout.js';
 
 const PANELS = ['results', 'atlas', 'graph', 'tree', 'player', 'row', 'schema'] as const;
 const registry: ReadonlyMap<Id, true> = new Map(PANELS.map((id) => [id, true] as const));
-
-const docked = (layout: LayoutConfig): Arranged => ({ layout, home: null });
 
 /** A row of one-tab-in-front columns, as a layout's root. */
 const columns = (groups: Id[][], splitPoints: number[]): SplitConfig =>

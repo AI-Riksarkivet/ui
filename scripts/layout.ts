@@ -1,5 +1,6 @@
 // What a browser's own layout and accessibility tree say of the stories that stand for them, over the built Storybook
-// (`storybook-static/`): a name cut in its middle, in every room, and a number field in a label. Exits non-zero on any
+// (`storybook-static/`): a name cut in its middle, in every room, a number field in a label, and an activity
+// list longer than its room. Exits non-zero on any
 // that is wrong. `make layout` builds Storybook first; `bun scripts/layout.ts` runs over the build that is there.
 import { chromium } from 'playwright-core';
 import { serve } from './storybook.js';
@@ -68,8 +69,36 @@ const field = (await treeOf()).find((n) => n.role?.value === 'spinbutton');
 if (!/^A claim lasts\s+(30\s+)?minutes$/.test(String(field?.name?.value)))
 	wrong.push(`the number field in a label is named ${JSON.stringify(field?.name?.value)}`);
 
+await open('components-activitycenter--many-some-long', 'button[aria-label=Activity]');
+await page.getByRole('button', { name: 'Activity' }).focus();
+await page.keyboard.press('Enter');
+const dialog = page.getByRole('dialog', { name: 'Activity' });
+await dialog.waitFor();
+if (!(await dialog.evaluate((el) => el === document.activeElement)))
+	wrong.push('the activity list, opened, has not the focus itself');
+await page.keyboard.press('Tab');
+await page.keyboard.press('Tab');
+await page.keyboard.press('End');
+const list = dialog.getByRole('region', { name: 'What was done' });
+const scrolled = await list
+	.evaluate((el) =>
+		Promise.race([
+			new Promise<boolean>((done) => {
+				if (el.scrollTop > 0) done(true);
+				el.addEventListener('scroll', () => done(true), { once: true });
+			}),
+			new Promise<boolean>((done) => setTimeout(done, 2000, false)),
+		]),
+	)
+	.catch(() => false);
+if (!scrolled) wrong.push('the keyboard does not scroll an activity list longer than its room');
+if (await dialog.evaluate((el) => el.scrollWidth > el.clientWidth))
+	wrong.push('a long activity entry is wider than its list');
+
 await browser.close();
 server.close();
 for (const line of wrong) console.log(`FAIL ${line}`);
-console.log(`layout: ${names.length} names and a number field, ${wrong.length} wrong`);
+console.log(
+	`layout: ${names.length} names, a number field and an activity list, ${wrong.length} wrong`,
+);
 process.exit(wrong.length > 0 ? 1 : 0);

@@ -5,13 +5,8 @@
 	import Image from '@lucide/svelte/icons/image';
 	import List from '@lucide/svelte/icons/list';
 	import MapIcon from '@lucide/svelte/icons/map';
-	import {
-		Dock,
-		maximizePanel,
-		type Arranged,
-		type DockPanel,
-		type LayoutConfig,
-	} from './index.js';
+	import { maximizePanel } from './layout.js';
+	import { Dock, docked, type DockPanel, type LayoutConfig } from './index.js';
 
 	const { Story } = defineMeta({ title: 'Components/Dock', tags: ['autodocs'] });
 
@@ -32,7 +27,6 @@
 			splitPoints: [0.4],
 		},
 	};
-	const docked = (layout: LayoutConfig): Arranged => ({ layout, home: null });
 	const LETTERS = ['A letter from the harbour', 'The harvest of 1868', 'Soundings along the coast'];
 </script>
 

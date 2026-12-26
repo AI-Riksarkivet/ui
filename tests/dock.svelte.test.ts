@@ -3,8 +3,8 @@ import type { Window } from 'happy-dom';
 import type { LayoutConfig } from 'horizon-layout';
 import { mount, tick, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { bring, tabsOf, type Arranged } from '../src/lib/components/dock/index.js';
-import { followedByPage } from '../src/lib/components/dock/follow-links.js';
+import { docked, homeOf, type Arranged } from '../src/lib/components/dock/index.js';
+import { bring, tabsOf } from '../src/lib/components/dock/layout.js';
 import { hiddenUntilStyled } from '../src/lib/components/dock/popout-styles.js';
 import DockHost from './fixtures/dock-host.svelte';
 
@@ -18,7 +18,9 @@ const BOTH: LayoutConfig = {
 		splitPoints: [0.5],
 	},
 };
-const docked = (layout: LayoutConfig): Arranged => ({ layout, home: null });
+
+// Every browser's style declaration is iterable, which the library's copy of the theme relies on; this DOM's is not.
+CSSStyleDeclaration.prototype[Symbol.iterator] ??= Array.prototype[Symbol.iterator];
 
 let mounted: ReturnType<typeof mount> | null = null;
 afterEach(async () => {
@@ -45,7 +47,8 @@ async function render(
 	layout: LayoutConfig,
 	props: Partial<{
 		main: string;
-		open: (at: Arranged, id: string, beside?: string) => Arranged;
+		bring: (at: Arranged, id: string, beside?: string) => Arranged;
+		onfollow: (href: string) => void;
 	}> = {},
 ) {
 	const seen: Arranged[] = [];
@@ -100,12 +103,12 @@ test('the menu lists every panel under its heading with what it is for, how it s
 });
 
 test('the app’s own way of opening a panel is asked, with the group it was asked for from', async () => {
-	const open = vi.fn(bring);
-	await render({ root: { tabs: ['list'], activeTabIndex: 0 } }, { open });
+	const asked = vi.fn(bring<Arranged>);
+	await render({ root: { tabs: ['list'], activeTabIndex: 0 } }, { bring: asked });
 	await openMenu();
 	items()[2]!.click();
 	await vi.waitFor(() => expect(panel('log')).not.toBeNull());
-	expect(open.mock.calls.map(([, id, beside]) => [id, beside])).toEqual([['log', 'list']]);
+	expect(asked.mock.calls.map(([, id, beside]) => [id, beside])).toEqual([['log', 'list']]);
 });
 
 test('closing a panel gives its focus to the main one, and closing the last leaves the dock to open one from', async () => {
@@ -140,15 +143,51 @@ test('a maximized panel stands alone until restored, and the reader is left wher
 	expect(document.activeElement).toBe(button('Second'));
 });
 
+test('a panel the app no longer gives leaves the arrangement and its home, the rest staying drawn, and one given again opens as any other', async () => {
+	const { host, at } = await render(BOTH, { main: 'list' });
+	button('Pop out List')!.click();
+	await vi.waitFor(() => expect(panel('list')).toBeNull());
+	host.give(['list', 'map']);
+	await vi.waitFor(() =>
+		expect(document.body.textContent).toContain('Every open panel is in its own window.'),
+	);
+	expect(homeOf(at())).toEqual({ root: { tabs: ['list'], activeTabIndex: 0 } });
+
+	host.give(['log', 'map']);
+	await vi.waitFor(() => expect(document.body.textContent).toContain('No panel is open.'));
+	expect(at()).toEqual(docked({}));
+
+	host.give(['list', 'map', 'log']);
+	await tick();
+	button('Log')!.click();
+	await vi.waitFor(() => expect(panel('log')).not.toBeNull());
+	host.handle().bring('list');
+	await vi.waitFor(() => expect(panel('list')).not.toBeNull());
+	button('First')!.focus();
+	host.give(['log']);
+	await vi.waitFor(() => expect(document.activeElement).toBe(panel('log')));
+	expect(at()).toEqual(docked({ root: { tabs: ['log'], activeTabIndex: 0 } }));
+});
+
 describe('a panel in a window of its own', () => {
 	// The DOM the test runs in would follow a link itself, and move the page of the test with it.
 	beforeEach(() => {
 		const { navigation } = (window as unknown as Window).happyDOM.settings;
 		navigation.disableMainFrameNavigation = true;
 		navigation.disableFallbackToSetURL = true;
-		// Every browser's style declaration is iterable, which the library's copy of the theme relies on; this DOM's is not.
-		CSSStyleDeclaration.prototype[Symbol.iterator] ??= Array.prototype[Symbol.iterator];
 	});
+
+	/** The window `id`'s panel was popped out into, once it is drawn there. */
+	async function poppedOut(title: string, id: string): Promise<typeof window> {
+		const opening = vi.spyOn(window, 'open');
+		button(`Pop out ${title}`)!.click();
+		await vi.waitFor(() => expect(panel(id)).toBeNull());
+		const popout = opening.mock.results.at(-1)!.value as typeof window;
+		await vi.waitFor(() =>
+			expect(popout.document.querySelector(`[data-dock-panel="${id}"]`)).not.toBeNull(),
+		);
+		return popout;
+	}
 
 	/** An element in another window's document, as a popped-out panel is. */
 	function foreign(html: string): HTMLElement {
@@ -168,38 +207,30 @@ describe('a panel in a window of its own', () => {
 			{ ctrlKey: true },
 			false,
 		],
-	] as const)('has the page follow a link of the app alone: %s', ([, html, keys, followed]) => {
-		const node = foreign(html);
-		const link = node.querySelector('a')!;
-		link.href = new URL(link.getAttribute('href')!, location.href).href;
-		const follow = vi.fn();
-		const stop = followedByPage(follow)(node);
-		const click = () => {
+	] as const)(
+		'has the page follow a link of the app alone: %s',
+		async ([, html, keys, followed]) => {
+			const onfollow = vi.fn();
+			await render(BOTH, { onfollow });
+			const popout = await poppedOut('List', 'list');
+			// Where a dialog the panel opens stands: in the window's body, beside the panel.
+			const dialog = popout.document.createElement('div');
+			dialog.innerHTML = html;
+			popout.document.body.append(dialog);
+			const link = dialog.querySelector('a')!;
+			link.href = new URL(link.getAttribute('href')!, location.href).href;
 			const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...keys });
-			node.querySelector('b')!.dispatchEvent(event);
-			return event.defaultPrevented;
-		};
-		expect(click()).toBe(followed);
-		expect(follow.mock.calls).toEqual(followed ? [[link.href]] : []);
-		if (typeof stop === 'function') stop();
-		expect(click()).toBe(false);
-	});
+			dialog.querySelector('b')!.dispatchEvent(event);
+			expect(event.defaultPrevented).toBe(followed);
+			expect(onfollow.mock.calls).toEqual(followed ? [[link.href]] : []);
+		},
+	);
 
 	test('is drawn there outside the page, stays there with the dock empty, and comes back where it stood, mounted anew with the focus', async () => {
 		const { at } = await render(BOTH);
 		const before = panel('list');
-		const opening = vi.spyOn(window, 'open');
-		const popOut = async (title: string, id: string) => {
-			button(`Pop out ${title}`)!.click();
-			await vi.waitFor(() => expect(panel(id)).toBeNull());
-			const popout = opening.mock.results.at(-1)!.value as typeof window;
-			await vi.waitFor(() =>
-				expect(popout.document.querySelector(`[data-dock-panel="${id}"]`)).not.toBeNull(),
-			);
-			return popout;
-		};
-		const list = await popOut('List', 'list');
-		const log = await popOut('Log', 'log');
+		const list = await poppedOut('List', 'list');
+		const log = await poppedOut('Log', 'log');
 		expect(document.body.textContent).toContain('Every open panel is in its own window.');
 		expect(list.document.body.textContent).toContain('First');
 

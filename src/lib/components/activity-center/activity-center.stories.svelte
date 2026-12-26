@@ -30,6 +30,22 @@
 		{ id: '2', label: 'Made the list Maps', at: now - 26 * HOUR, outcome: 'succeeded' },
 		{ id: '1', label: 'Made the list Letters', at: now - 75 * HOUR, outcome: 'succeeded' },
 	];
+
+	/** More than the list has room for, some of them long. */
+	const MANY: Entry[] = Array.from({ length: 24 }, (_, i) => ({
+		id: `m${i}`,
+		label:
+			i % 4 === 1
+				? 'Moved Soundings along the northern coast, taken from the survey ship over three summers, to Sea charts'
+				: `Shared letter ${24 - i}`,
+		who: i % 4 === 1 ? 'greta.of.the.harbour.archive.and.its.reading.room@example.org' : undefined,
+		at: now - i * 3 * HOUR,
+		outcome: i % 5 === 1 ? 'failed' : 'succeeded',
+		detail:
+			i % 5 === 1
+				? 'Sea charts takes no more from this survey until the person who made it has read what waits there.'
+				: undefined,
+	}));
 </script>
 
 <script lang="ts">
@@ -49,6 +65,19 @@
 		>
 			{#snippet about(entry)}
 				{#if entry.who}<p class="text-muted-foreground text-xs">{entry.who}</p>{/if}
+			{/snippet}
+		</ActivityCenter>
+	</div>
+</Story>
+
+<!-- Longer than its room: the list scrolls, and the Tab key reaches it. -->
+<Story name="Many, some long" asChild>
+	<div class="flex h-[30rem] w-[28rem] justify-end">
+		<ActivityCenter entries={MANY} onclear={() => {}}>
+			{#snippet about(entry)}
+				{#if entry.who}
+					<p class="text-muted-foreground text-xs break-words">{entry.who}</p>
+				{/if}
 			{/snippet}
 		</ActivityCenter>
 	</div>

@@ -10,28 +10,33 @@
 	let {
 		initial,
 		main,
-		open,
+		bring,
 		onchange,
+		onfollow,
 	}: {
 		initial: Arranged;
 		main?: string;
-		open?: (at: Arranged, id: string, beside?: string) => Arranged;
+		bring?: (at: Arranged, id: string, beside?: string) => Arranged;
 		onchange?: (at: Arranged) => void;
+		onfollow?: (href: string) => void;
 	} = $props();
 
 	// svelte-ignore state_referenced_locally
 	let arranged = $state.raw(initial);
 	let dock = $state<DockHandle>();
+	let given = $state(['list', 'map', 'log']);
 	let blocked = $state<string | null>('it has no places');
 
 	export const handle = () => dock!;
 	export const allow = () => (blocked = null);
+	export const give = (ids: string[]) => (given = ids);
 
-	const panels: DockPanel[] = $derived([
+	const all: DockPanel[] = $derived([
 		{ id: 'list', title: 'List', group: 'Items', about: 'every item', content: list },
 		{ id: 'map', title: 'Map', group: 'Items', unavailable: blocked, content: map },
 		{ id: 'log', title: 'Log', group: 'History', note: 'Set up…', content: log },
 	]);
+	const panels = $derived(all.filter((panel) => given.includes(panel.id)));
 </script>
 
 {#snippet list()}
@@ -54,5 +59,6 @@
 	}
 	{panels}
 	{main}
-	{open}
+	{bring}
+	{onfollow}
 />

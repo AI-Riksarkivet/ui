@@ -7,7 +7,7 @@ export interface ActivityEntry {
 	readonly at: number;
 	/** `unconfirmed`: nothing answered, or an answer that leaves open whether it was done all the same. */
 	readonly outcome: 'succeeded' | 'failed' | 'unconfirmed';
-	/** Said of the outcome in place of its own word, such as "Failed (HTTP 409)". */
+	/** Said of an outcome that is no success in place of its own word, such as "Failed (HTTP 409)". */
 	readonly outcomeText?: string;
 	/** Why it did not succeed, where that is known. */
 	readonly detail?: string;
@@ -53,6 +53,6 @@ export function byDay<Entry extends ActivityEntry>(
 	return days;
 }
 
-/** The time of day, under a heading that says the day. */
+/** The time of day, under a heading that says the day, written as the reader's own locale writes it. */
 export const clockTime = (at: number): string =>
-	new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+	new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });

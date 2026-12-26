@@ -3,7 +3,7 @@
 	// maximize and restore, pop out and back to where it stood.
 	//
 	// The whole arrangement is the one bound value, `arranged`; every control writes a new one, made by the pure
-	// operations of `layout.ts` or by the app's own (`open`, `close`), and the library checks it before it is drawn. What
+	// operations of `layout.ts` or by the app's own (`bring`, `close`), and the library checks it before it is drawn. What
 	// the app keeps beside the layout in its `At` is carried along.
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import Maximize2 from '@lucide/svelte/icons/maximize-2';
@@ -11,7 +11,7 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import X from '@lucide/svelte/icons/x';
 	import { HorizonLayout, type Id, type View } from 'horizon-layout';
-	import { tick, type Snippet } from 'svelte';
+	import { tick, untrack, type Snippet } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { observeSize } from '../../hooks/element-size.js';
 	import Button from '../button/button.svelte';
@@ -19,9 +19,10 @@
 	import DockMenu from './dock-menu.svelte';
 	import DockView from './dock-view.svelte';
 	import {
-		bring,
+		bring as bringInFront,
 		closePanels,
 		dockBack,
+		keepPanels,
 		maximizePanel,
 		openPanels,
 		popOut,
@@ -35,7 +36,7 @@
 	let {
 		arranged = $bindable(),
 		panels,
-		open = bring,
+		bring: bringPanel = bringInFront,
 		close = closePanels,
 		main,
 		groupControls,
@@ -46,7 +47,7 @@
 		/** Every panel, in the order the menu lists them, each id once. */
 		panels: readonly DockPanel[];
 		/** How a panel is brought in front, asked for from the group holding `beside`; else as a tab of that group. */
-		open?: (at: At, id: string, beside?: string) => At;
+		bring?: (at: At, id: string, beside?: string) => At;
 		/** How panels are closed. */
 		close?: (at: At, ids: readonly string[]) => At;
 		/** The panel that takes the focus when the one that held it is closed; else the first drawn. */
@@ -104,13 +105,13 @@
 	}
 
 	/** Bring `id` in front, open or closed. */
-	export function reveal(id: string, beside?: string): void {
-		arranged = open(arranged, id, beside);
+	export function bring(id: string, beside?: string): void {
+		arranged = bringPanel(arranged, id, beside);
 	}
 
 	/** Bring `id` in front and give it the focus, once it is drawn. */
 	export async function focus(id: string): Promise<void> {
-		reveal(id);
+		bring(id);
 		await tick();
 		panelIn(id)?.focus();
 	}
@@ -126,6 +127,22 @@
 	async function closeTabs(ids: readonly Id[]): Promise<void> {
 		if (await change(close(arranged, ids))) giveFocus(main);
 	}
+
+	// A panel the app no longer gives leaves the arrangement before its view goes (`DockView`, drawn after this runs): the
+	// library draws nothing of a layout that names a view it has not.
+	$effect.pre(() => {
+		const kept = keepPanels(
+			arranged,
+			panels.map((panel) => panel.id),
+		);
+		if (kept === arranged) return;
+		untrack(() => {
+			const held = document.activeElement !== document.body;
+			void change(kept).then(() => {
+				if (held) giveFocus(main);
+			});
+		});
+	});
 
 	/** A closed popout window, or one the browser kept blocking, returns its panel to where it stands in the dock's home
 	 *  and gives it the focus: the control that popped it out, or the window that held it, has it no more. */
@@ -155,10 +172,11 @@
 </script>
 
 {#snippet closeTab(id: Id)}
-	<button
-		type="button"
+	<Button
+		variant="ghost"
+		size="icon-xs"
 		data-slot="dock-tab-close"
-		class="hover:bg-accent focus-visible:bg-accent grid size-4 cursor-pointer place-items-center rounded-xs opacity-60 hover:opacity-100 focus-visible:opacity-100"
+		class="size-4 rounded-xs"
 		aria-label="Close {titleOf(id)}"
 		title="Close {titleOf(id)}"
 		onclick={(event) => {
@@ -166,13 +184,13 @@
 			void closeTabs([id]);
 		}}
 	>
-		<X class="size-3" />
-	</button>
+		<X />
+	</Button>
 {/snippet}
 
 {#snippet controls(active: Id)}
 	<div class="flex items-center gap-0.5" data-slot="dock-group-controls">
-		<DockMenu {panels} open={opened} {shown} onchoose={(id) => reveal(id, active)} />
+		<DockMenu {panels} open={opened} {shown} onchoose={(id) => bring(id, active)} />
 		<Button
 			variant="ghost"
 			size="icon-xs"
@@ -242,7 +260,7 @@
 						action="Open {panel.title}"
 						reason={panel.unavailable ?? ''}
 					>
-						<Button variant="secondary" size="sm" onclick={() => reveal(panel.id)}>
+						<Button variant="secondary" size="sm" onclick={() => bring(panel.id)}>
 							<Plus />
 							{panel.title}
 						</Button>

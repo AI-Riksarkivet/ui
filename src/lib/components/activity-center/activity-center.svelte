@@ -6,6 +6,7 @@
 	import CircleX from '@lucide/svelte/icons/circle-x';
 	import type { ClassValue } from 'clsx';
 	import type { Snippet } from 'svelte';
+	import { observeSize } from '../../hooks/element-size.js';
 	import { cn } from '../../utils/cn.js';
 	import { formatZoned } from '../../utils/timestamp.js';
 	import Button from '../button/button.svelte';
@@ -45,6 +46,9 @@
 	// Taken when the list opens, so that "Today" is right in a tab left open past midnight.
 	let openedAt = $state(0);
 	const days = $derived(byDay(entries, openedAt));
+	let dialog = $state<HTMLElement | null>(null);
+	/** Whether the list is longer than its room, and so a stop of the Tab key, which scrolls it. */
+	let scrolls = $state(false);
 	const badge = $derived(unread > 99 ? '99+' : String(unread));
 </script>
 
@@ -78,6 +82,13 @@
 	</Popover.Trigger>
 	<!-- Bits UI sets `aria-haspopup="dialog"` on the trigger but no role on the content. -->
 	<Popover.Content
+		bind:ref={dialog}
+		tabindex={-1}
+		onOpenAutoFocus={(event) => {
+			// The list was asked for, not its first button, which empties it.
+			event.preventDefault();
+			dialog?.focus({ preventScroll: true });
+		}}
 		class="w-96 max-w-[calc(100vw-2rem)] p-0"
 		align="end"
 		role="dialog"
@@ -87,7 +98,7 @@
 			class="border-border/60 flex items-center gap-2 border-b px-3 py-2"
 			data-slot="activity-center-header"
 		>
-			<p class="text-sm font-medium">Activity</p>
+			<h2 class="text-sm font-medium">Activity</h2>
 			{#if description}<span class="text-muted-foreground text-xs">{description}</span>{/if}
 			{#if onclear}
 				<Button
@@ -101,7 +112,18 @@
 				</Button>
 			{/if}
 		</div>
-		<div class="max-h-[60svh] overflow-y-auto" data-slot="activity-center-list">
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div
+			class="focus-visible:ring-ring max-h-[60svh] overflow-y-auto rounded-b-lg outline-none focus-visible:ring-2 focus-visible:ring-inset"
+			data-slot="activity-center-list"
+			role={scrolls ? 'region' : undefined}
+			aria-label={scrolls ? 'What was done' : undefined}
+			tabindex={scrolls ? 0 : undefined}
+			{@attach (list) => {
+				void entries;
+				return observeSize(() => (scrolls = list.scrollHeight > list.clientHeight))(list);
+			}}
+		>
 			{#if entries.length === 0}
 				<Empty.Root size="sm" align="start" class="flex-none px-3">
 					<Empty.Description class="group-data-[size=sm]/empty:text-sm">
@@ -123,26 +145,28 @@
 										<CircleX class="text-destructive mt-0.5 size-4 shrink-0" aria-hidden="true" />
 									{/if}
 									<div class="min-w-0 flex-1">
-										<p class="text-sm font-medium break-words">{entry.label}</p>
-										{@render about?.(entry)}
-										<p class="text-muted-foreground text-xs">
+										<div class="flex items-baseline gap-3">
+											<p class="min-w-0 flex-1 text-sm font-medium break-words">{entry.label}</p>
 											<time
 												datetime={new Date(entry.at).toISOString()}
 												title={formatZoned(entry.at)}
-												class="whitespace-nowrap tabular-nums">{clockTime(entry.at)}</time
+												class="text-muted-foreground shrink-0 text-xs tabular-nums"
 											>
-										</p>
-										<p
-											class={[
-												'text-xs',
-												entry.outcome === 'succeeded' && 'text-success',
-												entry.outcome === 'failed' && 'text-destructive-ink',
-											]}
-										>
-											{entry.outcomeText ?? OUTCOME_WORDS[entry.outcome]}
-										</p>
-										{#if entry.outcome !== 'succeeded' && entry.detail}
-											<p class="text-muted-foreground mt-0.5 text-xs break-words">{entry.detail}</p>
+												{clockTime(entry.at)}
+											</time>
+										</div>
+										{@render about?.(entry)}
+										{#if entry.outcome === 'succeeded'}
+											<p class="sr-only">{OUTCOME_WORDS.succeeded}</p>
+										{:else}
+											<p class={['text-xs', entry.outcome === 'failed' && 'text-destructive-ink']}>
+												{entry.outcomeText ?? OUTCOME_WORDS[entry.outcome]}
+											</p>
+											{#if entry.detail}
+												<p class="text-muted-foreground mt-0.5 text-xs break-words">
+													{entry.detail}
+												</p>
+											{/if}
 										{/if}
 									</div>
 								</li>

@@ -455,8 +455,9 @@ state with one mark.
   focus of one that went away goes to the app's main panel. Its menu lists every panel, each with what it is for, or,
   disabled, why it cannot be opened now. An empty dock offers the same panels in its middle.
 - **What a person did** (`ActivityCenter`) is a bell in the app's bar whose name says how many entries are new, over a
-  list by day, newest first. How each ended is said in words as well as by its icon and colour, and one that did not
-  succeed says why.
+  list by day, newest first: what was done, the time at its right, whom or what it was about under it. One that succeeded
+  has its mark alone (a screen reader is told the word); one that failed or is not confirmed says so and why. Opened, the
+  list itself holds the focus, never the button that empties it.
 - **A toast** (`Toaster`, on the optional peer `svelte-sonner`) is styled from the tokens; sonner keeps its live region,
   its keyboard focus (Alt+T) and its timing.
 - **Decoration is hidden**: the block mark, a class mark and a status mark without a label, the meter's blocks, a theme

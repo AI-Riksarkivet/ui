@@ -26,7 +26,7 @@ export interface DockPanel {
 /** What an app may ask of its mounted dock (`bind:this`). */
 export interface DockHandle<At extends Arranged = Arranged> {
 	/** Bring a panel in front, open or closed. */
-	reveal(id: string, beside?: string): void;
+	bring(id: string, beside?: string): void;
 	/** Bring a panel in front and give it the focus. */
 	focus(id: string): Promise<void>;
 	/** Give a panel the whole dock, or put the arrangement back (null). */

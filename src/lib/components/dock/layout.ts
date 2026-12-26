@@ -13,6 +13,8 @@ import {
 	type TabGroupConfig,
 } from 'horizon-layout';
 
+export type { LayoutConfig, NodeConfig, SplitConfig, TabGroupConfig };
+
 export const isSplit = (node: NodeConfig): node is SplitConfig => 'splitPoints' in node;
 
 export function tabsOf(node: NodeConfig | undefined): Id[] {
@@ -425,6 +427,9 @@ export interface Arranged {
 	readonly home: LayoutConfig | null;
 }
 
+/** `layout` as a dock holds it with every panel docked. */
+export const docked = (layout: LayoutConfig): Arranged => ({ layout, home: null });
+
 /** The arrangement with every popped-out panel docked where it stands in `home`: what an app stores, since a popout's
  *  window closes with its page. */
 export function homeOf({ layout, home }: Arranged): LayoutConfig {
@@ -434,7 +439,7 @@ export function homeOf({ layout, home }: Arranged): LayoutConfig {
 
 /** `home`, an arrangement with every panel docked, as a dock holds it with the panels in `out` popped out. */
 export const withPopouts = (home: LayoutConfig, out: readonly Id[]): Arranged =>
-	out.length === 0 ? { layout: home, home: null } : { layout: shown(home, out), home };
+	out.length === 0 ? docked(home) : { layout: shown(home, out), home };
 
 /** Pop the docked `id` out into a window of its own. */
 export function popOut<At extends Arranged>(at: At, id: Id): At {
@@ -451,8 +456,8 @@ export function dockBack<At extends Arranged>(at: At, id: Id): At {
 /** Bring `id` in front, open or closed: a closed one opens as a tab of the group holding `beside`, else of the first. */
 export function bring<At extends Arranged>(at: At, id: Id, beside?: Id): At {
 	if (openPanels(at.layout).has(id)) return { ...at, layout: revealPanel(at.layout, id) };
-	const docked = homeOf({ layout: unmaximized(at.layout), home: at.home });
-	return { ...at, ...withPopouts(openPanel(docked, id, beside), at.layout.popouts ?? []) };
+	const home = homeOf({ layout: unmaximized(at.layout), home: at.home });
+	return { ...at, ...withPopouts(openPanel(home, id, beside), at.layout.popouts ?? []) };
 }
 
 /** Close `ids` wherever they are. */
@@ -460,6 +465,18 @@ export const closePanels = <At extends Arranged>(at: At, ids: readonly Id[]): At
 	...at,
 	layout: ids.reduce(closePanel, at.layout),
 });
+
+/** `at` with only the panels in `ids`, any other gone from its home too, so that none is stored; `at` itself where it holds
+ *  no other. */
+export function keepPanels<At extends Arranged>(at: At, ids: readonly Id[]): At {
+	const known = new Set(ids);
+	const held = [...openPanels(at.layout), ...tabsOf(at.home?.root)];
+	const gone = [...new Set(held)].filter((id) => !known.has(id));
+	if (gone.length === 0) return at;
+	const home = gone.reduce(closePanel, homeOf(at));
+	const out = (at.layout.popouts ?? []).filter((id) => known.has(id));
+	return { ...at, ...withPopouts(home, out) };
+}
 
 /** How far a divider's point may stand from another and be the same: panels that open and close again round it. */
 const HAIR = 0.001;
@@ -494,10 +511,10 @@ export function readStoredLayout(raw: unknown, ids: readonly Id[]): LayoutRead {
 		validateConfig(layout, new Map(ids.map((id) => [id, true])));
 		// A popout's window closes with the page that opened it, so a stored popout is docked again: left in `popouts`,
 		// it would count as open with no window to show it in.
-		let docked: LayoutConfig = { ...layout };
-		delete docked.popouts;
-		for (const id of layout.popouts ?? []) docked = openPanel(docked, id);
-		return { status: 'ok', layout: docked };
+		let home: LayoutConfig = { ...layout };
+		delete home.popouts;
+		for (const id of layout.popouts ?? []) home = openPanel(home, id);
+		return { status: 'ok', layout: home };
 	} catch (e) {
 		return { status: 'unreadable', detail: e instanceof Error ? e.message : String(e) };
 	}

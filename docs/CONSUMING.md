@@ -44,7 +44,7 @@ the package is not published, and the `@ui-kit` scope on a public registry may b
 | `tailwindcss`               | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
 | `vite`                      | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
 | `gsap` (optional)           | Only `@ui-kit/core/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                                |
-| `horizon-layout` (optional) | Only `@ui-kit/core/dock` imports it, at 2.1.1 or a later 2.x; the app imports its stylesheet, which must be of the copy the dock draws with.                                                                                                                                                                         |
+| `horizon-layout` (optional) | Only `@ui-kit/core/dock` imports it, at 2.1.1 or a later 2.1.x (the dock reads the tab strip by a class the library does not document); the app imports its stylesheet, which must be of the copy the dock draws with.                                                                                               |
 | `svelte-sonner` (optional)  | Only `@ui-kit/core/toast` imports it; its toast queue is a module global, so the toaster and every `toast()` call must share the app's one copy.                                                                                                                                                                     |
 
 ### The bits-ui patch: the app applies this repository's hunks
@@ -166,7 +166,7 @@ utils) for convenience; the subpaths are canonical. The full list of subpaths is
 
 ### A dock
 
-`@ui-kit/core/dock` draws an app's panels in `horizon-layout` (an optional peer, 2.1.1 or a later 2.x) with what the library
+`@ui-kit/core/dock` draws an app's panels in `horizon-layout` (an optional peer, `~2.1.1`) with what the library
 leaves to its host: closing and opening a panel, maximizing one, and popping one out and back to where it stood. The app
 imports the library's structural sheet and then the package's theme for it, both under `layer(base)`, from its main
 stylesheet (so a popout window, which copies the page's stylesheets, finds them):
@@ -182,6 +182,7 @@ The app gives the list of its panels and holds the arrangement:
 <script lang="ts">
 	import {
 		Dock,
+		docked,
 		homeOf,
 		LayoutAutosave,
 		readStoredLayout,
@@ -226,16 +227,13 @@ The app gives the list of its panels and holds the arrangement:
 	const autosave = new LayoutAutosave(store, { onRefused: (detail) => (unreadable = detail) });
 	const read = autosave.read();
 	if (read.status === 'unreadable') unreadable = read.detail;
-	let arranged = $state.raw<Arranged>({
-		layout: read.status === 'ok' ? read.layout : FIRST,
-		home: null,
-	});
+	let arranged = $state.raw<Arranged>(docked(read.status === 'ok' ? read.layout : FIRST));
 	onDestroy(() => autosave.dispose());
 
 	function reset(): void {
 		autosave.reset(FIRST);
 		unreadable = null;
-		arranged = { layout: FIRST, home: null };
+		arranged = docked(FIRST);
 	}
 </script>
 
@@ -270,13 +268,18 @@ The app gives the list of its panels and holds the arrangement:
 - **A panel reads no Svelte context of the page**: a popped-out one is mounted in another window, outside the page's
   component tree, where `getContext` finds nothing. The dock gives its panels none; what a panel needs, its snippet
   passes as props or it imports.
+- **The panels may change**: one that leaves `panels` leaves the arrangement and its home too, so it is not stored, and
+  one given later opens as any other. Give a panel that cannot be opened for now with its reason (`unavailable`) instead.
+- **A link followed in a popped-out panel**, or in a dialog it opened there, is handed to `onfollow`; without it that small
+  window loads the app.
 - **The two stylesheets load with the app**, never with the route or the panel: a popout window copies what the page has
   when it opens.
 - **Sizes and frames in a popped-out panel are its own window's**: `@ui-kit/core/element-size` (`observeSize`, `frameIn`)
   reads them there, where `bind:clientWidth` and the page's `ResizeObserver` and `requestAnimationFrame` do not.
-- **More than the defaults**: `open` and `close` replace where a panel opens and what closing does, `groupControls` adds
+- **More than the defaults**: `bring` and `close` replace where a panel opens and what closing does, `groupControls` adds
   controls to a group's, and an app may keep more beside the layout (a type extending `Arranged`), which every operation
-  carries along. The operations are exported, pure, over plain layouts. The mounted dock (`bind:this`, a `DockHandle`)
+  carries along. The operations are pure functions
+  over plain layouts, in `@ui-kit/core/dock/layout`. The mounted dock (`bind:this`, a `DockHandle`)
   brings a panel in front, focuses or maximizes one, and shows another arrangement leaving the reader where they are.
 
 The theme draws every docked group as a card on the page: `--dock-radius` (8px, the card's corner) and `--dock-gap` (6px
@@ -289,8 +292,8 @@ it: a browser test that looks for one finds it in its place at `opacity: 0`.
 
 `@ui-kit/core/activity-center` is a bell with the list of what a person did and how each ended. The log is the app's: it
 gives the `entries`, newest first, and how many are `unread`, and empties or marks them seen when asked (`onclear`,
-`onopen`). An entry says its `outcome`; what the app wants said in its place, such as a response's status, is its
-`outcomeText`, and what it was about is drawn by the `about` snippet.
+`onopen`). An entry says its `outcome`; one that succeeded is marked and not worded, and for the others what the
+app wants said in place of "Failed" or "Not confirmed", such as a response's status, is `outcomeText`, and what it was about is drawn by the `about` snippet.
 
 ## 5. Upgrading
 
