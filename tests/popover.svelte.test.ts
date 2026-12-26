@@ -15,11 +15,14 @@ test('a popover closed by a press outside leaves the focus where the press gave 
 	flushSync();
 	const [trigger, run] = [...document.querySelectorAll('button')];
 	const search = document.querySelector<HTMLElement>('[aria-label="Search"]')!;
+	const layers = globalThis as unknown as { bitsDismissableLayers: Map<unknown, unknown> };
 	const field = () => document.querySelector<HTMLElement>('[aria-label="Least"]');
 	const open = async () => {
 		trigger!.focus();
 		trigger!.click();
 		await vi.waitFor(() => expect(document.activeElement).toBe(field()));
+		// bits-ui listens for a press outside only from a moment after it opened; one before that is nobody's.
+		await vi.waitFor(() => expect(layers.bitsDismissableLayers.size).toBe(1));
 	};
 	/** A press on `el`, which the browser gives the focus where it can take it; `then` is what its own click does. */
 	const press = async (el: HTMLElement, then?: () => void) => {
