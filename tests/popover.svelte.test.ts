@@ -3,51 +3,59 @@ import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, expect, test, vi } from 'vitest';
 import PopoverHost from './fixtures/popover-host.svelte';
 
+const field = () => document.querySelector<HTMLElement>('[aria-label="Least"]');
+const named = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+const search = () => named('[aria-label="Search"]');
+const trigger = () => named('button');
+
 let mounted: ReturnType<typeof mount> | null = null;
 afterEach(() => {
 	if (mounted) unmount(mounted);
 	mounted = null;
 	document.body.innerHTML = '';
+	vi.useRealTimers();
 });
 
-test('a popover closed by a press outside leaves the focus where the press gave it, and closed otherwise gives it back', async () => {
+/** Past every moment bits-ui waits: after it opened or closed before it hears a press, and after a press before it acts. */
+const settled = () => vi.advanceTimersByTimeAsync(100);
+
+async function opened(): Promise<void> {
+	vi.useFakeTimers();
 	mounted = mount(PopoverHost, { target: document.body });
 	flushSync();
-	const [trigger, run] = [...document.querySelectorAll('button')];
-	const search = document.querySelector<HTMLElement>('[aria-label="Search"]')!;
-	const layers = globalThis as unknown as { bitsDismissableLayers: Map<unknown, unknown> };
-	const field = () => document.querySelector<HTMLElement>('[aria-label="Least"]');
-	const open = async () => {
-		trigger!.focus();
-		trigger!.click();
-		await vi.waitFor(() => expect(document.activeElement).toBe(field()));
-		// bits-ui listens for a press outside only from a moment after it opened; one before that is nobody's.
-		await vi.waitFor(() => expect(layers.bitsDismissableLayers.size).toBe(1));
-	};
-	/** A press on `el`, which the browser gives the focus where it can take it; `then` is what its own click does. */
-	const press = async (el: HTMLElement, then?: () => void) => {
-		await open();
-		el.dispatchEvent(
-			new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: 500, clientY: 500 }),
-		);
-		if (el.tabIndex >= 0) el.focus();
-		then?.();
-		expect(document.activeElement).toBe(field());
-		await vi.waitFor(() => expect(field()).toBeNull());
-	};
+	trigger().focus();
+	trigger().click();
+	await settled();
+	expect(document.activeElement).toBe(field());
+}
 
-	await press(search);
-	expect(document.activeElement).toBe(search);
+test.for([
+	['a field takes the focus it is pressed for', search, undefined, search],
+	[
+		'a button whose click gives the focus on',
+		() => named('button:nth-of-type(2)'),
+		() => search().focus(),
+		search,
+	],
+	['a text takes no focus, so the trigger has it', () => named('p'), undefined, trigger],
+] as const)('a popover closed by a press outside: %s', async ([, pressed, click, holder]) => {
+	await opened();
+	const el = pressed();
+	el.dispatchEvent(
+		new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: 500, clientY: 500 }),
+	);
+	if (el.tabIndex >= 0) el.focus();
+	click?.();
+	expect(document.activeElement).toBe(field());
+	await settled();
+	expect(field()).toBeNull();
+	expect(document.activeElement).toBe(holder());
+});
 
-	await press(run!, () => search.focus());
-	expect(document.activeElement).toBe(search);
-
-	// A text takes no focus, so nothing but the trigger can have it.
-	await press(document.querySelector('p')!);
-	expect(document.activeElement).toBe(trigger);
-
-	await open();
+test('a popover closed by Escape gives the focus back to its trigger', async () => {
+	await opened();
 	document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-	await vi.waitFor(() => expect(field()).toBeNull());
-	expect(document.activeElement).toBe(trigger);
+	await settled();
+	expect(field()).toBeNull();
+	expect(document.activeElement).toBe(trigger());
 });
