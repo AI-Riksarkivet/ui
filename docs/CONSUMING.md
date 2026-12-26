@@ -1,7 +1,7 @@
 # Using @ui-kit/core in an app
 
 An app depends on this repository at a commit, compiles the package from source with its own Vite and Svelte, and
-imports one stylesheet and one Vite plugin. The two apps it was made for, the workbench and rask's console, are
+imports one stylesheet and one Vite plugin. The two apps it was made for, the workbench and Sjöbod's console, are
 SvelteKit single-page apps built with Vite and bun; the steps below are written for that setup.
 
 There is no release, tag or registry publish, and none is needed: the commit is the version.
