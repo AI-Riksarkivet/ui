@@ -50,9 +50,6 @@ const clear = () =>
 	[...list()!.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Clear')!;
 const said = (el: Element) =>
 	[...el.querySelectorAll('p, time')].map((part) => part.textContent.trim());
-/** A time of day as the reader's own locale writes it. */
-const clock = (when: number) =>
-	new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(when);
 
 test('lists what was done under its day, each with how it ended and why it failed', async () => {
 	const { onopen } = await opened();
@@ -63,15 +60,15 @@ test('lists what was done under its day, each with how it ended and why it faile
 		[...day.querySelectorAll('li')].map(said),
 	]);
 	expect(days).toEqual([
-		['Today', [['Renamed the list', clock(at(7, 8, 5)), 'Succeeded']]],
+		['Today', [['Renamed the list', '08:05', 'Succeeded']]],
 		[
 			'Yesterday',
 			[
-				['Removed a member', clock(at(6, 23, 59)), 'Failed (HTTP 409)', 'They own a list'],
-				['Shared the list', clock(at(6, 10)), 'Not confirmed'],
+				['Removed a member', '23:59', 'Failed (HTTP 409)', 'They own a list'],
+				['Shared the list', '10:00', 'Not confirmed'],
 			],
 		],
-		[expect.stringContaining('4'), [['Made the list', clock(at(4, 10)), 'Succeeded']]],
+		[expect.stringContaining('4'), [['Made the list', '10:00', 'Succeeded']]],
 	]);
 });
 

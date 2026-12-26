@@ -53,6 +53,11 @@ export function byDay<Entry extends ActivityEntry>(
 	return days;
 }
 
-/** The time of day, under a heading that says the day, written as the reader's own locale writes it. */
+/** The time of day, under a heading that says the day: in the reader's own locale, on the 24-hour clock the apps' other
+ *  times are on. */
 export const clockTime = (at: number): string =>
-	new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+	new Date(at).toLocaleTimeString(undefined, {
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23',
+	});
