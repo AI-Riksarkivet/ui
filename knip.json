@@ -7,6 +7,7 @@
 	"entry": [
 		"src/lib/**/index.{ts,js}",
 		"src/lib/hooks/color-mode.svelte.ts",
+		"src/lib/hooks/element-size.ts",
 		"src/lib/motion.ts",
 		"vite/index.js",
 		"scripts/*.ts"

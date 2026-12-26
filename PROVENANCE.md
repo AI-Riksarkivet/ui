@@ -28,6 +28,14 @@ own (`docs/ADOPTING-FROM-RASK-UI.md` has the full comparison):
   copy had it.
 - The avatar fallback's `data-slot` (and the root's and the image's, which neither copy had).
 
+## Moved here from both apps
+
+- The dock (`@ui-kit/core/dock`) and the sizes read in an element's own window (`@ui-kit/core/element-size`), from the
+  workbench's `frontend/app/src/lib/dock/` and `src/lib/element-size.ts`; the page following a link clicked in a
+  popped-out panel, from rask's console (`frontend/console/src/lib/dock/`).
+- The activity center (`@ui-kit/core/activity-center`), from rask's console (`src/lib/shell/activity-center.svelte`), its
+  log left there.
+
 ## Changed on the way
 
 - The package is `@ui-kit/core`, at the repository root.

@@ -36,15 +36,16 @@ the package is not published, and the `@ui-kit` scope on a public registry may b
 
 ### Peer dependencies: the app owns one copy of each
 
-| Package                    | Why it is a peer                                                                                                                                                                                                                                                                                                     |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `svelte`                   | The components are compiled by the app's Svelte; two copies of the runtime break reactivity and context.                                                                                                                                                                                                             |
-| `bits-ui`                  | Its dismissable and escape layers are registered in globals and its parts share context; two copies would let a dialog in one copy and a menu in the other each think it is on top. A patch the app applies to `bits-ui` (through `patchedDependencies` in its own root) applies to the one copy the components use. |
-| `@internationalized/date`  | Bits UI's own peer: its date parts compare and step the date objects it makes, so they and the date-range picker share one copy. The picker takes and gives ISO strings, so an app need not import it.                                                                                                               |
-| `tailwindcss`              | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
-| `vite`                     | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
-| `gsap` (optional)          | Only `@ui-kit/core/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                                |
-| `svelte-sonner` (optional) | Only `@ui-kit/core/toast` imports it; its toast queue is a module global, so the toaster and every `toast()` call must share the app's one copy.                                                                                                                                                                     |
+| Package                     | Why it is a peer                                                                                                                                                                                                                                                                                                     |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `svelte`                    | The components are compiled by the app's Svelte; two copies of the runtime break reactivity and context.                                                                                                                                                                                                             |
+| `bits-ui`                   | Its dismissable and escape layers are registered in globals and its parts share context; two copies would let a dialog in one copy and a menu in the other each think it is on top. A patch the app applies to `bits-ui` (through `patchedDependencies` in its own root) applies to the one copy the components use. |
+| `@internationalized/date`   | Bits UI's own peer: its date parts compare and step the date objects it makes, so they and the date-range picker share one copy. The picker takes and gives ISO strings, so an app need not import it.                                                                                                               |
+| `tailwindcss`               | The app's Tailwind compiles the package's classes along with its own.                                                                                                                                                                                                                                                |
+| `vite`                      | The plugin builds the boot script with the app's Vite.                                                                                                                                                                                                                                                               |
+| `gsap` (optional)           | Only `@ui-kit/core/motion` imports it; an app that does not import that subpath need not install it. GSAP registers its plugins globally, so the app's one copy must be the one used.                                                                                                                                |
+| `horizon-layout` (optional) | Only `@ui-kit/core/dock` imports it, at 2.1.1 or a later 2.x; the app imports its stylesheet, which must be of the copy the dock draws with.                                                                                                                                                                         |
+| `svelte-sonner` (optional)  | Only `@ui-kit/core/toast` imports it; its toast queue is a module global, so the toaster and every `toast()` call must share the app's one copy.                                                                                                                                                                     |
 
 ### The bits-ui patch: the app applies this repository's hunks
 
@@ -163,22 +164,133 @@ Import from the per-component subpaths:
 The root `@ui-kit/core` re-exports a few common pieces (button, badge, dialog, card, select, chip, sort-header,
 utils) for convenience; the subpaths are canonical. The full list of subpaths is the `exports` map in `package.json`.
 
-### A dock on horizon-layout 2.x (optional)
+### A dock
 
-The package does not depend on horizon-layout. An app that docks with it imports its structural sheet and then the
-package's theme for it, both under `layer(base)`, from the app's main stylesheet (so a popout window, which copies the
-page's stylesheets, finds them):
+`@ui-kit/core/dock` draws an app's panels in `horizon-layout` (an optional peer, 2.1.1 or a later 2.x) with what the library
+leaves to its host: closing and opening a panel, maximizing one, and popping one out and back to where it stood. The app
+imports the library's structural sheet and then the package's theme for it, both under `layer(base)`, from its main
+stylesheet (so a popout window, which copies the page's stylesheets, finds them):
 
 ```css
 @import 'horizon-layout/horizon-layout.css' layer(base);
 @import '@ui-kit/core/styles/horizon-layout.css' layer(base);
 ```
 
+The app gives the list of its panels and holds the arrangement:
+
+```svelte
+<script lang="ts">
+	import {
+		Dock,
+		homeOf,
+		LayoutAutosave,
+		readStoredLayout,
+		type Arranged,
+		type DockPanel,
+		type LayoutConfig,
+		type LayoutStore,
+	} from '@ui-kit/core/dock';
+	import * as Alert from '@ui-kit/core/alert';
+	import { Button } from '@ui-kit/core/button';
+	import { onDestroy } from 'svelte';
+	import { goto } from '$app/navigation';
+
+	const panels: DockPanel[] = $derived([
+		{ id: 'list', title: 'Letters', icon: List, group: 'All letters', about: 'Every letter', content: list },
+		{ id: 'map', title: 'Map', group: 'All letters', unavailable: noPlaces, content: map },
+	]);
+	const FIRST: LayoutConfig = { root: { tabs: ['list'], activeTabIndex: 0 } };
+
+	// Where a layout is kept is the app's: this one in the browser, under a key of its own.
+	const KEY = 'letters-dock';
+	const store: LayoutStore = {
+		loadLayout() {
+			const text = localStorage.getItem(KEY);
+			if (text === null) return { status: 'absent' };
+			try {
+				return readStoredLayout(JSON.parse(text), ['list', 'map']);
+			} catch {
+				return { status: 'unreadable', detail: 'it is not JSON' };
+			}
+		},
+		saveLayout(layout) {
+			if (this.loadLayout().status === 'unreadable') return false;
+			return this.reset(layout);
+		},
+		reset(layout) {
+			localStorage.setItem(KEY, JSON.stringify(layout));
+			return true;
+		},
+	};
+	let unreadable = $state<string | null>(null);
+	const autosave = new LayoutAutosave(store, { onRefused: (detail) => (unreadable = detail) });
+	const read = autosave.read();
+	if (read.status === 'unreadable') unreadable = read.detail;
+	let arranged = $state.raw<Arranged>({
+		layout: read.status === 'ok' ? read.layout : FIRST,
+		home: null,
+	});
+	onDestroy(() => autosave.dispose());
+
+	function reset(): void {
+		autosave.reset(FIRST);
+		unreadable = null;
+		arranged = { layout: FIRST, home: null };
+	}
+</script>
+
+{#if unreadable}
+	<Alert.Root>
+		<Alert.Description>
+			Your saved layout could not be read ({unreadable}). It has not been changed.
+		</Alert.Description>
+		<Button size="xs" onclick={reset}>Reset layout</Button>
+	</Alert.Root>
+{/if}
+<Dock
+	bind:arranged={
+		() => arranged,
+		(next) => {
+			arranged = next;
+			autosave.schedule(homeOf(next));
+		}
+	}
+	{panels}
+	main="list"
+	onfollow={(href) => void goto(href)}
+/>
+```
+
+- **What is stored is `homeOf(arranged)`**: the arrangement with every popped-out panel docked where it stood, since no
+  window outlives its page.
+- **A stored layout that cannot be read is never written over** until the person asks for it (`reset` above). The app
+  shows its first layout meanwhile and says why, and `LayoutAutosave` stores no change.
+- **A panel is mounted anew** when its tab is shown, moved, maximized or popped out. What has to survive that (what was
+  read, typed or chosen) lives in a module, never in a component's state.
+- **A panel reads no Svelte context of the page**: a popped-out one is mounted in another window, outside the page's
+  component tree, where `getContext` finds nothing. The dock gives its panels none; what a panel needs, its snippet
+  passes as props or it imports.
+- **The two stylesheets load with the app**, never with the route or the panel: a popout window copies what the page has
+  when it opens.
+- **Sizes and frames in a popped-out panel are its own window's**: `@ui-kit/core/element-size` (`observeSize`, `frameIn`)
+  reads them there, where `bind:clientWidth` and the page's `ResizeObserver` and `requestAnimationFrame` do not.
+- **More than the defaults**: `open` and `close` replace where a panel opens and what closing does, `groupControls` adds
+  controls to a group's, and an app may keep more beside the layout (a type extending `Arranged`), which every operation
+  carries along. The operations are exported, pure, over plain layouts. The mounted dock (`bind:this`, a `DockHandle`)
+  brings a panel in front, focuses or maximizes one, and shows another arrangement leaving the reader where they are.
+
 The theme draws every docked group as a card on the page: `--dock-radius` (8px, the card's corner) and `--dock-gap` (6px
 between two panels) are set on the layout's root and may be set again there. A panel fills its card and draws no edge or
 corner of its own. Nothing is drawn under the tabs, so a panel that opens on a toolbar needs no line above it either, and
 the controls of the tabs and of a group are transparent until the pointer is over the group or the keyboard's focus in
 it: a browser test that looks for one finds it in its place at `opacity: 0`.
+
+### An activity center
+
+`@ui-kit/core/activity-center` is a bell with the list of what a person did and how each ended. The log is the app's: it
+gives the `entries`, newest first, and how many are `unread`, and empties or marks them seen when asked (`onclear`,
+`onopen`). An entry says its `outcome`; what the app wants said in its place, such as a response's status, is its
+`outcomeText`, and what it was about is drawn by the `about` snippet.
 
 ## 5. Upgrading
 

@@ -450,6 +450,13 @@ state with one mark.
   the hidden levels (`foldTrail` keeps the first level and the current page).
 - **Code** (`CodeBlock`) is plain text in a focusable, named `region`, so a keyboard can scroll a long line; line
   numbers are a CSS counter, so a copied selection carries none. No highlighter is bundled.
+- **A dock** (`Dock`, on the optional peer `horizon-layout`) keeps the reader where they are: a panel closed, maximized,
+  restored or brought back from its own window leaves the focus and the scroll of every other as they were, and the
+  focus of one that went away goes to the app's main panel. Its menu lists every panel, each with what it is for, or,
+  disabled, why it cannot be opened now. An empty dock offers the same panels in its middle.
+- **What a person did** (`ActivityCenter`) is a bell in the app's bar whose name says how many entries are new, over a
+  list by day, newest first. How each ended is said in words as well as by its icon and colour, and one that did not
+  succeed says why.
 - **A toast** (`Toaster`, on the optional peer `svelte-sonner`) is styled from the tokens; sonner keeps its live region,
   its keyboard focus (Alt+T) and its timing.
 - **Decoration is hidden**: the block mark, a class mark and a status mark without a label, the meter's blocks, a theme

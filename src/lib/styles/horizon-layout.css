@@ -1,6 +1,6 @@
 /*
- * A theme for horizon-layout 2.x docks: its `--hl-*` properties mapped onto the tokens. Optional; this package does not
- * depend on horizon-layout. A consumer that docks with it imports the library's structural sheet and then this one,
+ * The theme of a dock (`@ui-kit/core/dock`): horizon-layout's `--hl-*` properties mapped onto the tokens. An app with a
+ * dock imports the library's structural sheet and then this one,
  * both under `layer(base)` so the Tailwind utilities a panel's content is styled with win over them:
  *
  *   @import 'horizon-layout/horizon-layout.css' layer(base);
