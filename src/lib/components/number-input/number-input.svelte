@@ -19,8 +19,6 @@
 		step = 1,
 		size = 'default',
 		disabled = false,
-		decreaseLabel = 'Decrease',
-		increaseLabel = 'Increase',
 		class: className,
 		...rest
 	}: Omit<
@@ -35,9 +33,6 @@
 		step?: number;
 		/** The field's height, a button's. */
 		size?: FieldSize;
-		/** The two buttons' accessible names. */
-		decreaseLabel?: string;
-		increaseLabel?: string;
 		/** Sizes the whole field, its buttons included. */
 		class?: string;
 	} = $props();
@@ -83,20 +78,18 @@
 	const ways = $derived([
 		{
 			way: 'stepDown',
-			label: decreaseLabel,
 			icon: MinusIcon,
 			off: value !== null && min !== undefined && value <= min,
 		},
 		{
 			way: 'stepUp',
-			label: increaseLabel,
 			icon: PlusIcon,
 			off: value !== null && max !== undefined && value >= max,
 		},
 	] as const);
 </script>
 
-<!-- The field first: a label round the whole names it, and not a button. -->
+<!-- The field first: a label round the whole is the field's, and not a button's. -->
 <div data-slot="number-input" class={cn('relative w-28', className)}>
 	<Input
 		{...rest}
@@ -113,13 +106,15 @@
 			LOOK[size].field,
 		)}
 	/>
-	<div class={cn('absolute top-1/2 flex -translate-y-1/2', LOOK[size].buttons)}>
-		{#each ways as { way, label, icon: Icon, off } (way)}
+	<!-- The field is a spin button, which a screen reader steps by itself, as it does the browser's own: the buttons are
+	     the pointer's, and with names of their own they would join the name of a label round the field. -->
+	<div aria-hidden="true" class={cn('absolute top-1/2 flex -translate-y-1/2', LOOK[size].buttons)}>
+		{#each ways as { way, icon: Icon, off } (way)}
 			<!-- Out of the Tab order, since the arrow keys in the field do the same; a press leaves the focus in the field. -->
 			<button
 				type="button"
 				tabindex="-1"
-				aria-label={label}
+				data-step={way}
 				disabled={disabled || off}
 				class={cn(
 					'text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40 inline-flex items-center justify-center rounded-xs transition-colors duration-(--duration-fast)',
@@ -136,7 +131,7 @@
 				onpointerleave={release}
 				onpointercancel={release}
 				onclick={(e) => {
-					// Pressed with no pointer, as a screen reader does.
+					// Pressed with no pointer, as speech control and a script do.
 					if (e.detail === 0 && stepped(way))
 						ref?.dispatchEvent(new Event('change', { bubbles: true }));
 				}}

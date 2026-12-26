@@ -15,6 +15,7 @@ describe('a name cut in its middle keeps', () => {
 			'crew 0042-harbour-register',
 			['crew 0042-harbour-re', 'gister'],
 		],
+		['a whole date', 'Harbour log 2026-12-01', ['Harbour log ', '2026-12-01']],
 		['all of a short one', 'Harbour', ['', 'Harbour']],
 	])('%s', (_, text, parts) => {
 		expect(parted(text)).toEqual(parts);

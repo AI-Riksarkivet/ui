@@ -44,5 +44,6 @@ Bun only (`bun`, `bunx`); never npm, npx or pnpm.
 | Tests     | `bun run test`                                                              |
 | Storybook | `make storybook` (port 6006); `bun run build-storybook`                     |
 | axe       | `make axe` (every story, light and dark; `AXE_THEMES=all`)                  |
+| Layout    | `make layout` (what a browser lays out and names, of the stories it names)  |
 
 Storybook telemetry is off in `.storybook/main.ts` and through `STORYBOOK_DISABLE_TELEMETRY=1` in the scripts.

@@ -26,8 +26,15 @@
 
 <Story name="Disabled" args={{ disabled: true }} />
 
+<!-- Its name is the label's words alone (`scripts/layout.ts` asks the browser). -->
+<Story name="In a label" asChild>
+	<label class="flex items-center gap-2 text-sm">
+		A claim lasts <NumberInput value={30} min={1} /> minutes
+	</label>
+</Story>
+
 <!-- The buttons' heights: what stands on one line takes one size. -->
-<Story name="Sizes">
+<Story name="Sizes" asChild>
 	<div class="flex items-center gap-2">
 		<NumberInput size="xs" value={3} aria-label="An extra small field" class="w-24" />
 		<NumberInput size="sm" value={3} aria-label="A small field" />
@@ -35,7 +42,7 @@
 	</div>
 </Story>
 
-<Story name="Every theme and mode">
+<Story name="Every theme and mode" asChild>
 	<EveryAppearance>
 		<NumberInput value={3} min={1} max={5} aria-label="People per item" />
 	</EveryAppearance>

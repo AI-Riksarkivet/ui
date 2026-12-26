@@ -7,13 +7,12 @@
 // The appearances default to the default theme in light and in dark. AXE_THEMES=all runs every shipped theme in both
 // modes; AXE_THEMES=paper:dark,ink:light names some. AXE_STORIES=<substring> keeps only the stories whose id has it.
 import { readFile } from 'node:fs/promises';
-import { createServer, type Server } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { join } from 'node:path';
 import axe from 'axe-core';
 import { chromium, type Browser } from 'playwright-core';
 import { THEMES } from '../src/lib/appearance/core.js';
+import { ROOT, serve } from './storybook.js';
 
-const ROOT = join(import.meta.dirname, '..', 'storybook-static');
 const FAILING = new Set(['serious', 'critical']);
 // A story is a component on a bare page: the rules that judge a whole document's landmarks and headings judge the
 // harness, not the component.
@@ -52,34 +51,6 @@ function appearances(): Appearance[] {
 		{ theme: 'ink', mode: 'light' },
 		{ theme: 'ink', mode: 'dark' },
 	];
-}
-
-const TYPES: Record<string, string> = {
-	'.html': 'text/html',
-	'.js': 'text/javascript',
-	'.mjs': 'text/javascript',
-	'.css': 'text/css',
-	'.json': 'application/json',
-	'.svg': 'image/svg+xml',
-	'.woff': 'font/woff',
-	'.woff2': 'font/woff2',
-	'.png': 'image/png',
-};
-
-function serve(): Promise<Server> {
-	const server = createServer(async (request, response) => {
-		const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname));
-		try {
-			const body = await readFile(join(ROOT, path === '/' ? 'index.html' : path));
-			response.writeHead(200, {
-				'content-type': TYPES[extname(path)] ?? 'application/octet-stream',
-			});
-			response.end(body);
-		} catch {
-			response.writeHead(404).end();
-		}
-	});
-	return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
 }
 
 async function storyIds(): Promise<string[]> {
@@ -170,10 +141,7 @@ async function audit(
 	}
 }
 
-const server = await serve();
-const address = server.address();
-if (address === null || typeof address === 'string') throw new TypeError('the server has no port');
-const base = `http://127.0.0.1:${address.port}`;
+const { server, base } = await serve();
 const browser = await chromium.launch();
 const ids = await storyIds();
 const looks = appearances();

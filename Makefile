@@ -1,5 +1,5 @@
 # The repository's gates, all through bun. `make check` is what must pass before a change is pushed.
-.PHONY: install check storybook build-storybook axe
+.PHONY: install check storybook build-storybook axe layout
 
 export STORYBOOK_DISABLE_TELEMETRY := 1
 
@@ -25,3 +25,8 @@ build-storybook:
 # serious or critical violation. AXE_THEMES=all runs every shipped theme in both modes.
 axe: build-storybook
 	bun scripts/axe.ts
+
+# What the browser's own layout and accessibility tree say of the stories `scripts/layout.ts` names, over a fresh
+# Storybook build.
+layout: build-storybook
+	bun scripts/layout.ts

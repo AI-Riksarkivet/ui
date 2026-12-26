@@ -21,7 +21,9 @@ function render(props: Record<string, unknown>) {
 	flushSync();
 	const field = document.querySelector<HTMLInputElement>('input')!;
 	const button = (name: string) =>
-		document.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)!;
+		document.querySelector<HTMLButtonElement>(
+			`button[data-step="${name === 'Increase' ? 'stepUp' : 'stepDown'}"]`,
+		)!;
 	const press = (name: string, kind: string) => {
 		button(name).dispatchEvent(new PointerEvent(kind, { button: 0, bubbles: true }));
 		flushSync();
@@ -64,5 +66,18 @@ describe('a number field', () => {
 		vi.advanceTimersByTime(5000);
 		expect(field.value).toBe('9');
 		expect(onchange).toHaveBeenCalledTimes(2);
+	});
+
+	test('empty steps from nothing to its least, and a press with no pointer steps and changes it once', () => {
+		const { field, button, onchange } = render({ value: null, min: 1, max: 5 });
+		expect(field.value).toBe('');
+		expect(button('Increase').disabled).toBe(false);
+		expect(button('Decrease').disabled).toBe(false);
+
+		button('Increase').click();
+		flushSync();
+		expect(field.value).toBe('1');
+		expect(onchange).toHaveBeenCalledTimes(1);
+		expect(button('Decrease').disabled).toBe(true);
 	});
 });
