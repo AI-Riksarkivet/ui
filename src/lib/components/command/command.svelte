@@ -27,6 +27,8 @@
 	} = $props();
 
 	let resultCount = $state(0);
+	let search = $state('');
+	let placeholder = $state.raw<HTMLElement | null>(null);
 
 	/** A caller that searches itself takes rows away as the search narrows, the marked one among them, and Bits UI then
 	 *  marks none (it looks for the row by its value where it holds its id), so Enter would run nothing. The first row
@@ -46,8 +48,20 @@
 		get resultCount() {
 			return resultCount;
 		},
+		get search() {
+			return search;
+		},
 		get noun() {
 			return noun;
+		},
+		get placeholder() {
+			return placeholder;
+		},
+		stand(element) {
+			placeholder = element;
+			return () => {
+				if (placeholder === element) placeholder = null;
+			};
 		},
 	});
 </script>
@@ -59,6 +73,7 @@
 	{shouldFilter}
 	onStateChange={(state) => {
 		resultCount = state.filtered.count;
+		search = state.search;
 		if (!shouldFilter) void markFirst();
 	}}
 	data-slot="command"

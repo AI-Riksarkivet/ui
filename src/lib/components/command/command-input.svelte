@@ -1,11 +1,12 @@
 <script lang="ts">
 	// Adapted from Baby UI's `command` (https://github.com/kanakkholwal/baby-ui, Apache-2.0; see THIRD_PARTY.md in this
 	// package), re-skinned to this package's tokens. The search field: a magnifier, the input, an optional key
-	// cap, and a polite live region that says how many rows match once typing settles, not at every keystroke.
+	// cap, and a polite live region that says once typing settles, not at every keystroke, how many rows match,
+	// or, where none does, what the page shows in their place.
 	import { Command as CommandPrimitive } from 'bits-ui';
 	import { cn } from '../../utils/cn.js';
 	import { getCommand } from './context.js';
-	import { resultsSpoken } from './score.js';
+	import { nothingMatches, resultsSpoken } from './score.js';
 	import { commandFrame } from './variants.js';
 
 	let {
@@ -26,8 +27,13 @@
 
 	$effect(() => {
 		const count = command.resultCount;
-		const noun = command.noun;
-		const timer = setTimeout(() => (spoken = resultsSpoken(count, noun)), 400);
+		const { noun, search, placeholder } = command;
+		const timer = setTimeout(() => {
+			spoken =
+				count > 0
+					? resultsSpoken(count, noun)
+					: (placeholder?.textContent?.trim() ?? nothingMatches(noun, search));
+		}, 400);
 		return () => clearTimeout(timer);
 	});
 </script>

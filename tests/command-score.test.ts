@@ -20,7 +20,6 @@ describe('a command row’s rank', () => {
 describe('what the live region says', () => {
 	const noun = { one: 'table', other: 'tables' };
 	test.each([
-		[0, 'No tables match.'],
 		[1, '1 table available.'],
 		[4, '4 tables available.'],
 	])('%i rows', (count, words) => {

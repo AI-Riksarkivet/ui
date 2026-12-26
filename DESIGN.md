@@ -398,13 +398,20 @@ state with one mark.
 - **A search field** (`SearchInput`) narrows what is on the page as it is typed. Its clear button is there while there
   is something to clear and gives the focus back to the field; Escape clears it, and in an empty field Escape is left to
   what holds the field.
+- **A number field** (`NumberInput`) is typed in, moved by a step with the arrow keys, or with the two buttons at its end,
+  which go on while held and turn off at its limits. It is as wide as its longest number and the buttons, never the form.
+  The wheel scrolls the page and never changes it.
+- **A name cut in its middle** (`MiddleTruncation`) keeps its end where it does not fit, for names of one kind that differ
+  there: a year, a page, a number. Its whole text is its tooltip. A name that starts with what tells it apart is cut at
+  its end, as text is (`truncate`).
 - **A table that is reading** says which reading it is: `loading` (nothing read yet) is skeleton rows of uneven
   lengths; `refreshing` (the rows on screen are read again) keeps the rows under a moving line that appears only when
   the read is slow enough to notice. Both set `aria-busy`.
 - **A combobox** (`Combobox`) is a field-like button in the combobox role, named by the app (`aria-label`), whose popup
   holds a search field over a listbox of rows. **A command palette** (`Command.Dialog`) is the same command in a
   dialog, named and described for a screen reader by visually hidden text. A command's search says how many rows
-  match once typing settles. `Empty` and `Loading` sit beside the listbox, since a listbox may hold only rows.
+  match once typing settles, or, where none does, the words shown in their place: what was searched for, or the app's
+  own (`Empty`). `Empty` and `Loading` sit beside the listbox, since a listbox may hold only rows.
 - **A chip that is pressed** (`ChipButton`) is a button named by its whole label, which is cut with an ellipsis at its
   max width only on screen. Selected it takes the accent's solid fill and `aria-current`. Its fills are opaque (the
   accent tone is the accent mixed into the page colour), so it reads the same over a picture or a canvas. Its height

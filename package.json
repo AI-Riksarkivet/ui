@@ -149,9 +149,17 @@
 			"types": "./src/lib/motion.ts",
 			"svelte": "./src/lib/motion.ts"
 		},
+		"./middle-truncation": {
+			"types": "./src/lib/components/middle-truncation/index.ts",
+			"svelte": "./src/lib/components/middle-truncation/index.ts"
+		},
 		"./navigation-menu": {
 			"types": "./src/lib/components/navigation-menu/index.ts",
 			"svelte": "./src/lib/components/navigation-menu/index.ts"
+		},
+		"./number-input": {
+			"types": "./src/lib/components/number-input/index.ts",
+			"svelte": "./src/lib/components/number-input/index.ts"
 		},
 		"./popover": {
 			"types": "./src/lib/components/popover/index.ts",

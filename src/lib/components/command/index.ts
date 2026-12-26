@@ -35,5 +35,5 @@ export {
 	Separator as CommandSeparator,
 	Shortcut as CommandShortcut,
 };
-export { rankCommandMatch, resultsSpoken } from './score.js';
+export { nothingMatches, rankCommandMatch, resultsSpoken } from './score.js';
 export { commandFrame } from './variants.js';

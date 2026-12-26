@@ -44,7 +44,7 @@
 
 {#snippet fruitRows()}
 	<Combobox.Input placeholder="Search fruit…" />
-	<Combobox.Empty>No fruit matches.</Combobox.Empty>
+	<Combobox.Empty />
 	<Combobox.List>
 		{#each FRUITS as f (f)}
 			<Combobox.Item value={f} onSelect={() => pickFruit(f)}>

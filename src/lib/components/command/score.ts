@@ -13,8 +13,13 @@ export function rankCommandMatch(base: number, value: string, search: string): n
 	return base;
 }
 
-/** What the live region says once the results settle: none, one or how many. */
+/** What stands where no row does, and is said there, unless the caller has words of its own (`Command.Empty`). */
+export function nothingMatches(noun: { one: string; other: string }, search: string): string {
+	const term = search.trim();
+	return term === '' ? `No ${noun.other}.` : `No ${noun.one} matches “${term}”.`;
+}
+
+/** What the live region says of the rows there are, once they settle. */
 export function resultsSpoken(count: number, noun: { one: string; other: string }): string {
-	if (count === 0) return `No ${noun.other} match.`;
 	return `${count} ${count === 1 ? noun.one : noun.other} available.`;
 }

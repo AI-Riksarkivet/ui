@@ -13,7 +13,7 @@
 
 {#snippet rows()}
 	<Command.Input placeholder="Search pages and actions…" hint="Esc" />
-	<Command.Empty>Nothing matches.</Command.Empty>
+	<Command.Empty />
 	<Command.List>
 		<Command.Group heading="Pages">
 			<Command.LinkItem value="Overview" href="#overview"><FileText />Overview</Command.LinkItem>
@@ -50,9 +50,13 @@
 </Story>
 
 <Story name="Empty">
-	<Command.Root class="bg-popover w-96 overflow-hidden rounded-lg border" shouldFilter={false}>
+	<Command.Root
+		class="bg-popover w-96 overflow-hidden rounded-lg border"
+		shouldFilter={false}
+		noun={{ one: 'table', other: 'tables' }}
+	>
 		<Command.Input placeholder="Search tables…" value="zzz" />
-		<Command.Empty>No table matches.</Command.Empty>
+		<Command.Empty />
 		<Command.List></Command.List>
 	</Command.Root>
 </Story>
