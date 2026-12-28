@@ -29,6 +29,7 @@
 	//    `display: contents` box takes no pointer, so it is a real inline box, and a trigger's own
 	//    `focus` handler never hears the control inside (`focus` does not bubble), so the wrapper opens
 	//    the tooltip on `focusin` and closes it on `focusout`, which do.
+	//    The control is the one tab stop: the wrapper gives up the one a trigger has.
 	// 4. The control inside is what a screen reader lands on, so it carries `aria-disabled` and is
 	//    described by the reason (`aria-describedby`), set on its first focusable element.
 
@@ -97,7 +98,7 @@
 					<!-- An inline box the size of the control, so the pointer reaches it (see 3 above). A button draws its own
 					     disabled look from the `aria-disabled` it is given; anything else is faded, once. -->
 					<span
-						{...props}
+						{...{ ...props, tabindex: undefined }}
 						data-slot="gated-action"
 						class={cn(
 							"inline-flex [&_*]:cursor-not-allowed [&_[aria-disabled=true]:not([class*='group/button'])]:opacity-60",
