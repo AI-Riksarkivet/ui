@@ -1,0 +1,48 @@
+/* What hangs from a control, a menu or a popover, unfolds from the edge that is nearest to it, and folds back sooner
+   than it came. Bits UI says which side it hangs on (`data-side`) and whether it is open (`data-state`), and keeps it
+   there until the folding has ended. The insets leave room for the shadow; only the edge that moves is cut. Under
+   reduced motion the durations are zero. */
+@utility unfolds {
+	--fold: inset(-4rem -4rem 100% -4rem);
+	--lean: 0 -0.25rem;
+	&[data-side='top'] {
+		--fold: inset(100% -4rem -4rem -4rem);
+		--lean: 0 0.25rem;
+	}
+	&[data-side='left'] {
+		--fold: inset(-4rem -4rem -4rem 100%);
+		--lean: 0.25rem 0;
+	}
+	&[data-side='right'] {
+		--fold: inset(-4rem 100% -4rem -4rem);
+		--lean: -0.25rem 0;
+	}
+	&[data-state='open'] {
+		animation: unfold var(--duration-slow) var(--ease-ui-out);
+	}
+	&[data-state='closed'] {
+		animation: fold var(--duration-fast) ease-out forwards;
+	}
+}
+
+@keyframes unfold {
+	from {
+		opacity: 0;
+		translate: var(--lean);
+		clip-path: var(--fold);
+	}
+	to {
+		clip-path: inset(-4rem);
+	}
+}
+
+@keyframes fold {
+	from {
+		clip-path: inset(-4rem);
+	}
+	to {
+		opacity: 0;
+		translate: var(--lean);
+		clip-path: var(--fold);
+	}
+}

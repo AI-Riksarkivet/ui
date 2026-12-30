@@ -42,6 +42,6 @@
 	{...rest}
 >
 	<Switch.Thumb
-		class="bg-background group-disabled/switch:bg-muted-foreground pointer-events-none block size-3.5 rounded-full shadow-xs transition-transform duration-(--duration-fast) data-[state=checked]:translate-x-[1.125rem] data-[state=unchecked]:translate-x-0.5"
+		class="bg-background group-disabled/switch:bg-muted-foreground pointer-events-none block size-3.5 rounded-full shadow-xs origin-left transition-transform duration-(--duration-base) ease-(--ease-ui-out) motion-safe:group-active/switch:scale-x-[1.2] data-[state=checked]:origin-right data-[state=checked]:translate-x-[1.125rem] data-[state=unchecked]:translate-x-0.5"
 	/>
 </Switch.Root>

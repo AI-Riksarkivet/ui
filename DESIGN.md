@@ -334,6 +334,9 @@ state with one mark.
 - **A date range** (`DateRangePicker`) is two dates typed in segments (arrows step a segment and move between them,
   digits fill it) or picked from a calendar its button opens (arrows move by day, PageUp and PageDown by month, Enter
   picks, Escape closes); it takes and gives ISO dates, either end may stand alone, and its clear button empties both.
+- **What hangs from a control unfolds from it**: a menu and a popover open from the edge nearest to their trigger
+  (`unfolds`, `src/lib/styles/unfolds.css`) in `--duration-slow`, and fold back in `--duration-fast`. A checkbox's tick is
+  drawn, a switch's thumb gives while it is pressed, and a meter's blocks fill one after the other.
 - **Motion follows what Bits UI marks**: an overlay's enter and exit are written against the `data-state` it sets
   (`open`, `closed`, and a tooltip's `delayed-open` and `instant-open`), never a `data-open` or `data-closed` it does not.
 - **A sidebar row's icon** is what the row leads with (its first child): 20px drawn with a 1.5 stroke, which puts a 24px

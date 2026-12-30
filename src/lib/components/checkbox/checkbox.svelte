@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { Checkbox as BitsCheckbox, type WithoutChildrenOrChild } from 'bits-ui';
-	import CheckIcon from '@lucide/svelte/icons/check';
-	import MinusIcon from '@lucide/svelte/icons/minus';
 	import { cn } from '../../utils/cn.js';
 
 	let {
@@ -29,11 +27,28 @@
 			data-slot="checkbox-indicator"
 			class="flex size-full items-center justify-center text-current transition-none"
 		>
-			{#if indeterminate}
-				<MinusIcon class="size-3.5" />
-			{:else if checked}
-				<CheckIcon class="size-3.5" />
-			{/if}
+			<!-- Both marks are there all the time, so that the one that comes is drawn; the one that goes is gone at once. -->
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+				class="size-3.5"
+			>
+				{#each [{ d: 'M4 12l5 5L20 6', isOn: checked && !indeterminate }, { d: 'M5 12h14', isOn: indeterminate }] as { d, isOn } (d)}
+					<path
+						{d}
+						pathLength="1"
+						stroke-dasharray="1"
+						class={isOn
+							? 'transition-[stroke-dashoffset] duration-(--duration-slow) ease-(--ease-ui-out) [stroke-dashoffset:0]'
+							: 'opacity-0 [stroke-dashoffset:1]'}
+					/>
+				{/each}
+			</svg>
 		</div>
 	{/snippet}
 </BitsCheckbox.Root>

@@ -33,6 +33,14 @@
 			? Math.min(segments, Math.max(0, Math.round((value / max) * segments)))
 			: 0,
 	);
+
+	// Blocks that are filled at once are filled one after the other, from where the meter stood.
+	let stood = 0;
+	const run = $derived.by(() => {
+		const from = stood;
+		stood = filled;
+		return { from, share: 1 / Math.max(1, filled - from) };
+	});
 </script>
 
 <BitsProgress.Root
@@ -53,6 +61,9 @@
 				'h-full transition-colors duration-(--duration-base)',
 				index < filled ? rampStep(index, segments) : 'bg-field-line/22',
 			]}
+			style:transition-delay={index >= run.from && index < filled
+				? `calc(var(--duration-slow) * ${(index - run.from) * run.share})`
+				: null}
 		></span>
 	{/each}
 </BitsProgress.Root>
